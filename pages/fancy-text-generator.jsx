@@ -4,16 +4,17 @@ import Link from 'next/link';
 import { FancyFonts, Clipboard } from '../lib/engine';
 import {
   FaWandMagicSparkles, FaCopy, FaCheck, FaMagnifyingGlass, FaFilter,
-  FaGhost, FaHashtag, FaRepeat, FaWhatsapp
+  FaGhost, FaHashtag, FaRepeat, FaWhatsapp, FaPaintbrush, FaPenFancy,
+  FaFaceGrinTongueWink, FaFont, FaBoxOpen, FaBookOpen
 } from 'react-icons/fa6';
 
 const CATEGORIES = [
-  { id: 'all', label: 'All Styles', icon: '✨' },
-  { id: 'basic', label: 'Basic', icon: '✒️' },
-  { id: 'decorative', label: 'Decorative', icon: '🎨' },
-  { id: 'fun', label: 'Fun & Wacky', icon: '🤪' },
-  { id: 'typographic', label: 'Typographic', icon: '🖋️' },
-  { id: 'special', label: 'Special', icon: '📦' },
+  { id: 'all', label: 'All Styles', FaIcon: FaWandMagicSparkles },
+  { id: 'basic', label: 'Basic', FaIcon: FaFont },
+  { id: 'decorative', label: 'Decorative', FaIcon: FaPaintbrush },
+  { id: 'fun', label: 'Fun & Wacky', FaIcon: FaFaceGrinTongueWink },
+  { id: 'typographic', label: 'Typographic', FaIcon: FaPenFancy },
+  { id: 'special', label: 'Special', FaIcon: FaBoxOpen },
 ];
 
 // Extended decorative styles with borders/decorations
@@ -185,12 +186,15 @@ export default function FancyTextGenerator() {
 
         {/* Category Filter */}
         <div className="flex flex-nowrap overflow-x-auto gap-1.5 mb-4 pb-1">
-          {CATEGORIES.map(cat => (
-            <button key={cat.id} onClick={() => setActiveCategory(cat.id)}
-              className={`flex-shrink-0 px-3 py-1.5 rounded-full text-xs font-bold transition-all active:scale-95 border ${activeCategory === cat.id ? 'bg-amber-500 text-white border-amber-500' : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 border-gray-200 dark:border-gray-700'}`}>
-              {cat.icon} {cat.label} <span className="ml-1 opacity-70">{categoryCounts[cat.id] || 0}</span>
-            </button>
-          ))}
+          {CATEGORIES.map(cat => {
+            const CatIcon = cat.FaIcon;
+            return (
+              <button key={cat.id} onClick={() => setActiveCategory(cat.id)}
+                className={`flex-shrink-0 px-3 py-1.5 rounded-full text-xs font-bold transition-all active:scale-95 border flex items-center gap-1 ${activeCategory === cat.id ? 'bg-amber-500 text-white border-amber-500' : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 border-gray-200 dark:border-gray-700'}`}>
+                <CatIcon className="text-[10px]" /> {cat.label} <span className="ml-1 opacity-70">{categoryCounts[cat.id] || 0}</span>
+              </button>
+            );
+          })}
         </div>
 
         {/* Search */}
@@ -335,9 +339,9 @@ export default function FancyTextGenerator() {
               { href: '/', icon: <FaRepeat className="text-brand" />, title: 'Text Repeater', desc: 'Repeat text up to 100K times.' },
               { href: '/blank-text-generator', icon: <FaGhost className="text-purple-500" />, title: 'Blank Text', desc: 'Invisible characters.' },
               { href: '/character-counter', icon: <FaHashtag className="text-blue-500" />, title: 'Char Counter', desc: 'Count chars & words.' },
-              { href: '/blog/best-fancy-text-generator-for-instagram', icon: null, title: '📖 Best Fonts for Instagram', desc: 'Blog: How to use fancy text on Instagram.' },
-              { href: '/blog/free-fire-stylish-name-generator', icon: null, title: '📖 Free Fire Stylish Names', desc: 'Blog: 1000+ gaming name ideas.' },
-              { href: '/blog/bgmi-name-style-generator', icon: null, title: '📖 BGMI Name Generator', desc: 'Blog: Trending symbols & fonts.' },
+              { href: '/blog/best-fancy-text-generator-for-instagram', icon: <FaBookOpen className="text-emerald-500" />, title: 'Best Fonts for Instagram', desc: 'Blog: How to use fancy text on Instagram.' },
+              { href: '/blog/free-fire-stylish-name-generator', icon: <FaBookOpen className="text-emerald-500" />, title: 'Free Fire Stylish Names', desc: 'Blog: 1000+ gaming name ideas.' },
+              { href: '/blog/bgmi-name-style-generator', icon: <FaBookOpen className="text-emerald-500" />, title: 'BGMI Name Generator', desc: 'Blog: Trending symbols & fonts.' },
             ].map(tool => (
               <Link key={tool.href} href={tool.href} className="block p-3 bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 hover:border-brand transition-all">
                 <h3 className="font-bold text-sm text-gray-800 dark:text-gray-200 flex items-center gap-2">{tool.icon} {tool.title}</h3>

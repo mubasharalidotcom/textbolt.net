@@ -3,7 +3,8 @@ import SEOHead from '../components/SEOHead';
 import Link from 'next/link';
 import { Clipboard } from '../lib/engine';
 import {
-  FaStar, FaCopy, FaCheck, FaRepeat, FaWandMagicSparkles, FaGhost, FaHashtag, FaWhatsapp, FaPalette
+  FaStar, FaCopy, FaCheck, FaRepeat, FaWandMagicSparkles, FaGhost, FaHashtag, FaWhatsapp, FaPalette,
+  FaHeart, FaBoxOpen, FaBorderAll, FaFaceSmile, FaChampagneGlasses
 } from 'react-icons/fa6';
 
 const TEXT_ARTS = [
@@ -85,13 +86,13 @@ const TEXT_ARTS = [
 ];
 
 const CATEGORIES = [
-  { id: 'all', label: 'All', icon: '🎨' },
-  { id: 'love', label: 'Love', icon: '❤️' },
-  { id: 'sparkle', label: 'Stars', icon: '⭐' },
-  { id: 'box', label: 'Boxes', icon: '📦' },
-  { id: 'border', label: 'Borders', icon: '🖼️' },
-  { id: 'animals', label: 'Faces', icon: '😺' },
-  { id: 'party', label: 'Party', icon: '🎉' },
+  { id: 'all', label: 'All', FaIcon: FaPalette },
+  { id: 'love', label: 'Love', FaIcon: FaHeart },
+  { id: 'sparkle', label: 'Stars', FaIcon: FaStar },
+  { id: 'box', label: 'Boxes', FaIcon: FaBoxOpen },
+  { id: 'border', label: 'Borders', FaIcon: FaBorderAll },
+  { id: 'animals', label: 'Faces', FaIcon: FaFaceSmile },
+  { id: 'party', label: 'Party', FaIcon: FaChampagneGlasses },
 ];
 
 export default function TextArtGenerator() {
@@ -139,12 +140,15 @@ export default function TextArtGenerator() {
 
         {/* Category filter */}
         <div className="flex flex-nowrap overflow-x-auto gap-1.5 mb-4 pb-1">
-          {CATEGORIES.map(cat => (
-            <button key={cat.id} onClick={() => setActiveCategory(cat.id)}
-              className={`flex-shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border transition-all active:scale-95 ${activeCategory === cat.id ? 'bg-pink-500 text-white border-pink-500' : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 border-gray-200 dark:border-gray-700'}`}>
-              {cat.icon} {cat.label}
-            </button>
-          ))}
+          {CATEGORIES.map(cat => {
+            const CatIcon = cat.FaIcon;
+            return (
+              <button key={cat.id} onClick={() => setActiveCategory(cat.id)}
+                className={`flex-shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border transition-all active:scale-95 flex items-center gap-1 ${activeCategory === cat.id ? 'bg-pink-500 text-white border-pink-500' : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 border-gray-200 dark:border-gray-700'}`}>
+                <CatIcon className="text-[10px]" /> {cat.label}
+              </button>
+            );
+          })}
         </div>
 
         {/* Arts grid */}

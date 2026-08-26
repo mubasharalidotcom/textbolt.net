@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { FaCopy, FaCheck, FaWhatsapp, FaBolt, FaHeart, FaFire, FaCakeCandles, FaFaceLaughSquint } from 'react-icons/fa6';
+import { FaCopy, FaCheck, FaWhatsapp, FaBolt, FaHeart, FaFire, FaCakeCandles, FaFaceLaughSquint, FaBomb } from 'react-icons/fa6';
 
 // 1. Blank Character Interactive Copy Matrix Widget (EN & ES)
 export function BlankCharacterMatrix({ isSpanish = false }) {
@@ -42,7 +42,7 @@ export function BlankCharacterMatrix({ isSpanish = false }) {
   return (
     <div className="my-6 p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-emerald-500/10 via-teal-500/5 to-transparent border border-emerald-200 dark:border-emerald-800/80 shadow-xs">
       <div className="flex items-center gap-2 mb-3">
-        <span className="p-1.5 rounded-lg bg-emerald-500 text-white text-xs">⚡</span>
+        <span className="p-1.5 rounded-lg bg-emerald-500 text-white text-xs"><FaBolt /></span>
         <h3 className="text-sm font-extrabold text-gray-900 dark:text-gray-100 m-0">
           {isSpanish ? 'Copia Rápida en 1-Clic de Caracteres Invisibles' : '1-Click Blank Character Copier (Tested 2026)'}
         </h3>
@@ -113,7 +113,7 @@ export function LoveMessageGenerator({ isSpanish = false }) {
   return (
     <div className="my-6 p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-rose-500/10 via-pink-500/5 to-transparent border border-rose-200 dark:border-rose-900/80 shadow-xs">
       <div className="flex items-center gap-2 mb-3">
-        <span className="p-1.5 rounded-lg bg-rose-500 text-white text-xs">❤️</span>
+        <span className="p-1.5 rounded-lg bg-rose-500 text-white text-xs"><FaHeart /></span>
         <h3 className="text-sm font-extrabold text-gray-900 dark:text-gray-100 m-0">
           {isSpanish ? 'Generador en Vivo: "Te Quiero" 1000 Veces' : 'Live "I Love You" Message Generator'}
         </h3>
@@ -305,7 +305,7 @@ export function EmojiBombWidget({ isSpanish = false }) {
   return (
     <div className="my-6 p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-amber-500/10 via-orange-500/5 to-transparent border border-amber-200 dark:border-amber-800/80 shadow-xs">
       <div className="flex items-center gap-2 mb-3">
-        <span className="p-1.5 rounded-lg bg-amber-500 text-white text-xs font-bold">💣</span>
+        <span className="p-1.5 rounded-lg bg-amber-500 text-white text-xs font-bold"><FaBomb /></span>
         <h3 className="text-sm font-extrabold text-gray-900 dark:text-gray-100 m-0">
           {isSpanish ? 'Bombas de Emojis Listas para Copiar en 1-Clic' : 'Instant 1-Click Emoji Bombs for WhatsApp'}
         </h3>

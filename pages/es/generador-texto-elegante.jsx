@@ -4,16 +4,17 @@ import Link from 'next/link';
 import { FancyFonts, Clipboard } from '../../lib/engine';
 import {
   FaWandMagicSparkles, FaCopy, FaCheck, FaMagnifyingGlass,
-  FaGhost, FaHashtag, FaRepeat, FaWhatsapp
+  FaGhost, FaHashtag, FaRepeat, FaWhatsapp, FaPaintbrush, FaPenFancy,
+  FaFaceGrinTongueWink, FaFont, FaBoxOpen, FaBookOpen
 } from 'react-icons/fa6';
 
 const CATEGORIES = [
-  { id: 'all', label: 'Todos los Estilos', icon: '✨' },
-  { id: 'basic', label: 'Básicos', icon: '✒️' },
-  { id: 'decorative', label: 'Decorativos', icon: '🎨' },
-  { id: 'fun', label: 'Divertidos', icon: '🤪' },
-  { id: 'typographic', label: 'Tipográficos', icon: '🖋️' },
-  { id: 'special', label: 'Especiales', icon: '📦' },
+  { id: 'all', label: 'Todos los Estilos', FaIcon: FaWandMagicSparkles },
+  { id: 'basic', label: 'Básicos', FaIcon: FaFont },
+  { id: 'decorative', label: 'Decorativos', FaIcon: FaPaintbrush },
+  { id: 'fun', label: 'Divertidos', FaIcon: FaFaceGrinTongueWink },
+  { id: 'typographic', label: 'Tipográficos', FaIcon: FaPenFancy },
+  { id: 'special', label: 'Especiales', FaIcon: FaBoxOpen },
 ];
 
 const EXTRA_STYLES = [
@@ -183,12 +184,15 @@ export default function GeneradorTextoElegante() {
 
         {/* Filtro de Categorías */}
         <div className="flex flex-nowrap overflow-x-auto gap-1.5 mb-4 pb-1">
-          {CATEGORIES.map(cat => (
-            <button key={cat.id} onClick={() => setActiveCategory(cat.id)}
-              className={`flex-shrink-0 px-3 py-1.5 rounded-full text-xs font-bold transition-all active:scale-95 border ${activeCategory === cat.id ? 'bg-amber-500 text-white border-amber-500' : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 border-gray-200 dark:border-gray-700'}`}>
-              {cat.icon} {cat.label} <span className="ml-1 opacity-70">{categoryCounts[cat.id] || 0}</span>
-            </button>
-          ))}
+          {CATEGORIES.map(cat => {
+            const CatIcon = cat.FaIcon;
+            return (
+              <button key={cat.id} onClick={() => setActiveCategory(cat.id)}
+                className={`flex-shrink-0 px-3 py-1.5 rounded-full text-xs font-bold transition-all active:scale-95 border flex items-center gap-1 ${activeCategory === cat.id ? 'bg-amber-500 text-white border-amber-500' : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 border-gray-200 dark:border-gray-700'}`}>
+                <CatIcon className="text-[10px]" /> {cat.label} <span className="ml-1 opacity-70">{categoryCounts[cat.id] || 0}</span>
+              </button>
+            );
+          })}
         </div>
 
         {/* Buscador */}
@@ -318,9 +322,9 @@ export default function GeneradorTextoElegante() {
               { href: '/es/', icon: <FaRepeat className="text-brand" />, title: 'Repetidor de Texto', desc: 'Repite texto hasta 100K veces.' },
               { href: '/es/generador-texto-invisible', icon: <FaGhost className="text-purple-500" />, title: 'Texto Invisible', desc: 'Caracteres en blanco.' },
               { href: '/es/contador-de-caracteres', icon: <FaHashtag className="text-blue-500" />, title: 'Contador de Caracteres', desc: 'Cuenta letras y palabras.' },
-              { href: '/es/blog/texto-elegante-instagram', icon: null, title: '📖 Fuentes para Instagram', desc: 'Guía: Cómo usar fuentes en Instagram.' },
-              { href: '/es/blog/generador-nombres-free-fire', icon: null, title: '📖 Nombres Free Fire', desc: 'Guía: +1000 ideas con símbolos.' },
-              { href: '/es/blog/nombres-estilo-bgmi', icon: null, title: '📖 Nombres Estilo BGMI', desc: 'Guía: Símbolos y fuentes en tendencia.' },
+              { href: '/es/blog/texto-elegante-instagram', icon: <FaBookOpen className="text-emerald-500" />, title: 'Fuentes para Instagram', desc: 'Guía: Cómo usar fuentes en Instagram.' },
+              { href: '/es/blog/generador-nombres-free-fire', icon: <FaBookOpen className="text-emerald-500" />, title: 'Nombres Free Fire', desc: 'Guía: +1000 ideas con símbolos.' },
+              { href: '/es/blog/nombres-estilo-bgmi', icon: <FaBookOpen className="text-emerald-500" />, title: 'Nombres Estilo BGMI', desc: 'Guía: Símbolos y fuentes en tendencia.' },
             ].map(tool => (
               <Link key={tool.href} href={tool.href} className="block p-3 bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 hover:border-brand transition-all">
                 <h3 className="font-bold text-sm text-gray-800 dark:text-gray-200 flex items-center gap-2">{tool.icon} {tool.title}</h3>

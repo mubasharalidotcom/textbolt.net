@@ -23,17 +23,17 @@ const EN_TO_ES = {
   '/terms-and-conditions': '/es/terminos-condiciones',
   '/cookie-policy': '/es/politica-cookies',
   '/disclaimer': '/es/aviso-legal',
-  // Blog articles
+  // Blog articles — corrected to match actual page slugs
   '/blog/how-to-send-blank-message-on-whatsapp': '/es/blog/como-enviar-mensaje-en-blanco-whatsapp',
+  '/blog/i-love-you-1000-times-copy-paste': '/es/blog/te-quiero-1000-veces-copiar-pegar',
+  '/blog/whatsapp-emoji-spam': '/es/blog/spam-emojis-whatsapp',
   '/blog/whatsapp-text-repeater-guide': '/es/blog/guia-repetidor-texto-whatsapp',
-  '/blog/invisible-text-generator-guide': '/es/blog/generador-texto-invisible-guia',
-  '/blog/stylish-name-generator-for-gaming': '/es/blog/generador-nombres-estilosos-juegos',
-  '/blog/free-fire-stylish-name-generator': '/es/blog/generador-nombres-free-fire',
-  '/blog/bgmi-name-style-generator': '/es/blog/nombres-estilo-bgmi',
   '/blog/best-fancy-text-generator-for-instagram': '/es/blog/texto-elegante-instagram',
   '/blog/bold-text-generator': '/es/blog/texto-en-negrita-generador',
-  '/blog/spam-emojis-whatsapp': '/es/blog/spam-emojis-whatsapp',
-  '/blog/i-love-you-1000-times-copy-paste': '/es/blog/te-quiero-1000-veces-copiar-pegar',
+  '/blog/free-fire-stylish-name-generator': '/es/blog/generador-nombres-free-fire',
+  '/blog/bgmi-name-style-generator': '/es/blog/nombres-estilo-bgmi',
+  '/blog/stylish-name-generator-for-gaming': '/es/blog/generador-nombres-estilosos-juegos',
+  '/blog/invisible-text-generator-guide': '/es/blog/generador-texto-invisible-guia',
   '/blog/blank-text-for-discord': '/es/blog/texto-invisible-para-discord',
 };
 

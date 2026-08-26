@@ -7,7 +7,7 @@ export default function BlogPost() {
     <BlogLayoutES
       title="Cómo Enviar un Mensaje en Blanco en WhatsApp: Guía Fácil"
       description="Guía paso a paso para enviar mensajes invisibles en WhatsApp usando caracteres Unicode como Hangul Filler y Braille Blank al instante."
-      date="15 de Enero de 2025"
+      date="27 de Agosto de 2026"
       readTime="5 min de lectura"
       tags={['WhatsApp', 'Texto Invisible', 'Mensajes en Blanco', 'Unicode', 'Tutorial']}
       canonical="/es/blog/como-enviar-mensaje-en-blanco-whatsapp"
@@ -59,7 +59,7 @@ export default function BlogPost() {
         <strong>💡 Consejo Profesional:</strong> Si usas un iPhone con iOS 17+, <strong>Braille Blank (U+2800)</strong> ofrece el mejor resultado visual ya que no muestra ningún cursor parpadeante en la vista previa del chat.
       </div>
 
-      <h2>Tabla de Compatibilidad por Dispositivo en 2025</h2>
+      <h2>Tabla de Compatibilidad por Dispositivo en 2026</h2>
       <p>Resultados verificados en las últimas versiones de mensajería:</p>
       <div className="overflow-x-auto my-4">
         <table className="w-full text-sm border-collapse">
@@ -72,6 +72,32 @@ export default function BlogPost() {
         </table>
       </div>
 
+      <h2>¿Qué Carácter Funciona Mejor en WhatsApp?</h2>
+      <div className="overflow-x-auto my-4">
+        <table className="w-full text-sm border-collapse">
+          <thead><tr className="bg-gray-100 dark:bg-gray-800"><th className="border border-gray-200 dark:border-gray-700 p-2 text-left">Carácter</th><th className="border border-gray-200 dark:border-gray-700 p-2 text-left">Mejor Para</th><th className="border border-gray-200 dark:border-gray-700 p-2 text-left">Compatibilidad</th></tr></thead>
+          <tbody>
+            <tr className="border-b border-gray-200 dark:border-gray-700"><td className="p-2 font-bold">Braille Blank (U+2800)</td><td className="p-2">Mensajes de chat — el más fiable</td><td className="p-2 text-emerald-600 font-bold">100% Funcional</td></tr>
+            <tr className="border-b border-gray-200 dark:border-gray-700"><td className="p-2 font-bold">Hangul Filler (U+3164)</td><td className="p-2">Estados de WhatsApp y bios</td><td className="p-2 text-emerald-600 font-bold">100% Funcional</td></tr>
+            <tr className="border-b border-gray-200 dark:border-gray-700"><td className="p-2 font-bold">Zero Width Space (U+200B)</td><td className="p-2">Nombres de grupo y formato</td><td className="p-2 text-emerald-600 font-bold">100% Funcional</td></tr>
+            <tr className="border-b border-gray-200 dark:border-gray-700"><td className="p-2 font-bold">Em Space (U+2003)</td><td className="p-2">Espacio ancho visible</td><td className="p-2 text-emerald-600 font-bold">100% Funcional</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Consejos para Mensajes en Blanco en WhatsApp</h2>
+      <ul className="list-disc list-inside text-gray-700 dark:text-gray-300 space-y-2 my-4">
+        <li><strong>Usa Braille Blank para mensajes de chat</strong> — es el carácter más compatible y nunca muestra artefactos visuales.</li>
+        <li><strong>Combina con el Repetidor de Texto</strong> — envía múltiples mensajes en blanco seguidos para un efecto dramático.</li>
+        <li><strong>Prueba en tu dispositivo primero</strong> — envía un mensaje de prueba a ti mismo antes de enviarlo a otros.</li>
+        <li><strong>Para nombres de grupo</strong> — usa Hangul Filler (U+3164) para crear grupos de WhatsApp con nombre invisible.</li>
+      </ul>
+
+      <h2>¿WhatsApp Puede Bloquearte por Mensajes en Blanco?</h2>
+      <p>
+        No. Los caracteres invisibles son caracteres Unicode estándar reconocidos internacionalmente. No violan los Términos de Servicio de WhatsApp. Millones de usuarios en India, Brasil, México y todo el mundo los usan diariamente sin ningún problema.
+      </p>
+
       <h2>Preguntas Frecuentes (FAQ)</h2>
       <div className="space-y-3 my-6">
         <div className="p-4 bg-gray-50 dark:bg-gray-800/60 rounded-xl border border-gray-200 dark:border-gray-700">
@@ -83,6 +109,12 @@ export default function BlogPost() {
           <p className="text-sm text-gray-600 dark:text-gray-400">¡Absolutamente! Copia el carácter con un solo clic desde tu navegador y pégalo directamente en el chat de WhatsApp Web.</p>
         </div>
       </div>
+    <h2>Lecturas Relacionadas</h2>
+      <ul className="list-disc list-inside text-gray-700 dark:text-gray-300 space-y-1 my-4">
+        <li><Link href="/es/blog/guia-repetidor-texto-whatsapp" className="text-brand hover:underline">Guía del Repetidor de Texto para WhatsApp</Link></li>
+        <li><Link href="/es/blog/spam-emojis-whatsapp" className="text-brand hover:underline">Spam de Emojis en WhatsApp</Link></li>
+        <li><Link href="/es/blog/texto-invisible-para-discord" className="text-brand hover:underline">Texto Invisible para Discord</Link></li>
+      </ul>
     </BlogLayoutES>
   );
 }

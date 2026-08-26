@@ -15,16 +15,17 @@ const ROUTE_MAP_EN_TO_ES = {
   '/terms-and-conditions': '/es/terminos-condiciones',
   '/cookie-policy': '/es/politica-cookies',
   '/disclaimer': '/es/aviso-legal',
+  // Blog articles — corrected to match actual page slugs
   '/blog/how-to-send-blank-message-on-whatsapp': '/es/blog/como-enviar-mensaje-en-blanco-whatsapp',
+  '/blog/i-love-you-1000-times-copy-paste': '/es/blog/te-quiero-1000-veces-copiar-pegar',
+  '/blog/whatsapp-emoji-spam': '/es/blog/spam-emojis-whatsapp',
   '/blog/whatsapp-text-repeater-guide': '/es/blog/guia-repetidor-texto-whatsapp',
-  '/blog/invisible-text-generator-guide': '/es/blog/generador-texto-invisible-guia',
-  '/blog/stylish-name-generator-for-gaming': '/es/blog/generador-nombres-estilosos-juegos',
-  '/blog/free-fire-stylish-name-generator': '/es/blog/generador-nombres-free-fire',
-  '/blog/bgmi-name-style-generator': '/es/blog/nombres-estilo-bgmi',
   '/blog/best-fancy-text-generator-for-instagram': '/es/blog/texto-elegante-instagram',
   '/blog/bold-text-generator': '/es/blog/texto-en-negrita-generador',
-  '/blog/spam-emojis-whatsapp': '/es/blog/spam-emojis-whatsapp',
-  '/blog/i-love-you-1000-times-copy-paste': '/es/blog/te-quiero-1000-veces-copiar-pegar',
+  '/blog/free-fire-stylish-name-generator': '/es/blog/generador-nombres-free-fire',
+  '/blog/bgmi-name-style-generator': '/es/blog/nombres-estilo-bgmi',
+  '/blog/stylish-name-generator-for-gaming': '/es/blog/generador-nombres-estilosos-juegos',
+  '/blog/invisible-text-generator-guide': '/es/blog/generador-texto-invisible-guia',
   '/blog/blank-text-for-discord': '/es/blog/texto-invisible-para-discord',
 };
 
@@ -69,7 +70,7 @@ export default function SEOHead({
     }
   }
 
-  const fullTitle = title || (detectedLang === 'es' ? '⚡ Repetidor de Texto GRATIS — Repite Texto 100,000 Veces!' : '⚡ FREE Text Repeater — Repeat Text 100,000 Times Instantly!');
+  const fullTitle = title || (detectedLang === 'es' ? 'Repetidor de Texto GRATIS — Repite Texto 100,000 Veces!' : 'FREE Text Repeater — Repeat Text 100,000 Times Instantly!');
   const desc = description || (detectedLang === 'es' ? 'La herramienta #1 gratuita de repetición de texto online. Repite cualquier texto, palabra o emoji hasta 100,000 veces al instante.' : 'The #1 free Text Repeater tool online. Repeat any text, word, or emoji up to 100,000 times instantly.');
 
   const schemasToRender = Array.isArray(schema) ? schema : schema ? [schema] : [];
@@ -97,9 +98,10 @@ export default function SEOHead({
       <meta property="og:description" content={desc} />
       <meta property="og:url" content={url} />
       <meta property="og:site_name" content="TextBolt" />
-      <meta property="og:image" content={`${base}/assets/textbolt-og.png`} />
+      <meta property="og:image" content={`${base}/assets/textbolt-og.jpg`} />
       <meta property="og:image:width" content="1200" />
       <meta property="og:image:height" content="630" />
+      <meta property="og:image:type" content="image/jpeg" />
       <meta property="og:locale" content={ogLocale} />
       {detectedLang === 'es' ? (
         <meta property="og:locale:alternate" content="en_US" />
@@ -111,7 +113,7 @@ export default function SEOHead({
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={fullTitle} />
       <meta name="twitter:description" content={desc} />
-      <meta name="twitter:image" content={`${base}/assets/textbolt-og.png`} />
+      <meta name="twitter:image" content={`${base}/assets/textbolt-og.jpg`} />
 
 
       {/* Default Global Schemas */}

@@ -9,7 +9,8 @@ import {
   FaWhatsapp, FaTelegram, FaFacebookMessenger, FaXTwitter, FaMessage, FaEnvelope,
   FaCheck, FaHashtag, FaFilter, FaClock, FaEyeSlash, FaMobileScreenButton, FaTag, FaQuoteLeft,
   FaXmark, FaPlus, FaMinus, FaFont, FaLayerGroup, FaMagnifyingGlass,
-  FaListOl, FaPercent, FaWaveSquare, FaGear, FaRotateRight, FaDice, FaAlignJustify, FaBullseye, FaHeart, FaHeartCrack, FaCakeCandles, FaTriangleExclamation, FaAward, FaChevronDown, FaLightbulb, FaArrowsUpDown, FaArrowRightLong
+  FaListOl, FaPercent, FaWaveSquare, FaGear, FaRotateRight, FaDice, FaAlignJustify, FaBullseye, FaHeart, FaHeartCrack, FaCakeCandles, FaTriangleExclamation, FaAward, FaChevronDown, FaLightbulb, FaArrowsUpDown, FaArrowRightLong,
+  FaBookOpen, FaStar, FaPalette, FaBox, FaRocket, FaUserShield, FaLock, FaGamepad, FaBook, FaBroom
 } from 'react-icons/fa6';
 
 /* ============================================================
@@ -944,12 +945,12 @@ export default function HomeES() {
           {activeTab === 'fancy' && (() => {
             const allFancy = FancyFonts.getStyleCatalog();
             const cats = [
-              { id: 'all', label: 'Todos', icon: '✨' },
-              { id: 'basic', label: 'Básicos', icon: '✒️' },
-              { id: 'decorative', label: 'Decorativos', icon: '🎨' },
-              { id: 'fun', label: 'Divertidos', icon: '🤪' },
-              { id: 'typographic', label: 'Tipográficos', icon: '🖋️' },
-              { id: 'special', label: 'Especiales', icon: '📦' },
+              { id: 'all', label: 'Todos', icon: <FaStar className="text-amber-500 text-xs" /> },
+              { id: 'basic', label: 'Básicos', icon: <FaFont className="text-gray-600 text-xs" /> },
+              { id: 'decorative', label: 'Decorativos', icon: <FaPalette className="text-purple-500 text-xs" /> },
+              { id: 'fun', label: 'Divertidos', icon: <FaFaceSmile className="text-pink-500 text-xs" /> },
+              { id: 'typographic', label: 'Tipográficos', icon: <FaFont className="text-blue-500 text-xs" /> },
+              { id: 'special', label: 'Especiales', icon: <FaBox className="text-orange-500 text-xs" /> },
             ];
             const filtered = allFancy.filter(s => {
               if (fancyCategory !== 'all' && s.category !== fancyCategory) return false;
@@ -1172,91 +1173,129 @@ export default function HomeES() {
         </div>
       </section>
 
-      {/* Contenido SEO Extenso */}
+      {/* SEO Content — Exact translation of English version */}
       <section className="max-w-4xl mx-auto px-4 py-12">
         <div className="prose prose-gray dark:prose-invert max-w-none">
-          <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mb-6">¿Qué es un Repetidor de Texto?</h2>
-          <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
-            Un <strong>Repetidor de Texto</strong> es una herramienta online gratuita que te permite duplicar cualquier palabra, oración, emoji o símbolo múltiples veces de forma instantánea.
-            Ya sea que necesites repetir texto 10 veces para un mensaje divertido, 100 veces para una felicitación especial o 10,000 veces para un proyecto creativo,
-            TextBolt lo gestiona todo sin demoras — 100% dentro de tu navegador web.
-          </p>
 
-          <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mt-10 mb-6">Cómo Usar el Repetidor de Texto</h2>
-          <ol className="text-gray-600 dark:text-gray-400 space-y-2 list-decimal list-inside">
-            <li><strong>Introduce tu texto</strong> — Escribe o pega cualquier palabra, mensaje, emoji o símbolo en el cuadro de texto.</li>
-            <li><strong>Define la cantidad</strong> — Elige cuántas repeticiones deseas (10, 50, 100, 500, 1,000, 10,000 o hasta 100,000).</li>
-            <li><strong>Elige el formato</strong> — Selecciona Salto de línea, Espacio, Coma o Separador personalizado.</li>
-            <li><strong>Copia o comparte</strong> — Pulsa Copiar al portapapeles, Descargar como .TXT/.PNG o comparte directamente en WhatsApp.</li>
+          {/* How it works */}
+          <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mb-6">Cómo Usar el Repetidor de Texto</h2>
+          <ol className="text-gray-600 dark:text-gray-400 space-y-3 list-decimal list-inside">
+            <li><strong>Ingresa tu texto</strong> — Escribe o pega cualquier palabra, oración, emoji o símbolo en el cuadro de entrada de arriba.</li>
+            <li><strong>Establece la cantidad de repeticiones</strong> — Elige cuántas veces repetir. Usa preajustes rápidos (100, 200, 500, 1000, 10000) o escribe cualquier número hasta 100,000.</li>
+            <li><strong>Elige el formato</strong> — Selecciona Nueva Línea, Misma Línea, Coma o Separador personalizado.</li>
+            <li><strong>Genera y copia</strong> — Haz clic en Generar, luego Copiar al portapapeles, Descargar como .TXT/.PNG o compartir directamente en WhatsApp.</li>
           </ol>
 
-          <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mt-10 mb-6">¿Cómo Funciona el Motor de TextBolt?</h2>
+          {/* Trust signals */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 not-prose my-8">
+            <div className="text-center p-4 bg-emerald-50 dark:bg-emerald-900/20 rounded-xl border border-emerald-100 dark:border-emerald-800">
+              <FaRocket className="text-3xl text-emerald-600 dark:text-emerald-400 mx-auto mb-2" />
+              <p className="font-bold text-sm text-emerald-800 dark:text-emerald-300">Sin Descargas</p>
+              <p className="text-xs text-emerald-600 dark:text-emerald-400 mt-1">Funciona en tu navegador en cualquier dispositivo, al instante.</p>
+            </div>
+            <div className="text-center p-4 bg-emerald-50 dark:bg-emerald-900/20 rounded-xl border border-emerald-100 dark:border-emerald-800">
+              <FaUserShield className="text-3xl text-emerald-600 dark:text-emerald-400 mx-auto mb-2" />
+              <p className="font-bold text-sm text-emerald-800 dark:text-emerald-300">Sin Registro</p>
+              <p className="text-xs text-emerald-600 dark:text-emerald-400 mt-1">Sin email, sin registro, sin límites de uso — nunca.</p>
+            </div>
+            <div className="text-center p-4 bg-emerald-50 dark:bg-emerald-900/20 rounded-xl border border-emerald-100 dark:border-emerald-800">
+              <FaLock className="text-3xl text-emerald-600 dark:text-emerald-400 mx-auto mb-2" />
+              <p className="font-bold text-sm text-emerald-800 dark:text-emerald-300">Completamente Privado</p>
+              <p className="text-xs text-emerald-600 dark:text-emerald-400 mt-1">Tu texto se procesa localmente y nunca se envía a ningún servidor.</p>
+            </div>
+          </div>
+
+          {/* Last Updated */}
+          <p className="text-xs text-gray-400 dark:text-gray-500 mb-6">Última actualización: 27 de Agosto de 2026 · Revisado y verificado para precisión.</p>
+
+          {/* What is a Text Repeater */}
+          <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mb-4">¿Qué es un Repetidor de Texto?</h2>
           <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
-            TextBolt procesa todo <strong>100% en el lado del cliente</strong> mediante algoritmos optimizados de JavaScript y subprocesos en segundo plano con <strong>Web Workers</strong>. Tu texto nunca sale de tu dispositivo — sin llamadas al servidor, sin almacenamiento de datos y con total privacidad garantizada.
+            Un <strong>repetidor de texto</strong> es una herramienta gratuita en línea que repite cualquier texto, palabra, emoji o frase un número específico de veces — al instante, sin necesidad de software ni registro.
           </p>
           <p className="text-gray-600 dark:text-gray-400 leading-relaxed mt-3">
-            Cuando se repiten cadenas a gran escala (de 10,000 a 100,000 repeticiones), las herramientas en línea comunes tienden a congelar la pestaña del navegador. TextBolt delega la concatenación masiva a un subproceso aislado (`repeater.worker.js`), lo que mantiene la interfaz ágil y fluida a 60 FPS mientras genera millones de caracteres en milisegundos.
+            Estas herramientas son útiles para tareas cotidianas: repetir mensajes en WhatsApp, crear cadenas de emojis para publicaciones en redes sociales, generar datos de prueba para desarrollo, o simplemente enviar frases repetidas a amigos. A diferencia de copiar y pegar manualmente, un repetidor de texto maneja miles de repeticiones en menos de un segundo.
+          </p>
+          <p className="text-gray-600 dark:text-gray-400 leading-relaxed mt-3">
+            Este repetidor de texto te da control total sobre la salida. Elige entre múltiples modos — misma línea con separador personalizado, nueva línea, lista numerada o párrafo. Añade prefijos, sufijos, numeración, contadores de porcentaje, patrones zigzag e incluso efectos glitch. Funciona con todo tipo de texto: letras, números, símbolos y emojis.
           </p>
 
-          <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mt-10 mb-6">Trucos Creativos de Formato y Patrones Visuales</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 not-prose mb-6">
-            <div className="bg-emerald-50/60 dark:bg-emerald-950/20 p-4 rounded-xl border border-emerald-200 dark:border-emerald-800">
-              <h3 className="font-bold text-emerald-900 dark:text-emerald-300 text-sm mb-1.5">Efecto Zigzag Escalonado</h3>
-              <p className="text-xs text-gray-600 dark:text-gray-400 leading-relaxed">
-                Activa el <strong>Patrón Zigzag</strong> para sangrar automáticamente líneas alternas. Esto crea ondas visuales llamativas ideales para pies de foto de Instagram, pancartas de Discord y felicitaciones grupales.
-              </p>
+          {/* Features table */}
+          <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mt-10 mb-4">Características de TextBolt</h2>
+          <table className="w-full text-sm border-collapse mb-6">
+            <thead><tr className="bg-emerald-50 dark:bg-emerald-900/20"><th className="text-left p-3 font-bold text-emerald-800 dark:text-emerald-300">Característica</th><th className="text-left p-3 font-bold text-emerald-800 dark:text-emerald-300">Detalles</th></tr></thead>
+            <tbody>
+              <tr className="border-t border-gray-200 dark:border-gray-700"><td className="p-3 font-semibold">Límite de Repeticiones</td><td className="p-3">Hasta 100,000 repeticiones — el más alto entre repetidores gratuitos</td></tr>
+              <tr className="border-t border-gray-200 dark:border-gray-700"><td className="p-3 font-semibold">Modos de Salida</td><td className="p-3">Nueva Línea, Misma Línea, Numerado, Párrafo, Separador personalizado</td></tr>
+              <tr className="border-t border-gray-200 dark:border-gray-700"><td className="p-3 font-semibold">Formato</td><td className="p-3">Prefijo, Sufijo, Numeración automática, Contador de porcentaje, Patrón zigzag</td></tr>
+              <tr className="border-t border-gray-200 dark:border-gray-700"><td className="p-3 font-semibold">Efectos</td><td className="p-3">Texto Glitch / Zalgo, Ruido de patrón, Texto invertido</td></tr>
+              <tr className="border-t border-gray-200 dark:border-gray-700"><td className="p-3 font-semibold">Exportar</td><td className="p-3">Copiar al portapapeles, Descargar .TXT, Descargar imagen .PNG</td></tr>
+              <tr className="border-t border-gray-200 dark:border-gray-700"><td className="p-3 font-semibold">Compartir</td><td className="p-3">WhatsApp, Telegram, Messenger, Twitter/X, SMS, Email</td></tr>
+              <tr className="border-t border-gray-200 dark:border-gray-700"><td className="p-3 font-semibold">Herramientas Adicionales</td><td className="p-3">Generador de Texto Elegante (50+ estilos), Generador de Texto Invisible (17 tipos), Repetidor de Emojis</td></tr>
+              <tr className="border-t border-gray-200 dark:border-gray-700"><td className="p-3 font-semibold">Privacidad</td><td className="p-3">100% del lado del cliente — tu texto nunca sale de tu navegador</td></tr>
+              <tr className="border-t border-gray-200 dark:border-gray-700"><td className="p-3 font-semibold">Precio</td><td className="p-3">Gratis para siempre, sin registro, sin límites</td></tr>
+            </tbody>
+          </table>
+
+          <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mt-10 mb-4">¿Cómo Puedo Añadir Números a Cada Línea Repetida?</h2>
+          <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
+            Activa la casilla <strong>"Añadir Números"</strong> para numerar automáticamente cada repetición. Puedes personalizar el número de inicio (por defecto 1), el formato del número (ej. "1. ", "1) ", "1 - ") y la posición de colocación (antes o después del texto). Esto es perfecto para crear listas numeradas, cuentas regresivas e indicadores de progreso.
+          </p>
+
+          <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mt-10 mb-4">¿Puedo Añadir Texto Antes y Después de Cada Repetición?</h2>
+          <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
+            ¡Sí! Usa los campos de <strong>Prefijo</strong> y <strong>Sufijo</strong> en Opciones Avanzadas para añadir texto personalizado antes y después de cada instancia repetida. Por ejemplo, añade "❤️ " como prefijo y " ❤️" como sufijo para obtener mensajes decorados como "❤️ Te Quiero ❤️" en cada línea.
+          </p>
+
+          <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mt-10 mb-4">¿Qué Opciones de Separador Están Disponibles?</h2>
+          <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
+            TextBolt ofrece múltiples opciones de separador: <strong>Nueva Línea</strong> (cada repetición en su propia línea), <strong>Misma Línea</strong> (separado por espacios), <strong>Coma</strong>, <strong>Sin Separador</strong> y un campo de <strong>Separador Personalizado</strong> donde puedes escribir cualquier carácter o cadena.
+          </p>
+
+          <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mt-10 mb-4">¿Quién Usa Este Repetidor de Texto?</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 not-prose">
+            <div className="p-4 bg-gray-50 dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700">
+              <h3 className="font-bold text-sm text-gray-800 dark:text-gray-200 mb-1">WhatsApp y Mensajería</h3>
+              <p className="text-xs text-gray-500 dark:text-gray-400">Repite texto o emojis para WhatsApp, Telegram o cualquier app de chat. Crea efecto dramático o llena una conversación con mensajes de amor.</p>
             </div>
-            <div className="bg-emerald-50/60 dark:bg-emerald-950/20 p-4 rounded-xl border border-emerald-200 dark:border-emerald-800">
-              <h3 className="font-bold text-emerald-900 dark:text-emerald-300 text-sm mb-1.5">Cuenta Progresiva con Porcentajes</h3>
-              <p className="text-xs text-gray-600 dark:text-gray-400 leading-relaxed">
-                Combina la <strong>Opción de Porcentaje</strong> con números iniciales personalizables (ej. de 1% a 100%) para simular barras de carga, logros de fitness o cuentas regresivas de eventos.
-              </p>
+            <div className="p-4 bg-gray-50 dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700">
+              <h3 className="font-bold text-sm text-gray-800 dark:text-gray-200 mb-1">Redes Sociales</h3>
+              <p className="text-xs text-gray-500 dark:text-gray-400">Repite emojis o frases para captions de Instagram, bios de TikTok o publicaciones de Twitter para destacar.</p>
+            </div>
+            <div className="p-4 bg-gray-50 dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700">
+              <h3 className="font-bold text-sm text-gray-800 dark:text-gray-200 mb-1">Gaming</h3>
+              <p className="text-xs text-gray-500 dark:text-gray-400">Crea nombres estilosos para Free Fire, BGMI, PUBG con texto elegante y símbolos.</p>
+            </div>
+            <div className="p-4 bg-gray-50 dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700">
+              <h3 className="font-bold text-sm text-gray-800 dark:text-gray-200 mb-1">Bromas y Diversión</h3>
+              <p className="text-xs text-gray-500 dark:text-gray-400">Repite una frase divertida cientos de veces, envíala a un amigo o úsala para humor inofensivo en internet.</p>
+            </div>
+            <div className="p-4 bg-gray-50 dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700">
+              <h3 className="font-bold text-sm text-gray-800 dark:text-gray-200 mb-1">Pruebas y Desarrollo</h3>
+              <p className="text-xs text-gray-500 dark:text-gray-400">Genera texto repetido en masa para pruebas de formularios, pruebas de interfaz o creación de grandes conjuntos de datos de texto.</p>
+            </div>
+            <div className="p-4 bg-gray-50 dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700">
+              <h3 className="font-bold text-sm text-gray-800 dark:text-gray-200 mb-1">Creación de Contenido</h3>
+              <p className="text-xs text-gray-500 dark:text-gray-400">Genera texto de marcador de posición repetido, crea datos de prueba o construye patrones de contenido repetitivos rápidamente.</p>
             </div>
           </div>
 
-          <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mt-10 mb-6">Características Principales</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 not-prose">
-            {[
-              { icon: <FaRepeat className="text-emerald-600 dark:text-emerald-400 text-lg" />, title: 'Hasta 100K Repeticiones', desc: 'Repite texto hasta 100,000 veces con renderizado optimizado y fluido.' },
-              { icon: <FaTag className="text-emerald-600 dark:text-emerald-400 text-lg" />, title: 'Prefijos y Sufijos', desc: 'Añade texto personalizado antes y después de cada repetición.' },
-              { icon: <FaHashtag className="text-emerald-600 dark:text-emerald-400 text-lg" />, title: 'Numeración Automática', desc: 'Numera automáticamente cada línea con formato personalizable.' },
-              { icon: <FaWhatsapp className="text-emerald-600 dark:text-emerald-400 text-lg" />, title: 'Compartir en WhatsApp', desc: 'Comparte con 1 clic en WhatsApp mediante enlaces directos optimizados.' },
-              { icon: <FaWandMagicSparkles className="text-emerald-600 dark:text-emerald-400 text-lg" />, title: 'Fuentes Elegantes', desc: 'Más de 50 estilos Unicode listos para Instagram, TikTok y juegos.' },
-              { icon: <FaGhost className="text-emerald-600 dark:text-emerald-400 text-lg" />, title: 'Texto Invisible', desc: 'Caracteres Unicode en blanco para mensajes vacíos y nombres ocultos.' },
-            ].map(f => (
-              <div key={f.title} className="bg-emerald-50 dark:bg-emerald-900/20 rounded-xl p-4 border border-emerald-100 dark:border-emerald-800">
-                <h3 className="font-bold text-emerald-800 dark:text-emerald-300 text-sm mb-2 flex items-center gap-2">{f.icon} {f.title}</h3>
-                <p className="text-xs text-emerald-700 dark:text-emerald-400">{f.desc}</p>
-              </div>
-            ))}
-          </div>
-
-          <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mt-10 mb-6">Casos de Uso Comunes</h2>
-          <ul className="text-gray-600 dark:text-gray-400 space-y-2">
-            <li><strong>Mensajes de WhatsApp</strong> — Repetir "Te Quiero ❤️" 100 veces, felicitar cumpleaños o enviar spam de emojis divertido a amigos.</li>
-            <li><strong>Biografías de Instagram y TikTok</strong> — Utiliza el generador de fuentes elegantes para una bio única con tipografías especiales.</li>
-            <li><strong>Nombres para Videojuegos</strong> — Crea apodos épicos para Free Fire, BGMI, PUBG y Roblox con símbolos y letras personalizadas.</li>
-            <li><strong>Letras de Canciones y Poemas</strong> — Repite estribillos o diseña composiciones de texto artístico.</li>
-            <li><strong>Pruebas de Escritura y Mecanografía</strong> — Genera bloques de texto extenso para entrenar velocidad de escritura.</li>
-            <li><strong>Memes y Contenido Viral</strong> — Crea patrones repetitivos para publicaciones en Twitter, Reddit y TikTok.</li>
-            <li><strong>Desarrollo y Testing</strong> — Genera grandes volúmenes de texto de prueba para maquetación y UI/UX.</li>
-          </ul>
-
-          <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mt-10 mb-6">Repetidor de Texto para WhatsApp</h2>
+          {/* WhatsApp Text Repeater */}
+          <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mt-10 mb-4">Repetidor de Texto para WhatsApp</h2>
           <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
-            TextBolt es la herramienta líder para <strong>repetir texto en WhatsApp</strong>. Duplica cualquier mensaje o emoji y compártelo directamente con un solo toque.
-            Ideal para enviar demostraciones de cariño ("Te Amo" 1000 veces), pedir disculpas sinceras o celebrar momentos especiales.
-            Compatible con Android, iPhone, iPad y WhatsApp Web.
+            TextBolt está optimizado como <strong>repetidor de texto para WhatsApp</strong>. Repite cualquier mensaje, emoji o símbolo y compártelo directamente en WhatsApp con un solo clic. Perfecto para enviar mensajes de amor repetidos, felicitaciones de cumpleaños, bombas de emojis y textos de broma a amigos y familiares. Funciona en Android, iPhone y WhatsApp Web. El botón de compartir usa un enlace profundo de <code>wa.me</code> para abrir WhatsApp con tu texto repetido prellenado.
           </p>
 
-          <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mt-10 mb-6">Repetidor de Emojis</h2>
+          {/* Emoji Repeater */}
+          <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mt-10 mb-4">Repetidor de Emojis</h2>
           <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
-            Usa la pestaña de <strong>Repetidor de Emojis</strong> para multiplicar tus emoticonos preferidos. Con 8 categorías organizadas (Amor, Popular, Divertido, Comida, Gaming, Tecnología, Naturaleza, Deportes), puedes generar lluvias de corazones, fuego o risas en segundos.
+            Usa la pestaña de <strong>Repetidor de Emojis</strong> para repetir cualquier emoji o símbolo múltiples veces. Elige entre 8 categorías — Amor, Popular, Divertido, Comida, Gaming, Tecnología, Naturaleza, Deportes. Perfecto para crear bombas de emojis para WhatsApp, captions de Instagram y publicaciones en redes sociales.
           </p>
 
-          <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mt-10 mb-6">¿Es TextBolt Seguro y Privado?</h2>
+          {/* Privacy */}
+          <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mt-10 mb-4">¿Es Seguro Este Repetidor de Texto?</h2>
           <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
-            <strong>100% sí.</strong> Todo el procesamiento ocurre dentro de tu propio navegador. Ninguno de tus textos se transmite a servidores externos ni se guarda en bases de datos.
+            <strong>Sí, completamente seguro y privado.</strong> TextBolt procesa todo el texto en tu navegador usando JavaScript del lado del cliente y Web Workers. Tu texto nunca se transmite a ningún servidor, nunca se almacena en ninguna base de datos y nunca se rastrea. Lo que escribes permanece en tu dispositivo. Esto hace de TextBolt el repetidor de texto más seguro disponible en línea.
           </p>
         </div>
       </section>
@@ -1285,9 +1324,9 @@ export default function HomeES() {
             { href: '/es/generador-texto-elegante', icon: <FaWandMagicSparkles className="text-amber-500 text-base" />, title: 'Generador de Texto Elegante', desc: '50+ estilos de fuentes Unicode para redes sociales.' },
             { href: '/es/generador-texto-invisible', icon: <FaGhost className="text-purple-500 text-base" />, title: 'Generador de Texto Invisible', desc: 'Texto en blanco para WhatsApp, Discord e Instagram.' },
             { href: '/es/contador-de-caracteres', icon: <FaHashtag className="text-blue-500 text-base" />, title: 'Contador de Caracteres', desc: 'Cuenta caracteres, palabras, frases y tiempos de lectura.' },
-            { href: '/es/blog/como-enviar-mensaje-en-blanco-whatsapp', icon: null, title: '📖 Mensaje en Blanco en WhatsApp', desc: 'Guía paso a paso con caracteres Unicode invisibles.' },
-            { href: '/es/blog/generador-nombres-free-fire', icon: null, title: '📖 Nombres Estilosos para Free Fire', desc: '+1000 ideas de nombres de gaming con símbolos.' },
-            { href: '/es/blog', icon: null, title: '📖 Ver Todos los Artículos del Blog', desc: 'Consejos, guías y tutoriales completos de texto.' },
+            { href: '/es/blog/como-enviar-mensaje-en-blanco-whatsapp', icon: <FaBookOpen className="text-emerald-500" />, title: 'Mensaje en Blanco en WhatsApp', desc: 'Guía paso a paso con caracteres Unicode invisibles.' },
+            { href: '/es/blog/generador-nombres-free-fire', icon: <FaBookOpen className="text-emerald-500" />, title: 'Nombres Estilosos para Free Fire', desc: '+1000 ideas de nombres de gaming con símbolos.' },
+            { href: '/es/blog', icon: <FaBookOpen className="text-emerald-500" />, title: 'Ver Todos los Artículos del Blog', desc: 'Consejos, guías y tutoriales completos de texto.' },
           ].map(tool => (
             <Link key={tool.href} href={tool.href} className="block p-4 bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 hover:border-brand hover:shadow-md transition-all">
               <h3 className="font-bold text-sm text-gray-800 dark:text-gray-200 flex items-center gap-2">{tool.icon} {tool.title}</h3>

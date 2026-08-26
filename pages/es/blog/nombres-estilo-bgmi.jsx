@@ -25,7 +25,7 @@ export default function BlogPost() {
     <BlogLayoutES
       title="Nombres Estilosos para BGMI y PUBG Mobile: Ideas y Símbolos"
       description="Crea nombres y apodos para BGMI y PUBG Mobile con símbolos elegantes, fuentes modernas y caracteres especiales para destacar en tu clan."
-      date="10 de Febrero de 2025"
+      date="27 de Agosto de 2026"
       readTime="6 min de lectura"
       tags={['BGMI', 'PUBG Mobile', 'Gaming', 'Nombres Estilosos', 'Símbolos']}
       canonical="/es/blog/nombres-estilo-bgmi"
@@ -54,7 +54,7 @@ export default function BlogPost() {
         <li>Copia el resultado, abre BGMI o PUBG Mobile → ve a <strong>Inventario</strong> → usa una <strong>Tarjeta de Cambio de Nombre (Rename Card)</strong> y pega tu nuevo nick.</li>
       </ol>
 
-      <h2>Símbolos Populares para BGMI y PUBG en 2025</h2>
+      <h2>Símbolos Populares para BGMI y PUBG en 2026</h2>
       <div className="overflow-x-auto my-4">
         <table className="w-full text-sm border-collapse">
           <thead><tr className="bg-gray-100 dark:bg-gray-800"><th className="border border-gray-200 dark:border-gray-700 p-2 text-left">Categoría</th><th className="border border-gray-200 dark:border-gray-700 p-2 text-left">Símbolos Copiables</th></tr></thead>
@@ -67,6 +67,44 @@ export default function BlogPost() {
           </tbody>
         </table>
       </div>
+
+      <h2>50+ Ideas de Nombres para BGMI y PUBG (Chicos)</h2>
+      <p>
+        Nombres épicos y agresivos para jugadores que quieren imponer respeto en el lobby:
+      </p>
+      <div className="overflow-x-auto my-4">
+        <table className="w-full text-sm border-collapse">
+          <thead><tr className="bg-gray-100 dark:bg-gray-800"><th className="border border-gray-200 dark:border-gray-700 p-2 text-left">Estilo</th><th className="border border-gray-200 dark:border-gray-700 p-2 text-left">Ideas de Nombres</th></tr></thead>
+          <tbody>
+            <tr className="border-b border-gray-200 dark:border-gray-700"><td className="p-2 font-bold">Tryhard</td><td className="p-2 font-mono">亗KING亗, ☬DEADLY☬, ★PRO★, ꧁VIP꧂</td></tr>
+            <tr className="border-b border-gray-200 dark:border-gray-700"><td className="p-2 font-bold">Sniper</td><td className="p-2 font-mono">︻デ═一AWM, 🎯HEADSHOT, ☬SNIPER☬</td></tr>
+            <tr className="border-b border-gray-200 dark:border-gray-700"><td className="p-2 font-bold">Legendario</td><td className="p-2 font-mono">꧁LEGEND꧂, 亗TITAN亗, ★IMMORTAL★</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>50+ Ideas de Nombres para BGMI y PUBG (Chicas)</h2>
+      <p>
+        Nombres aesthetic y elegantes para jugadoras que quieren destacar con estilo:
+      </p>
+      <div className="overflow-x-auto my-4">
+        <table className="w-full text-sm border-collapse">
+          <thead><tr className="bg-gray-100 dark:bg-gray-800"><th className="border border-gray-200 dark:border-gray-700 p-2 text-left">Estilo</th><th className="border border-gray-200 dark:border-gray-700 p-2 text-left">Ideas de Nombres</th></tr></thead>
+          <tbody>
+            <tr className="border-b border-gray-200 dark:border-gray-700"><td className="p-2 font-bold">Aesthetic</td><td className="p-2 font-mono">✿QUEEN✿, 🌸SAKURA🌸, ★ANGEL★</td></tr>
+            <tr className="border-b border-gray-200 dark:border-gray-700"><td className="p-2 font-bold">Elegante</td><td className="p-2 font-mono">♡PRINCESS♡, ✧MOONLIGHT✧, ꧁DOLL꧂</td></tr>
+            <tr className="border-b border-gray-200 dark:border-gray-700"><td className="p-2 font-bold">Poderoso</td><td className="p-2 font-mono">亗STORM亗, ★WARRIOR★, ꧁HUNTRESS꧂</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Consejos para un Buen Nombre en BGMI</h2>
+      <ul className="list-disc list-inside text-gray-700 dark:text-gray-300 space-y-2 my-4">
+        <li><strong>Mantén 8-12 caracteres</strong> — para que se lea bien en el kill-feed.</li>
+        <li><strong>Usa 1-2 símbolos máximo</strong> — demasiados símbolos dificultan la lectura.</li>
+        <li><strong>Evita caracteres raros</strong> — algunos símbolos no se muestran en todos los dispositivos.</li>
+        <li><strong>Prueba antes de cambiar</strong> — envía tu nombre a un amigo para verificar que se ve bien.</li>
+      </ul>
 
       <h2>Límite Oficial de Caracteres en BGMI / PUBG</h2>
       <p>
@@ -84,6 +122,12 @@ export default function BlogPost() {
           <p className="text-sm text-gray-600 dark:text-gray-400">Los símbolos aquí listados han sido probados y son 100% compatibles con el motor de renderizado de PUBG y BGMI.</p>
         </div>
       </div>
+    <h2>Lecturas Relacionadas</h2>
+      <ul className="list-disc list-inside text-gray-700 dark:text-gray-300 space-y-1 my-4">
+        <li><Link href="/es/blog/generador-nombres-free-fire" className="text-brand hover:underline">Nombres para Free Fire</Link></li>
+        <li><Link href="/es/blog/generador-nombres-estilosos-juegos" className="text-brand hover:underline">Nombres Estilosos para Juegos</Link></li>
+        <li><Link href="/es/blog/texto-elegante-instagram" className="text-brand hover:underline">Texto Elegante para Instagram</Link></li>
+      </ul>
     </BlogLayoutES>
   );
 }

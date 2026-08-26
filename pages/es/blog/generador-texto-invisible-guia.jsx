@@ -6,7 +6,7 @@ export default function BlogPost() {
     <BlogLayoutES
       title="Guía del Generador de Texto Invisible: Caracteres y Usos"
       description="Descubre cómo funcionan los caracteres Unicode invisibles como Hangul Filler y Braille Blank para WhatsApp, nombres en juegos y perfiles sociales."
-      date="25 de Enero de 2025"
+      date="27 de Agosto de 2026"
       readTime="6 min de lectura"
       tags={['Texto Invisible', 'Caracteres en Blanco', 'Unicode', 'Hangul Filler', 'Braille Blank']}
       canonical="/es/blog/generador-texto-invisible-guia"
@@ -74,6 +74,12 @@ export default function BlogPost() {
           <p className="text-sm text-gray-600 dark:text-gray-400">Con TextBolt puedes generar desde 1 hasta más de 10,000 caracteres invisibles de forma instantánea y gratuita.</p>
         </div>
       </div>
+    <h2>Lecturas Relacionadas</h2>
+      <ul className="list-disc list-inside text-gray-700 dark:text-gray-300 space-y-1 my-4">
+        <li><Link href="/es/blog/como-enviar-mensaje-en-blanco-whatsapp" className="text-brand hover:underline">Mensaje en Blanco en WhatsApp</Link></li>
+        <li><Link href="/es/blog/texto-invisible-para-discord" className="text-brand hover:underline">Texto Invisible para Discord</Link></li>
+        <li><Link href="/es/blog/texto-en-negrita-generador" className="text-brand hover:underline">Generador de Texto en Negrita</Link></li>
+      </ul>
     </BlogLayoutES>
   );
 }

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'textbolt-v1';
+const CACHE_NAME = 'textbolt-v2';
 const STATIC_ASSETS = [
   '/',
   '/fancy-text-generator',
@@ -6,6 +6,9 @@ const STATIC_ASSETS = [
   '/character-counter',
   '/duplicate-line-remover',
   '/line-cleanup',
+  '/text-art-generator',
+  '/blog',
+  '/about',
 ];
 
 self.addEventListener('install', (event) => {
@@ -26,10 +29,12 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+  // Skip non-GET and cross-origin requests
+  if (!event.request.url.startsWith(self.location.origin)) return;
   event.respondWith(
     caches.match(event.request).then(cached => {
       const fetched = fetch(event.request).then(response => {
-        if (response && response.status === 200) {
+        if (response && response.status === 200 && response.type === 'basic') {
           const clone = response.clone();
           caches.open(CACHE_NAME).then(cache => cache.put(event.request, clone));
         }

@@ -38,7 +38,7 @@ export default function BlogPost() {
     <BlogLayoutES
       title="Nombres Estilosos para Free Fire: +1000 Ideas con Símbolos"
       description="Descubre más de 1000 ideas de nombres para Free Fire con símbolos épicos, letras invisibles y fuentes personalizadas para chicos y chicas."
-      date="5 de Febrero de 2025"
+      date="27 de Agosto de 2026"
       readTime="7 min de lectura"
       tags={['Free Fire', 'Gaming', 'Nombres Estilosos', 'Símbolos FF', 'Nicknames']}
       canonical="/es/blog/generador-nombres-free-fire"
@@ -70,7 +70,7 @@ export default function BlogPost() {
         <li>Abre Free Fire → pulsa en tu <strong>Perfil</strong> (esquina superior izquierda) → icono de <strong>Editar Nombre</strong> → pega y confirma con tu tarjeta de cambio de nombre o diamantes.</li>
       </ol>
 
-      <h2>Símbolos Populares para Free Fire en 2025</h2>
+      <h2>Símbolos Populares para Free Fire en 2026</h2>
       <div className="overflow-x-auto my-4">
         <table className="w-full text-sm border-collapse">
           <thead><tr className="bg-gray-100 dark:bg-gray-800"><th className="border border-gray-200 dark:border-gray-700 p-2 text-left">Categoría</th><th className="border border-gray-200 dark:border-gray-700 p-2 text-left">Símbolos Especiales</th></tr></thead>
@@ -81,6 +81,19 @@ export default function BlogPost() {
             <tr className="border-b border-gray-200 dark:border-gray-700"><td className="p-2 font-bold">Calaveras y Muerte</td><td className="p-2 font-mono">☠ 💀 ⚰ ☣</td></tr>
             <tr className="border-b border-gray-200 dark:border-gray-700"><td className="p-2 font-bold">Armas y Francotirador</td><td className="p-2 font-mono">⚔️ 🗡️ ︻デ═一 🎯</td></tr>
             <tr className="border-b border-gray-200 dark:border-gray-700"><td className="p-2 font-bold">Estrellas y Especiales</td><td className="p-2 font-mono">★ ✦ ✧ ⭐ ༒ 乄 ツ ꕤ</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Las Mejores Fuentes para Nombres de Free Fire</h2>
+      <div className="overflow-x-auto my-4">
+        <table className="w-full text-sm border-collapse">
+          <thead><tr className="bg-gray-100 dark:bg-gray-800"><th className="border border-gray-200 dark:border-gray-700 p-2 text-left">Fuente</th><th className="border border-gray-200 dark:border-gray-700 p-2 text-left">Ejemplo</th><th className="border border-gray-200 dark:border-gray-700 p-2 text-left">Popularidad</th></tr></thead>
+          <tbody>
+            <tr className="border-b border-gray-200 dark:border-gray-700"><td className="p-2 font-bold">Gótico (Fraktur)</td><td className="p-2 font-mono">𝔇𝔞𝔯𝔨𝔑𝔦𝔤𝔥𝔱</td><td className="p-2 text-emerald-600 font-bold">Muy Alta</td></tr>
+            <tr className="border-b border-gray-200 dark:border-gray-700"><td className="p-2 font-bold">Versalitas (Small Caps)</td><td className="p-2 font-mono">sʜᴀᴅᴏᴡᴋɪʟʟᴇʀ</td><td className="p-2 text-emerald-600 font-bold">Alta</td></tr>
+            <tr className="border-b border-gray-200 dark:border-gray-700"><td className="p-2 font-bold">Negrita</td><td className="p-2 font-mono">𝗞𝗶𝗻𝗴𝗣𝗿𝗼</td><td className="p-2 text-emerald-600 font-bold">Alta</td></tr>
+            <tr className="border-b border-gray-200 dark:border-gray-700"><td className="p-2 font-bold">Círculos</td><td className="p-2 font-mono">ⓀⒾⓃⒼ</td><td className="p-2 text-amber-600 font-bold">Media</td></tr>
           </tbody>
         </table>
       </div>
@@ -101,6 +114,12 @@ export default function BlogPost() {
           <p className="text-sm text-gray-600 dark:text-gray-400">Sí, utilizando nuestro <Link href="/es/generador-texto-invisible" className="text-brand hover:underline font-semibold">Generador de Texto Invisible</Link> con el carácter Hangul Filler (U+3164).</p>
         </div>
       </div>
+    <h2>Lecturas Relacionadas</h2>
+      <ul className="list-disc list-inside text-gray-700 dark:text-gray-300 space-y-1 my-4">
+        <li><Link href="/es/blog/nombres-estilo-bgmi" className="text-brand hover:underline">Nombres Estilo BGMI y PUBG</Link></li>
+        <li><Link href="/es/blog/generador-nombres-estilosos-juegos" className="text-brand hover:underline">Nombres Estilosos para Juegos</Link></li>
+        <li><Link href="/es/blog/texto-elegante-instagram" className="text-brand hover:underline">Texto Elegante para Instagram</Link></li>
+      </ul>
     </BlogLayoutES>
   );
 }

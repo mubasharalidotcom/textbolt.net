@@ -7,7 +7,7 @@ export default function BlogPost() {
     <BlogLayoutES
       title="Generador de Texto en Negrita para WhatsApp y Redes"
       description="Aprende a generar texto en negrita para WhatsApp, Instagram, Facebook y Discord usando formatos nativos y caracteres Unicode con 1 clic."
-      date="20 de Febrero de 2025"
+      date="27 de Agosto de 2026"
       readTime="5 min de lectura"
       tags={['Negrita', 'Texto en Negrita', 'WhatsApp', 'Instagram', 'Unicode']}
       canonical="/es/blog/texto-en-negrita-generador"
@@ -59,6 +59,35 @@ export default function BlogPost() {
         <strong>💡 Consejo Pro:</strong> La negrita matemática de Unicode tiene el porcentaje de compatibilidad más alto entre todos los estilos tipográficos (más del 99.8% de dispositivos en todo el mundo la muestran perfectamente).
       </div>
 
+      <h2>Texto en Negrita para Nombres de Juegos</h2>
+      <p>
+        Los nombres en negrita Unicode son extremadamente populares en juegos móviles como Free Fire, BGMI, PUBG Mobile y Call of Duty. La negrita matemática es el estilo más compatible y nunca muestra cuadros vacíos (tofu) en ningún dispositivo.
+      </p>
+      <div className="overflow-x-auto my-4">
+        <table className="w-full text-sm border-collapse">
+          <thead><tr className="bg-gray-100 dark:bg-gray-800"><th className="border border-gray-200 dark:border-gray-700 p-2 text-left">Juego</th><th className="border border-gray-200 dark:border-gray-700 p-2 text-left">Ejemplo en Negrita</th><th className="border border-gray-200 dark:border-gray-700 p-2 text-left">Funciona</th></tr></thead>
+          <tbody>
+            <tr className="border-b border-gray-200 dark:border-gray-700"><td className="p-2 font-bold">Free Fire</td><td className="p-2 font-mono">𝗦𝗵𝗮𝗱𝗼𝘄</td><td className="p-2 text-emerald-600 font-bold">Sí</td></tr>
+            <tr className="border-b border-gray-200 dark:border-gray-700"><td className="p-2 font-bold">BGMI / PUBG</td><td className="p-2 font-mono">𝗞𝗶𝗻𝗴</td><td className="p-2 text-emerald-600 font-bold">Sí</td></tr>
+            <tr className="border-b border-gray-200 dark:border-gray-700"><td className="p-2 font-bold">Call of Duty Mobile</td><td className="p-2 font-mono">𝗦𝗻𝗶𝗽𝗲𝗿</td><td className="p-2 text-emerald-600 font-bold">Sí</td></tr>
+            <tr className="border-b border-gray-200 dark:border-gray-700"><td className="p-2 font-bold">Roblox</td><td className="p-2 font-mono">𝗣𝗿𝗼</td><td className="p-2 text-emerald-600 font-bold">Sí</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Negrita vs Otros Estilos: ¿Cuál Elegir?</h2>
+      <div className="overflow-x-auto my-4">
+        <table className="w-full text-sm border-collapse">
+          <thead><tr className="bg-gray-100 dark:bg-gray-800"><th className="border border-gray-200 dark:border-gray-700 p-2 text-left">Estilo</th><th className="border border-gray-200 dark:border-gray-700 p-2 text-left">Ejemplo</th><th className="border border-gray-200 dark:border-gray-700 p-2 text-left">Mejor Para</th><th className="border border-gray-200 dark:border-gray-700 p-2 text-left">Compatibilidad</th></tr></thead>
+          <tbody>
+            <tr className="border-b border-gray-200 dark:border-gray-700"><td className="p-2 font-bold">Negrita Sans</td><td className="p-2 font-mono">𝗧𝗲𝘅𝘁</td><td className="p-2">Bios, títulos, énfasis</td><td className="p-2 text-emerald-600 font-bold">99.8%</td></tr>
+            <tr className="border-b border-gray-200 dark:border-gray-700"><td className="p-2 font-bold">Cursiva</td><td className="p-2 font-mono">𝘛𝘦𝘹𝘵</td><td className="p-2">Perfiles elegantes</td><td className="p-2 text-emerald-600 font-bold">98%</td></tr>
+            <tr className="border-b border-gray-200 dark:border-gray-700"><td className="p-2 font-bold">Gótico</td><td className="p-2 font-mono">𝔗𝔢𝔵𝔱</td><td className="p-2">Gaming, estilo dramático</td><td className="p-2 text-amber-600 font-bold">95%</td></tr>
+            <tr className="border-b border-gray-200 dark:border-gray-700"><td className="p-2 font-bold">Versalitas</td><td className="p-2 font-mono">ᴛᴇxᴛ</td><td className="p-2">Limpio, profesional</td><td className="p-2 text-emerald-600 font-bold">99%</td></tr>
+          </tbody>
+        </table>
+      </div>
+
       <h2>Preguntas Frecuentes</h2>
       <div className="space-y-3 my-6">
         <div className="p-4 bg-gray-50 dark:bg-gray-800/60 rounded-xl border border-gray-200 dark:border-gray-700">
@@ -70,6 +99,12 @@ export default function BlogPost() {
           <p className="text-sm text-gray-600 dark:text-gray-400">Sí, funciona en cualquier iPhone con iOS 10+, dispositivos Android 7.0+, Windows, macOS y Linux.</p>
         </div>
       </div>
+    <h2>Lecturas Relacionadas</h2>
+      <ul className="list-disc list-inside text-gray-700 dark:text-gray-300 space-y-1 my-4">
+        <li><Link href="/es/blog/texto-elegante-instagram" className="text-brand hover:underline">Texto Elegante para Instagram</Link></li>
+        <li><Link href="/es/blog/generador-texto-invisible-guia" className="text-brand hover:underline">Guía del Texto Invisible</Link></li>
+        <li><Link href="/es/blog/como-enviar-mensaje-en-blanco-whatsapp" className="text-brand hover:underline">Mensaje en Blanco en WhatsApp</Link></li>
+      </ul>
     </BlogLayoutES>
   );
 }

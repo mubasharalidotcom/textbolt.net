@@ -1,20 +1,25 @@
 import { useState, useEffect } from 'react';
 import SEOHead from '../components/SEOHead';
 import Link from 'next/link';
-import { FaCalendar, FaClock, FaArrowRight, FaBook, FaArrowUpFromBracket, FaWhatsapp, FaTwitter, FaCopy, FaCheck } from 'react-icons/fa6';
+import { 
+  FaCalendar, FaClock, FaArrowRight, FaBookOpen, FaArrowUpFromBracket, 
+  FaWhatsapp, FaTwitter, FaCopy, FaCheck, FaHouse, FaList, FaBolt,
+  FaGhost, FaHeart, FaFire, FaWandMagicSparkles, FaFont, FaGamepad,
+  FaBullseye, FaCrown, FaComment, FaHashtag
+} from 'react-icons/fa6';
 
 const ALL_SPANISH_BLOG_POSTS = [
-  { slug: 'como-enviar-mensaje-en-blanco-whatsapp', title: 'Cómo Enviar un Mensaje en Blanco en WhatsApp', tags: ['WhatsApp', 'Texto Invisible'], icon: '👻' },
-  { slug: 'te-quiero-1000-veces-copiar-pegar', title: 'Te Quiero 1000 Veces Copiar y Pegar', tags: ['WhatsApp', 'Repetidor'], icon: '❤️' },
-  { slug: 'spam-emojis-whatsapp', title: 'Spam de Emojis en WhatsApp', tags: ['WhatsApp', 'Emojis'], icon: '🔥' },
-  { slug: 'texto-elegante-instagram', title: 'Texto Elegante para Instagram', tags: ['Instagram', 'Texto Elegante'], icon: '✨' },
-  { slug: 'texto-en-negrita-generador', title: 'Generador de Texto en Negrita', tags: ['Negrita', 'Unicode'], icon: '𝗕' },
-  { slug: 'generador-nombres-free-fire', title: 'Nombres Estilosos para Free Fire', tags: ['Free Fire', 'Gaming'], icon: '🎮' },
-  { slug: 'nombres-estilo-bgmi', title: 'Nombres Estilosos para BGMI y PUBG', tags: ['BGMI', 'Gaming'], icon: '🎯' },
-  { slug: 'generador-nombres-estilosos-juegos', title: 'Generador de Nombres para Juegos', tags: ['Gaming', 'Nombres'], icon: '👑' },
-  { slug: 'guia-repetidor-texto-whatsapp', title: 'Guía del Repetidor de Texto para WhatsApp', tags: ['WhatsApp', 'Repetidor'], icon: '💬' },
-  { slug: 'generador-texto-invisible-guia', title: 'Guía del Generador de Texto Invisible', tags: ['Texto Invisible', 'Unicode'], icon: '🔤' },
-  { slug: 'texto-invisible-para-discord', title: 'Texto Invisible para Discord', tags: ['Discord', 'Texto Invisible'], icon: '💬' },
+  { slug: 'como-enviar-mensaje-en-blanco-whatsapp', title: 'Cómo Enviar un Mensaje en Blanco en WhatsApp', tags: ['WhatsApp', 'Texto Invisible'], FaIcon: FaGhost },
+  { slug: 'te-quiero-1000-veces-copiar-pegar', title: 'Te Quiero 1000 Veces Copiar y Pegar', tags: ['WhatsApp', 'Repetidor'], FaIcon: FaHeart },
+  { slug: 'spam-emojis-whatsapp', title: 'Spam de Emojis en WhatsApp', tags: ['WhatsApp', 'Emojis'], FaIcon: FaFire },
+  { slug: 'texto-elegante-instagram', title: 'Texto Elegante para Instagram', tags: ['Instagram', 'Texto Elegante'], FaIcon: FaWandMagicSparkles },
+  { slug: 'texto-en-negrita-generador', title: 'Generador de Texto en Negrita', tags: ['Negrita', 'Unicode'], FaIcon: FaFont },
+  { slug: 'generador-nombres-free-fire', title: 'Nombres Estilosos para Free Fire', tags: ['Free Fire', 'Gaming'], FaIcon: FaGamepad },
+  { slug: 'nombres-estilo-bgmi', title: 'Nombres Estilosos para BGMI y PUBG', tags: ['BGMI', 'Gaming'], FaIcon: FaBullseye },
+  { slug: 'generador-nombres-estilosos-juegos', title: 'Generador de Nombres para Juegos', tags: ['Gaming', 'Nombres'], FaIcon: FaCrown },
+  { slug: 'guia-repetidor-texto-whatsapp', title: 'Guía del Repetidor de Texto para WhatsApp', tags: ['WhatsApp', 'Repetidor'], FaIcon: FaComment },
+  { slug: 'generador-texto-invisible-guia', title: 'Guía del Generador de Texto Invisible', tags: ['Texto Invisible', 'Unicode'], FaIcon: FaHashtag },
+  { slug: 'texto-invisible-para-discord', title: 'Texto Invisible para Discord', tags: ['Discord', 'Texto Invisible'], FaIcon: FaComment },
 ];
 
 function useTableOfContents() {
@@ -66,6 +71,16 @@ export default function BlogLayoutES({ children, title, description, date, readT
     "url": `https://textbolt.net${canonical}`
   };
 
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://textbolt.net/es/" },
+      { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://textbolt.net/es/blog" },
+      { "@type": "ListItem", "position": 3, "name": title, "item": `https://textbolt.net${canonical}` }
+    ]
+  };
+
   return (
     <>
       <SEOHead
@@ -75,7 +90,7 @@ export default function BlogLayoutES({ children, title, description, date, readT
         canonical={canonical}
         keywords={tags.join(', ')}
         type="article"
-        schema={[articleSchema]}
+        schema={[articleSchema, breadcrumbSchema]}
         hreflangEn={hreflangEn}
         hreflangEs={canonical}
       />
@@ -84,9 +99,9 @@ export default function BlogLayoutES({ children, title, description, date, readT
       <section className="bg-gradient-to-br from-emerald-50 via-white to-green-50 dark:from-gray-900 dark:via-gray-950 dark:to-emerald-950/20 py-6 sm:py-10 border-b border-gray-200 dark:border-gray-800">
         <div className="max-w-3xl mx-auto px-4">
           <nav className="flex flex-wrap items-center gap-1.5 text-xs text-gray-500 mb-4">
-            <Link href="/es/" className="hover:text-brand flex items-center gap-1"><span>🏠</span> Inicio</Link>
+            <Link href="/es/" className="hover:text-brand flex items-center gap-1"><FaHouse className="text-[11px]" /> Inicio</Link>
             <span>/</span>
-            <Link href="/es/blog" className="hover:text-brand flex items-center gap-1"><FaBook /> Blog</Link>
+            <Link href="/es/blog" className="hover:text-brand flex items-center gap-1"><FaBookOpen className="text-[11px]" /> Blog</Link>
             <span>/</span>
             <span className="text-gray-700 dark:text-gray-300 truncate max-w-[140px] sm:max-w-[280px]">{title}</span>
           </nav>
@@ -110,7 +125,7 @@ export default function BlogLayoutES({ children, title, description, date, readT
         {/* Table of Contents */}
         {headings.length > 3 && (
           <div className="mb-8 p-4 bg-gray-50 dark:bg-gray-800/60 rounded-xl border border-gray-200 dark:border-gray-700">
-            <h3 className="text-xs font-bold text-gray-700 dark:text-gray-300 uppercase tracking-wider mb-2">📑 Índice de Contenidos</h3>
+            <h3 className="text-xs font-bold text-gray-700 dark:text-gray-300 uppercase tracking-wider mb-2 flex items-center gap-1.5"><FaList className="text-[11px]" /> Índice de Contenidos</h3>
             <ul className="space-y-1">
               {headings.map(h => (
                 <li key={h.id}>
@@ -137,15 +152,18 @@ export default function BlogLayoutES({ children, title, description, date, readT
         {/* Related Posts */}
         {relatedPosts.length > 0 && (
           <div className="mt-12 pt-8 border-t border-gray-200 dark:border-gray-800">
-            <h3 className="text-lg font-bold text-gray-900 dark:text-gray-100 mb-4">Artículos Relacionados</h3>
+            <h3 className="text-lg font-bold text-gray-900 dark:text-gray-100 mb-4 flex items-center gap-2"><FaBookOpen className="text-brand text-sm" /> Artículos Relacionados</h3>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              {relatedPosts.map(p => (
-                <Link key={p.slug} href={`/es/blog/${p.slug}`} className="p-3.5 bg-gray-50 dark:bg-gray-800/60 rounded-xl border border-gray-200 dark:border-gray-700 hover:border-brand transition-all group">
-                  <div className="text-xl mb-1">{p.icon}</div>
-                  <h4 className="text-xs font-bold text-gray-800 dark:text-gray-200 group-hover:text-brand transition-colors line-clamp-2">{p.title}</h4>
-                  <span className="text-[10px] text-gray-400 mt-2 inline-flex items-center gap-0.5">Leer <FaArrowRight className="text-[8px]" /></span>
-                </Link>
-              ))}
+              {relatedPosts.map(p => {
+                const PostIcon = p.FaIcon;
+                return (
+                  <Link key={p.slug} href={`/es/blog/${p.slug}`} className="p-3.5 bg-gray-50 dark:bg-gray-800/60 rounded-xl border border-gray-200 dark:border-gray-700 hover:border-brand transition-all group">
+                    <PostIcon className="text-xl text-brand mb-1" />
+                    <h4 className="text-xs font-bold text-gray-800 dark:text-gray-200 group-hover:text-brand transition-colors line-clamp-2">{p.title}</h4>
+                    <span className="text-[10px] text-gray-400 mt-2 inline-flex items-center gap-0.5">Leer <FaArrowRight className="text-[8px]" /></span>
+                  </Link>
+                );
+              })}
             </div>
           </div>
         )}
@@ -154,8 +172,8 @@ export default function BlogLayoutES({ children, title, description, date, readT
         <div className="mt-12 p-6 rounded-2xl bg-gradient-to-r from-emerald-500 to-green-600 text-white text-center">
           <h3 className="text-xl font-bold mb-2">¡Prueba las Herramientas de TextBolt Gratis!</h3>
           <p className="text-sm text-emerald-100 mb-4">Repite texto hasta 100,000 veces, genera caracteres invisibles y fuentes elegantes al instante.</p>
-          <Link href="/es/" className="inline-block px-6 py-2.5 bg-white text-emerald-700 font-bold rounded-xl shadow-lg hover:bg-emerald-50 transition-all text-sm">
-            ⚡ Abrir Repetidor de Texto
+          <Link href="/es/" className="inline-block px-6 py-2.5 bg-white text-emerald-700 font-bold rounded-xl shadow-lg hover:bg-emerald-50 transition-all text-sm flex items-center gap-1.5 justify-center">
+            <FaBolt className="text-brand" /> Abrir Repetidor de Texto
           </Link>
         </div>
       </div>

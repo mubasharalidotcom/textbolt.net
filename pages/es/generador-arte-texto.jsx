@@ -3,7 +3,8 @@ import SEOHead from '../../components/SEOHead';
 import Link from 'next/link';
 import { Clipboard } from '../../lib/engine';
 import {
-  FaStar, FaCopy, FaCheck, FaRepeat, FaWandMagicSparkles, FaGhost, FaHashtag, FaWhatsapp, FaPalette
+  FaStar, FaCopy, FaCheck, FaRepeat, FaWandMagicSparkles, FaGhost, FaHashtag, FaWhatsapp, FaPalette,
+  FaHeart, FaBoxOpen, FaBorderAll, FaFaceSmile, FaChampagneGlasses
 } from 'react-icons/fa6';
 
 const TEXT_ARTS = [
@@ -85,13 +86,13 @@ const TEXT_ARTS = [
 ];
 
 const CATEGORIES = [
-  { id: 'all', label: 'Todos', icon: '🎨' },
-  { id: 'love', label: 'Amor', icon: '❤️' },
-  { id: 'sparkle', label: 'Estrellas', icon: '⭐' },
-  { id: 'box', label: 'Cajas', icon: '📦' },
-  { id: 'border', label: 'Bordes', icon: '🖼️' },
-  { id: 'animals', label: 'Caritas', icon: '😺' },
-  { id: 'party', label: 'Fiesta', icon: '🎉' },
+  { id: 'all', label: 'Todos', FaIcon: FaPalette },
+  { id: 'love', label: 'Amor', FaIcon: FaHeart },
+  { id: 'sparkle', label: 'Estrellas', FaIcon: FaStar },
+  { id: 'box', label: 'Cajas', FaIcon: FaBoxOpen },
+  { id: 'border', label: 'Bordes', FaIcon: FaBorderAll },
+  { id: 'animals', label: 'Caritas', FaIcon: FaFaceSmile },
+  { id: 'party', label: 'Fiesta', FaIcon: FaChampagneGlasses },
 ];
 
 export default function GeneradorArteTexto() {
@@ -142,12 +143,15 @@ export default function GeneradorArteTexto() {
 
         {/* Filtro de Categorías */}
         <div className="flex flex-nowrap overflow-x-auto gap-1.5 mb-4 pb-1">
-          {CATEGORIES.map(cat => (
-            <button key={cat.id} onClick={() => setActiveCategory(cat.id)}
-              className={`flex-shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border transition-all active:scale-95 ${activeCategory === cat.id ? 'bg-pink-500 text-white border-pink-500' : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 border-gray-200 dark:border-gray-700'}`}>
-              {cat.icon} {cat.label}
-            </button>
-          ))}
+          {CATEGORIES.map(cat => {
+            const CatIcon = cat.FaIcon;
+            return (
+              <button key={cat.id} onClick={() => setActiveCategory(cat.id)}
+                className={`flex-shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border transition-all active:scale-95 flex items-center gap-1 ${activeCategory === cat.id ? 'bg-pink-500 text-white border-pink-500' : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 border-gray-200 dark:border-gray-700'}`}>
+                <CatIcon className="text-[10px]" /> {cat.label}
+              </button>
+            );
+          })}
         </div>
 
         {/* Cuadrícula de Arte */}

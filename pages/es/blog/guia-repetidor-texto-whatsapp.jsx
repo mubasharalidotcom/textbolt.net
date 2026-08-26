@@ -6,7 +6,7 @@ export default function BlogPost() {
     <BlogLayoutES
       title="Guía del Repetidor de Texto para WhatsApp: Repite Mensajes"
       description="Aprende a usar el repetidor de texto para WhatsApp. Envía mensajes de amor, disculpas, cumpleaños y emojis repetidos hasta 100,000 veces al instante."
-      date="20 de Enero de 2025"
+      date="27 de Agosto de 2026"
       readTime="5 min de lectura"
       tags={['WhatsApp', 'Repetidor de Texto', 'Mensajes Largos', 'Emojis WhatsApp', 'Guía']}
       canonical="/es/blog/guia-repetidor-texto-whatsapp"
@@ -56,6 +56,22 @@ export default function BlogPost() {
         <li><strong>Numeración Automática:</strong> Activa la casilla de numerar líneas si quieres hacer listas ordenadas (1. 2. 3...) o retos divertidos.</li>
       </ul>
 
+      <h2>¿Puedo Repetir Emojis?</h2>
+      <p>
+        ¡Por supuesto! El repetidor de texto de TextBolt funciona perfectamente con cualquier emoji o combinación de emojis. Puedes repetir corazones (❤️), fuego (🔥), risas (😂), celebraciones (🎉) y cualquier otro emoji miles de veces. Es perfecto para crear "bombs" de emojis para WhatsApp.
+      </p>
+
+      <h2>Funciona en Todos los Dispositivos</h2>
+      <p>
+        El repetidor de texto de TextBolt funciona directamente en tu navegador, sin necesidad de descargar aplicaciones. Es compatible con:
+      </p>
+      <ul className="list-disc list-inside text-gray-700 dark:text-gray-300 space-y-1 my-4">
+        <li><strong>Android</strong> — Chrome, Samsung Internet, Firefox</li>
+        <li><strong>iPhone / iPad</strong> — Safari, Chrome</li>
+        <li><strong>Ordenador</strong> — Windows, Mac, Linux</li>
+        <li><strong>WhatsApp Web</strong> — Copia y pega directamente</li>
+      </ul>
+
       <h2>Preguntas Frecuentes</h2>
       <div className="space-y-3 my-6">
         <div className="p-4 bg-gray-50 dark:bg-gray-800/60 rounded-xl border border-gray-200 dark:border-gray-700">
@@ -67,6 +83,12 @@ export default function BlogPost() {
           <p className="text-sm text-gray-600 dark:text-gray-400">¡Por supuesto! Puedes escribir o pegar cualquier combinación de emojis y repetirla tantas veces como quieras.</p>
         </div>
       </div>
+    <h2>Lecturas Relacionadas</h2>
+      <ul className="list-disc list-inside text-gray-700 dark:text-gray-300 space-y-1 my-4">
+        <li><Link href="/es/blog/como-enviar-mensaje-en-blanco-whatsapp" className="text-brand hover:underline">Mensaje en Blanco en WhatsApp</Link></li>
+        <li><Link href="/es/blog/spam-emojis-whatsapp" className="text-brand hover:underline">Spam de Emojis en WhatsApp</Link></li>
+        <li><Link href="/es/blog/te-quiero-1000-veces-copiar-pegar" className="text-brand hover:underline">Te Quiero 1000 Veces</Link></li>
+      </ul>
     </BlogLayoutES>
   );
 }
