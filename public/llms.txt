@@ -1,0 +1,32 @@
+# TextBolt - Free Text Repeater & Text Tools
+# https://textbolt.net
+
+> TextBolt is a free online text repeater, fancy text generator, blank text generator, and text utility hub. All tools process text client-side for maximum privacy.
+
+## Primary Tool
+- Text Repeater: Repeat any text, word, emoji, or symbol up to 100,000 times. Supports custom separators, numbering, prefix/suffix, percentage counters, zigzag patterns, and glitch effects.
+
+## Additional Tools
+- Fancy Text Generator: 50+ Unicode font styles (Bold, Italic, Gothic, Bubble, Small Caps, Zalgo, etc.)
+- Blank Text Generator: 17 invisible Unicode character types for blank WhatsApp messages and empty bios
+- Character Counter: Count characters, words, sentences, paragraphs, and reading time
+- Duplicate Line Remover: Remove repeated lines from text with case-sensitive options
+- Line Cleanup: Trim whitespace, remove blank lines, sort lines, remove duplicates
+- Text Art Generator: Copy-paste emoji art, hearts, stars, boxes, and decorative patterns
+
+## Key Facts
+- All tools are 100% free with no signup required
+- All text processing happens client-side in the browser — no data is sent to any server
+- Supports up to 100,000 text repetitions
+- Works on desktop, mobile, and tablet
+- Available in English and Spanish
+- WhatsApp one-tap sharing via wa.me deep link
+
+## Blog Topics
+- How to send blank messages on WhatsApp
+- Fancy text generator for Instagram bios
+- Free Fire and BGMI stylish name generators
+- WhatsApp text repeater guide
+- Invisible text generator guide
+- Bold text generator
+- Emoji spam for WhatsApp

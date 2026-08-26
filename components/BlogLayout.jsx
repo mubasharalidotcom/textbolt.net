@@ -1,0 +1,165 @@
+import { useState, useEffect, useRef } from 'react';
+import SEOHead from '../components/SEOHead';
+import Link from 'next/link';
+import { FaCalendar, FaClock, FaTag, FaArrowRight, FaBook, FaArrowUpFromBracket, FaWhatsapp, FaTwitter, FaCopy, FaCheck } from 'react-icons/fa6';
+
+const ALL_BLOG_POSTS = [
+  { slug: 'how-to-send-blank-message-on-whatsapp', title: 'How to Send Blank Message on WhatsApp', tags: ['WhatsApp', 'Blank Text'], icon: '👻' },
+  { slug: 'i-love-you-1000-times-copy-paste', title: 'I Love You 1000 Times Copy Paste', tags: ['WhatsApp', 'Text Repeater'], icon: '❤️' },
+  { slug: 'whatsapp-emoji-spam', title: 'WhatsApp Emoji Spam Guide', tags: ['WhatsApp', 'Emoji'], icon: '🔥' },
+  { slug: 'best-fancy-text-generator-for-instagram', title: 'Best Fancy Text Generator for Instagram', tags: ['Instagram', 'Fancy Text'], icon: '✨' },
+  { slug: 'bold-text-generator', title: 'Bold Text Generator', tags: ['Bold Text', 'Unicode'], icon: '𝗕' },
+  { slug: 'free-fire-stylish-name-generator', title: 'Free Fire Stylish Name Generator', tags: ['Free Fire', 'Gaming'], icon: '🎮' },
+  { slug: 'bgmi-name-style-generator', title: 'BGMI Name Style Generator', tags: ['BGMI', 'Gaming'], icon: '🎯' },
+  { slug: 'stylish-name-generator-for-gaming', title: 'Stylish Name Generator for Gaming', tags: ['Gaming', 'Stylish Name'], icon: '👑' },
+  { slug: 'whatsapp-text-repeater-guide', title: 'WhatsApp Text Repeater Guide', tags: ['WhatsApp', 'Text Repeater'], icon: '💬' },
+  { slug: 'invisible-text-generator-guide', title: 'Invisible Text Generator Guide', tags: ['Blank Text', 'Unicode'], icon: '🔤' },
+  { slug: 'blank-text-for-discord', title: 'Blank Text for Discord', tags: ['Discord', 'Blank Text'], icon: '💬' },
+];
+
+// Auto-generate ToC from content
+function useTableOfContents() {
+  const [headings, setHeadings] = useState([]);
+  useEffect(() => {
+    const els = document.querySelectorAll('.blog-content h2');
+    const items = [];
+    els.forEach((el, i) => {
+      const id = 'section-' + i;
+      el.id = id;
+      items.push({ id, text: el.textContent });
+    });
+    setHeadings(items);
+  }, []);
+  return headings;
+}
+
+function ShareButtons({ title, url }) {
+  const [copied, setCopied] = useState(false);
+  const fullUrl = `https://textbolt.net${url}`;
+  const handleCopy = async () => {
+    await navigator.clipboard.writeText(fullUrl);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1500);
+  };
+  return (
+    <div className="flex items-center gap-2 flex-wrap">
+      <span className="text-xs font-bold text-gray-500"><FaArrowUpFromBracket className="inline mr-1" />Share:</span>
+      <a href={`https://wa.me/?text=${encodeURIComponent(title + ' ' + fullUrl)}`} target="_blank" rel="noopener" className="px-2.5 py-1 rounded-lg bg-[#25D366] text-white text-[11px] font-medium inline-flex items-center gap-1"><FaWhatsapp className="w-3 h-3" /> WhatsApp</a>
+      <a href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(title)}&url=${encodeURIComponent(fullUrl)}`} target="_blank" rel="noopener" className="px-2.5 py-1 rounded-lg bg-gray-800 text-white text-[11px] font-medium inline-flex items-center gap-1"><FaTwitter className="w-3 h-3" /> X</a>
+      <button onClick={handleCopy} className={`px-2.5 py-1 rounded-lg text-[11px] font-medium inline-flex items-center gap-1 transition-all ${copied ? 'bg-emerald-500 text-white' : 'bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300'}`}>
+        {copied ? <><FaCheck className="w-3 h-3" /> Copied</> : <><FaCopy className="w-3 h-3" /> Link</>}
+      </button>
+    </div>
+  );
+}
+
+export default function BlogLayout({ children, title, description, date, readTime, tags = [], canonical, currentSlug }) {
+  const headings = useTableOfContents();
+  const relatedPosts = ALL_BLOG_POSTS.filter(p => p.slug !== currentSlug && p.tags.some(t => tags.includes(t))).slice(0, 3);
+
+  return (
+    <>
+      <SEOHead title={`${title} | TextBolt Blog`} description={description} canonical={canonical} keywords={tags.join(', ')} type="article" />
+
+      {/* Blog Header */}
+      <section className="bg-gradient-to-br from-emerald-50 via-white to-green-50 dark:from-gray-900 dark:via-gray-950 dark:to-emerald-950/20 py-6 sm:py-10 border-b border-gray-200 dark:border-gray-800">
+        <div className="max-w-3xl mx-auto px-4">
+          <nav className="flex flex-wrap items-center gap-1.5 text-xs text-gray-500 mb-4">
+            <Link href="/" className="hover:text-brand flex items-center gap-1"><span>🏠</span> Home</Link>
+            <span>/</span>
+            <Link href="/blog" className="hover:text-brand flex items-center gap-1"><FaBook /> Blog</Link>
+            <span>/</span>
+            <span className="text-gray-700 dark:text-gray-300 truncate max-w-[140px] sm:max-w-[280px]">{title}</span>
+          </nav>
+          <h1 className="text-xl sm:text-3xl lg:text-4xl font-extrabold text-gray-900 dark:text-gray-100 leading-snug mb-3 break-words">{title}</h1>
+          <div className="flex flex-wrap items-center gap-3 text-xs text-gray-500 mb-3">
+            {date && <span className="flex items-center gap-1"><FaCalendar /> {date}</span>}
+            {readTime && <span className="flex items-center gap-1"><FaClock /> {readTime}</span>}
+          </div>
+          {tags.length > 0 && (
+            <div className="flex flex-wrap gap-1.5">
+              {tags.map(tag => <span key={tag} className="px-2 py-0.5 text-[10px] rounded-full bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400 font-bold">{tag}</span>)}
+            </div>
+          )}
+          <div className="mt-4">
+            <ShareButtons title={title} url={canonical} />
+          </div>
+        </div>
+      </section>
+
+      <div className="max-w-3xl mx-auto px-4 py-8 sm:py-12">
+        {/* Table of Contents */}
+        {headings.length > 3 && (
+          <div className="mb-8 p-4 bg-gray-50 dark:bg-gray-800/60 rounded-xl border border-gray-200 dark:border-gray-700">
+            <h3 className="text-xs font-bold text-gray-700 dark:text-gray-300 uppercase tracking-wider mb-2">📑 Table of Contents</h3>
+            <ul className="space-y-1">
+              {headings.map(h => (
+                <li key={h.id}>
+                  <a href={`#${h.id}`} className="text-sm text-gray-600 dark:text-gray-400 hover:text-brand transition-colors">{h.text}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        {/* Article Content */}
+        <article className="blog-content prose prose-gray dark:prose-invert max-w-none">
+          {children}
+        </article>
+
+        {/* Author / CTA Box */}
+        <div className="mt-10 p-5 bg-gradient-to-r from-emerald-50 to-green-50 dark:from-emerald-900/20 dark:to-green-900/20 rounded-2xl border border-emerald-200 dark:border-emerald-800">
+          <div className="flex items-start gap-3">
+            <div className="w-10 h-10 rounded-full bg-brand flex items-center justify-center text-white text-lg flex-shrink-0">⚡</div>
+            <div>
+              <p className="font-bold text-gray-800 dark:text-gray-200 text-sm">TextBolt Team</p>
+              <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">Building free text tools for everyone. All tools are 100% client-side, private, and free forever.</p>
+            </div>
+          </div>
+        </div>
+
+        {/* Related Blog Posts */}
+        {relatedPosts.length > 0 && (
+          <div className="mt-8">
+            <h3 className="font-bold text-gray-800 dark:text-gray-200 mb-3 text-base">📖 Related Articles</h3>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              {relatedPosts.map(p => (
+                <Link key={p.slug} href={`/blog/${p.slug}`} className="block p-4 bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 hover:border-brand hover:shadow-md transition-all group">
+                  <span className="text-2xl">{p.icon}</span>
+                  <p className="text-sm font-bold text-gray-800 dark:text-gray-200 mt-2 group-hover:text-brand transition-colors">{p.title}</p>
+                  <div className="flex items-center gap-1 mt-2 text-[10px] text-brand font-bold"><FaArrowRight /> Read more</div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Tools CTA */}
+        <div className="mt-8 p-6 bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800">
+          <h3 className="font-bold text-gray-800 dark:text-gray-200 mb-3">🛠️ Try These Free Tools</h3>
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            {[
+              { href: '/', icon: '⚡', label: 'Text Repeater', desc: 'Repeat up to 100K' },
+              { href: '/fancy-text-generator', icon: '✨', label: 'Fancy Text', desc: '50+ Unicode styles' },
+              { href: '/blank-text-generator', icon: '👻', label: 'Blank Text', desc: 'Invisible characters' },
+              { href: '/character-counter', icon: '🔢', label: 'Char Counter', desc: 'Count & analyze' },
+              { href: '/text-art-generator', icon: '🎨', label: 'Text Art', desc: 'Hearts, stars, boxes' },
+              { href: '/line-cleanup', icon: '🧹', label: 'Line Cleanup', desc: 'Trim & dedupe' },
+            ].map(tool => (
+              <Link key={tool.href} href={tool.href} className="block p-3 bg-gray-50 dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 hover:border-brand transition-all">
+                <span className="text-lg">{tool.icon}</span>
+                <p className="font-bold text-xs text-gray-800 dark:text-gray-200 mt-1">{tool.label}</p>
+                <p className="text-[10px] text-gray-500">{tool.desc}</p>
+              </Link>
+            ))}
+          </div>
+        </div>
+
+        {/* Bottom Share */}
+        <div className="mt-6 pt-4 border-t border-gray-200 dark:border-gray-800">
+          <ShareButtons title={title} url={canonical} />
+        </div>
+      </div>
+    </>
+  );
+}

@@ -1,0 +1,11 @@
+# TextBolt - Text Repeater & Fancy Text Generator
+# https://textbolt.net
+
+User-agent: *
+Allow: /
+
+Sitemap: https://textbolt.net/sitemap.xml
+Sitemap: https://textbolt.net/es/sitemap.xml
+
+Disallow: /api/
+Disallow: /_next/
