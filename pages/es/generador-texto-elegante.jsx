@@ -99,6 +99,17 @@ export default function GeneradorTextoElegante() {
     window.open(url, '_blank');
   };
 
+  const faqs = [
+    { q: '¿Qué es un generador de texto elegante?', a: 'Convierte texto normal en caracteres Unicode con aspecto de otra fuente. Escribes tu texto, eliges uno de los 54 estilos, lo copias y lo pegas en una bio, un nombre, un pie de foto o un chat. El resultado es texto real, no una imagen, así que conserva su estilo al pegarlo.' },
+    { q: '¿Este generador de texto elegante es gratis?', a: 'Sí. Los 54 estilos son gratis, sin registro y sin límite de conversiones. Todo funciona en tu navegador, así que tu texto no se envía a ningún servidor.' },
+    { q: '¿Funciona el texto elegante en Instagram y WhatsApp?', a: 'Sí, en el nombre para mostrar, la bio, los pies de foto, los estados y los mensajes. No funciona en el nombre de usuario con @, porque solo admite letras, números y guiones bajos normales. Si un estilo decorativo se ve roto en un teléfono antiguo, cambia a Negrita o Cursiva.' },
+    { q: '¿Puedo usar texto elegante para mi nombre en un juego?', a: 'Sí. El Gótico, la Burbuja y los estilos con marcos o corchetes son populares en Free Fire, BGMI y PUBG. Mantén el nombre corto y evita demasiados símbolos, porque tus compañeros aún deben poder buscarte y escribir tu nombre.' },
+    { q: '¿Por qué la ñ y las vocales con acento se quedan normales?', a: 'Unicode solo incluye versiones estilizadas de las letras de la A a la Z sin acentos. La ñ, á, é, í, ó, ú y los signos ¡ y ¿ no tienen equivalente decorativo, así que permanecen en la fuente normal dentro del texto estilizado. Es normal y le pasa a todos los generadores de este tipo.' },
+    { q: '¿Por qué los números se quedan normales en algunos estilos?', a: 'Unicode solo incluye dígitos estilizados para algunos alfabetos. Negrita, Monoespaciado y Ancho completo sí los tienen, así que 101 se convierte en 𝟭𝟬𝟭. Cursiva, Caligrafía y Gótico no, por lo que los números quedan en la fuente normal.' },
+    { q: '¿Encontrarán mi perfil si mi bio está en texto elegante?', a: 'Los buscadores y la búsqueda dentro de las apps coinciden con letras normales, así que una bio escrita solo con caracteres elegantes no aparecerá en búsquedas normales. Deja tu nombre o tu palabra clave principal en texto normal en alguna parte de la bio y usa el texto elegante como decoración.' },
+    { q: '¿Qué es el texto Zalgo o glitch?', a: 'El Zalgo apila pequeñas marcas combinantes encima y debajo de cada letra y crea un aspecto corrupto y distorsionado. Esta página tiene versiones suave y fuerte. Algunas apps recortan esas marcas, así que el Zalgo fuerte puede romperse o verse distinto al pegarlo. Pruébalo antes en la app de destino.' },
+  ];
+
   const fancySchemas = [
     {
       "@context": "https://schema.org",
@@ -106,17 +117,21 @@ export default function GeneradorTextoElegante() {
       "name": "Generador de Texto Elegante",
       "url": "https://textbolt.net/es/generador-texto-elegante",
       "applicationCategory": "UtilitiesApplication",
-      "operatingSystem": "All",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
-      "description": "Convierte texto normal en más de 50 fuentes Unicode elegantes: Negrita, Cursiva, Gótico, Círculos, Burbuja, Zalgo y Versalitas."
+      "operatingSystem": "Any",
+      "inLanguage": "es",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "dateModified": "2026-12-14",
+      "description": "Convierte texto en 54 fuentes Unicode elegantes: negrita, cursiva, gótico, burbuja, Zalgo y versalitas."
     },
     {
       "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://textbolt.net/es/" },
-        { "@type": "ListItem", "position": 2, "name": "Generador de Texto Elegante", "item": "https://textbolt.net/es/generador-texto-elegante" }
-      ]
+      "@type": "FAQPage",
+      "inLanguage": "es",
+      "mainEntity": faqs.map(f => ({
+        "@type": "Question",
+        "name": f.q,
+        "acceptedAnswer": { "@type": "Answer", "text": f.a }
+      }))
     }
   ];
 
@@ -124,8 +139,8 @@ export default function GeneradorTextoElegante() {
     <>
       <SEOHead
         lang="es"
-        title="✨ Generador de Texto Elegante — +50 Fuentes Bonitas Online"
-        description="Convierte texto en +50 fuentes bonitas: Negrita, Cursiva, Gótico y Burbuja. Copia al instante para Instagram, WhatsApp, TikTok y Free Fire."
+        title="Generador de texto elegante gratis: 54 fuentes bonitas"
+        description="Usa este generador de texto elegante gratis para convertir tu texto en 54 fuentes Unicode. Copia y pega negrita, cursiva, gótico y burbuja donde quieras."
         canonical="/es/generador-texto-elegante"
         keywords="Generador de Texto Elegante, Fuentes Bonitas, Letras Bonitas, Conversor de Letras, Fuentes para Instagram, Nombres para Free Fire, Fuentes Unicode"
         schema={fancySchemas}
@@ -138,9 +153,9 @@ export default function GeneradorTextoElegante() {
         <div className="max-w-4xl mx-auto px-4 text-center">
           <h1 className="text-2xl sm:text-4xl font-extrabold leading-tight">
             <span className="bg-gradient-to-r from-amber-500 to-orange-500 bg-clip-text text-transparent">Generador de Texto Elegante</span>
-            <span className="block text-gray-800 dark:text-gray-200 mt-1 text-lg sm:text-2xl">Más de 50 Estilos de Fuentes Unicode ✨</span>
+            <span className="block text-gray-800 dark:text-gray-200 mt-1 text-lg sm:text-2xl">54 estilos de fuentes Unicode para copiar</span>
           </h1>
-          <p className="mt-3 text-sm sm:text-base text-gray-600 dark:text-gray-400">Escribe texto, selecciona tu estilo favorito y cópialo al instante. Gratis y sin registro.</p>
+          <p className="mt-3 text-sm sm:text-base text-gray-600 dark:text-gray-400">Este <strong>generador de texto elegante</strong> gratis convierte tu texto en 54 fuentes Unicode. Escribe, elige un estilo, copia y pega donde quieras. Sin registro.</p>
         </div>
       </section>
 
@@ -226,31 +241,54 @@ export default function GeneradorTextoElegante() {
 
         {/* Contenido SEO Extenso */}
         <div className="mt-12 prose prose-gray dark:prose-invert max-w-none">
-          <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mb-4">¿Qué es un Generador de Texto Elegante?</h2>
+          <p className="text-xs text-gray-400 dark:text-gray-500 mb-6">Última actualización: 14 de diciembre de 2026</p>
+
+          <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mb-4">¿Qué es un generador de texto elegante?</h2>
           <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
-            Un <strong>generador de texto elegante</strong> (o conversor de fuentes bonitas) es una herramienta online gratuita que transforma el texto ordinario en tipografías estilizadas mediante caracteres Unicode especiales.
-            En lugar de instalar fuentes externas en tu dispositivo, el generador aprovecha los bloques tipográficos del estándar Unicode (Negrita matemática, Cursiva, Gótico, Versalitas, Símbolos circulares y Burbujas). Al ser caracteres de texto reales y no imágenes, funcionan en todas partes: biografías de Instagram, estados de WhatsApp, publicaciones de Facebook, perfiles de Twitter/X y nicks de videojuegos como Free Fire y PUBG.
+            Un <strong>generador de texto elegante</strong> convierte las letras normales en caracteres Unicode con
+            aspecto de otra fuente, listos para copiar y pegar. No se instala nada y no se crea ninguna imagen. El
+            resultado es texto real, así que se pega en bios de Instagram, mensajes de WhatsApp, apodos de Discord,
+            pies de foto de TikTok y perfiles de juegos igual que el texto normal. TextBolt incluye 54 estilos en
+            cinco grupos: Básicos, Decorativos, Divertidos, Tipográficos y Especiales.
+          </p>
+          <p className="text-gray-600 dark:text-gray-400 leading-relaxed mt-3">
+            La gente lo usa sobre todo para tres cosas: que un nombre o una bio destaque, dar estilo a un mensaje
+            corto antes de enviarlo y crear un nombre de jugador con símbolos. Si en lugar de dar estilo una vez
+            quieres enviar la misma palabra muchas veces, el <a href="/es/" className="text-brand font-semibold hover:underline">repetidor de texto</a> de
+            nuestra página principal hace ese trabajo.
           </p>
 
-          <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mt-8 mb-4">Cómo Usar el Generador de Fuentes Bonitas</h2>
-          <ol className="text-gray-600 dark:text-gray-400 space-y-2 list-decimal list-inside">
-            <li><strong>Escribe tu texto</strong> en el campo de entrada superior — tu nombre, frase para bio o publicación.</li>
-            <li><strong>Explora más de 50 estilos</strong> — revisa las categorías Básicos, Decorativos, Divertidos o Tipográficos.</li>
-            <li><strong>Haz clic en "Copiar"</strong> en el estilo que más te guste.</li>
-            <li><strong>Pega donde quieras</strong> — en tu biografía de Instagram, chat de WhatsApp o perfil de juego.</li>
+          <img src="/images/fancy-text-generator.webp" alt="Generador de texto elegante con fuentes Unicode en negrita cursiva y gótico" width="1200" height="630" loading="lazy" className="block w-full max-w-3xl h-auto mx-auto rounded-2xl border border-gray-200 dark:border-gray-800 my-6" />
+
+          <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mt-8 mb-4">Cómo usar este generador de texto elegante</h2>
+          <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
+            Escribe tu texto una vez y todos los estilos se actualizan al instante. No hay botón de generar ni
+            registro.
+          </p>
+          <ol className="text-gray-600 dark:text-gray-400 space-y-2 list-decimal list-inside mt-3">
+            <li><strong>Escribe o pega tu texto</strong> en el campo de arriba. El texto corto funciona mejor: un nombre, una línea de bio o un pie de foto. Los botones de frases rápidas rellenan mensajes comunes como &quot;¡Feliz Cumpleaños!&quot; para probar estilos enseguida.</li>
+            <li><strong>Acota la lista.</strong> Usa las pestañas de categorías (Básicos, Decorativos, Divertidos, Tipográficos, Especiales) o busca por nombre de estilo, por ejemplo &quot;gótico&quot; o &quot;burbuja&quot;. Cada pestaña muestra cuántos estilos contiene.</li>
+            <li><strong>Haz clic en cualquier tarjeta de estilo</strong> para cargarla en la vista previa de arriba, donde puedes leerla en tamaño grande antes de copiarla.</li>
+            <li><strong>Cópialo.</strong> Usa el icono de copiar de la tarjeta o el botón &quot;Copiar Estilo&quot; bajo la vista previa. El botón de WhatsApp abre WhatsApp con el texto ya rellenado.</li>
+            <li><strong>Pégalo</strong> en tu bio, campo de nombre, pie de foto o chat. Si un estilo se ve roto en una app, prueba un estilo básico como Negrita, que se muestra bien en casi todas partes.</li>
           </ol>
 
-          <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mt-8 mb-4">Estilos de Fuentes Populares Disponibles</h2>
+          <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mt-8 mb-4">Ejemplos de texto elegante para copiar</h2>
+          <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
+            Aquí está el mismo texto, &quot;Feliz Cumpleaños&quot;, en ocho de los estilos de arriba. Son las salidas exactas
+            que produce la herramienta, así que lo que ves aquí es lo que pegarás. Fíjate en la ñ: se queda normal en
+            todos los estilos, porque Unicode no tiene una ñ decorativa.
+          </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 not-prose mt-4">
             {[
-              { name: 'Negrita (Bold)', example: '𝗧𝗲𝘅𝘁𝗕𝗼𝗹𝗱', use: 'Biografías de Instagram, títulos y énfasis' },
-              { name: 'Cursiva (Italic)', example: '𝘛𝘦𝘹𝘵𝘉𝘰𝘭𝘥', use: 'Perfiles elegantes y descripciones estéticas' },
-              { name: 'Caligrafía (Script / Cursive)', example: '𝒯𝑒𝓍𝓉𝐵𝑜𝓁𝒹', use: 'Nombres decorativos y cartas románticas' },
-              { name: 'Gótico (Fraktur)', example: '𝔗𝔢𝔰𝔱𝔅𝔬𝔩𝔡', use: 'Nombres en juegos y estilo dramático' },
-              { name: 'Burbuja / Círculos', example: 'Ⓣⓔⓢ𝑡', use: 'Perfiles divertidos y juveniles' },
-              { name: 'Versalitas (Small Caps)', example: 'ᴛᴇxᴛʙᴏʟᴅ', use: 'Estilo limpio, profesional y minimalista' },
-              { name: 'Monoespaciado (Monospace)', example: '𝚝𝚎𝚡𝚝𝚋𝚘𝚕𝚍', use: 'Aspecto de código y tecnología' },
-              { name: 'Zalgo / Glitch', example: 'T̛e̋x̋t̋', use: 'Efectos terroríficos, estéticos y memes' },
+              { name: 'Negrita', example: '𝗙𝗲𝗹𝗶𝘇 𝗖𝘂𝗺𝗽𝗹𝗲𝗮ñ𝗼𝘀', use: 'Bios, títulos y énfasis' },
+              { name: 'Caligrafía', example: '𝐹𝑒𝓁𝒾𝓏 𝒞𝓊𝓂𝓅𝓁𝑒𝒶ñ𝑜𝓈', use: 'Nombres y bios decorativas' },
+              { name: 'Gótico', example: '𝔉𝔢𝔩𝔦𝔷 ℭ𝔲𝔪𝔭𝔩𝔢𝔞ñ𝔬𝔰', use: 'Nombres en juegos y texto dramático' },
+              { name: 'Burbuja', example: 'Ⓕⓔⓛⓘⓩ Ⓒⓤⓜⓟⓛⓔⓐñⓞⓢ', use: 'Perfiles divertidos y pies de foto' },
+              { name: 'Versalitas', example: 'Fᴇʟɪᴢ Cᴜᴍᴘʟᴇᴀñᴏs', use: 'Aspecto limpio y ordenado en el perfil' },
+              { name: 'Ancho completo', example: 'Ｆｅｌｉｚ Ｃｕｍｐｌｅａñｏｓ', use: 'Texto ancho y espaciado' },
+              { name: 'Monoespaciado', example: '𝙵𝚎𝚕𝚒𝚣 𝙲𝚞𝚖𝚙𝚕𝚎𝚊ñ𝚘𝚜', use: 'Perfiles de tecnología y código' },
+              { name: 'Doble trazo', example: '𝔽𝕖𝕝𝕚𝕫 ℂ𝕦𝕞𝕡𝕝𝕖𝕒ñ𝕠𝕤', use: 'Contornos y nombres estilo matemático' },
             ].map(s => (
               <div key={s.name} className="bg-amber-50 dark:bg-amber-900/20 rounded-xl p-3 border border-amber-100 dark:border-amber-800">
                 <p className="font-bold text-amber-800 dark:text-amber-300 text-sm">{s.name}</p>
@@ -259,50 +297,57 @@ export default function GeneradorTextoElegante() {
               </div>
             ))}
           </div>
+          <p className="text-gray-600 dark:text-gray-400 leading-relaxed mt-4">
+            Además de los estilos de letras, los grupos Decorativos y Especiales añaden marcos y símbolos alrededor
+            de tu texto, como estrellas, corazones, corchetes y bordes. Esos vienen bien para nombres en juegos,
+            porque los símbolos hacen que un nombre común se distinga de todos los demás que lo usan.
+          </p>
 
-          <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mt-8 mb-4">¿Cómo Funcionan las Fuentes Unicode en Realidad?</h2>
+          <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mt-8 mb-4">¿Qué estilo funciona mejor en cada sitio?</h2>
           <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
-            Cuando utilizas esta herramienta, no estás instalando un archivo de tipografía tradicional (.ttf o .woff) ni alterando las hojas de estilo CSS. Lo que hace TextBolt es mapear cada letra ordinaria de tu teclado al bloque de <strong>Símbolos Alfanuméricos Matemáticos de Unicode</strong> (U+1D400 a U+1D7FF).
+            Lo decide la legibilidad. Cuanto más sencillo es el estilo, en más sitios sobrevive y más fácil se lee en
+            tamaños pequeños.
           </p>
-          <p className="text-gray-600 dark:text-gray-400 leading-relaxed mt-3">
-            Dado que estos caracteres están integrados directamente en el estándar global Unicode universal, se muestran de forma idéntica en cualquier dispositivo moderno, sin importar si el lector tiene una fuente especial instalada o si navega desde un iPhone, un terminal Android o un ordenador de sobremesa.
-          </p>
-
-          <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mt-8 mb-4">Buenas Prácticas de Accesibilidad y Diseño</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 not-prose mb-6">
-            <div className="bg-amber-50/60 dark:bg-amber-950/20 p-4 rounded-xl border border-amber-200 dark:border-amber-800">
-              <h3 className="font-bold text-amber-900 dark:text-amber-300 text-sm mb-1.5">Uso Estratégico en Títulos</h3>
-              <p className="text-xs text-gray-600 dark:text-gray-400 leading-relaxed">
-                Utiliza las fuentes estilizadas principalmente en nombres, títulos cortos, llamadas a la acción y biografías. Evita escribir párrafos enteros en fuentes decorativas densas para no cansar la vista de tus seguidores.
-              </p>
-            </div>
-            <div className="bg-amber-50/60 dark:bg-amber-950/20 p-4 rounded-xl border border-amber-200 dark:border-amber-800">
-              <h3 className="font-bold text-amber-900 dark:text-amber-300 text-sm mb-1.5">Compatibilidad con Lectores de Pantalla</h3>
-              <p className="text-xs text-gray-600 dark:text-gray-400 leading-relaxed">
-                Los lectores de pantalla para personas con discapacidad visual leen estos glifos con su descripción técnica (por ejemplo, "A mayúscula matemática en negrita"). Mantén la información de contacto crítica en texto estándar.
-              </p>
-            </div>
-          </div>
-
-          <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mt-8 mb-4">¿Dónde Puedes Usar el Texto Elegante?</h2>
-          <ul className="text-gray-600 dark:text-gray-400 space-y-1">
-            <li><strong>Instagram</strong> — Biografías, pies de foto, nombres para mostrar y comentarios.</li>
-            <li><strong>WhatsApp</strong> — Estados, información de perfil y nombres de grupos.</li>
-            <li><strong>TikTok</strong> — Nombre para mostrar, descripción y comentarios.</li>
-            <li><strong>Discord</strong> — Nombres de usuario, nombres de canales y apodos de servidor.</li>
-            <li><strong>Videojuegos</strong> — Free Fire, BGMI, PUBG Mobile, Valorant y Roblox.</li>
-            <li><strong>Twitter/X y Facebook</strong> — Publicaciones, nombres y biografías.</li>
+          <ul className="text-gray-600 dark:text-gray-400 space-y-2 mt-3">
+            <li><strong>Bio y nombre para mostrar en Instagram:</strong> Caligrafía, Versalitas y Negrita son los favoritos. Nuestra guía de <a href="/es/blog/texto-elegante-instagram" className="text-brand font-semibold hover:underline">texto elegante para Instagram</a> repasa ejemplos de bios línea por línea.</li>
+            <li><strong>Estado e información de WhatsApp:</strong> Negrita y Cursiva se leen con claridad en pantallas pequeñas. Los estilos muy decorativos pueden verse desordenados en la lista de estados.</li>
+            <li><strong>Nombres en juegos (Free Fire, BGMI, PUBG):</strong> Gótico, Burbuja y los estilos con corchetes o bordes del grupo Especiales. Mantén el nombre corto, porque los nombres cargados de símbolos cuestan de buscar y de añadir para tus compañeros.</li>
+            <li><strong>Apodo y nombres de servidor en Discord:</strong> casi cualquier estilo funciona, incluido el Zalgo. Los dueños de servidores deberían dejar los nombres de canales en texto normal para que los miembros los encuentren.</li>
+            <li><strong>Nombres en blanco o invisibles:</strong> las letras elegantes siguen siendo visibles. Para un nombre que parezca vacío, usa el <a href="/es/generador-texto-invisible" className="text-brand font-semibold hover:underline">generador de texto invisible</a>.</li>
           </ul>
 
-          <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mt-8 mb-4">Preguntas Frecuentes</h2>
+          <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mt-8 mb-4">Cómo funcionan en realidad las fuentes Unicode</h2>
+          <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
+            No son archivos de fuente. Unicode, el estándar de caracteres que usa cada teléfono y ordenador, ya
+            contiene versiones estilizadas del alfabeto, sobre todo en el bloque de símbolos alfanuméricos
+            matemáticos. Esta herramienta cambia cada letra que escribes por su gemela estilizada: una &quot;A&quot; normal se
+            convierte en 𝗔 en Negrita o en 𝒜 en Caligrafía. Como los caracteres forman parte del estándar, el
+            dispositivo que los recibe los dibuja con sus propias fuentes integradas. Por eso el texto conserva su
+            estilo al pegarlo, sin descargar nada.
+          </p>
+          <p className="text-gray-600 dark:text-gray-400 leading-relaxed mt-3">
+            Algunos estilos se construyen de otra manera. El tachado, el subrayado y el Zalgo añaden pequeñas marcas
+            combinantes sobre cada letra. Los estilos con marco envuelven tu texto en símbolos. Ambos se pegan como
+            texto plano.
+          </p>
+
+          <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mt-8 mb-4">Límites y errores comunes</h2>
+          <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
+            El texto elegante tiene límites reales, y conocerlos ahorra mucho prueba y error.
+          </p>
+          <ul className="text-gray-600 dark:text-gray-400 space-y-2 mt-3">
+            <li><strong>Los nombres de usuario suelen rechazarlo.</strong> El nombre con @ en Instagram, TikTok y la mayoría de juegos solo acepta letras, números y guiones bajos normales. Pon el texto elegante en el nombre para mostrar y en la bio.</li>
+            <li><strong>La ñ y los acentos no existen en estos estilos.</strong> Unicode no incluye versiones decorativas de ñ, á, é, í, ó, ú ni de los signos ¡ y ¿, así que quedan en la fuente normal dentro del texto estilizado. Si tu nombre lleva ñ, se notará la mezcla; los estilos Básicos la disimulan mejor que los decorativos.</li>
+            <li><strong>Los números tampoco existen en todos los estilos.</strong> Negrita, Monoespaciado, Ancho completo y algunos más incluyen dígitos estilizados. Cursiva, Caligrafía y Gótico no, así que &quot;Sala 101&quot; queda como 𝘚𝘢𝘭𝘢 101 con números normales. Si el número importa, elige un estilo con dígitos.</li>
+            <li><strong>La búsqueda no lo encontrará.</strong> Una bio escrita entera con letras elegantes no coincide con búsquedas normales, ni en Instagram ni en Google. Deja tu palabra clave o tu nombre principal en texto normal en alguna parte de la bio.</li>
+            <li><strong>Los lectores de pantalla sufren.</strong> El software de asistencia suele leer estos caracteres por su nombre técnico, como &quot;A mayúscula matemática en negrita&quot;. Nunca pongas datos de contacto, precios o instrucciones solo en texto elegante.</li>
+            <li><strong>El texto largo se vuelve difícil de leer.</strong> Una línea estilizada se ve bien. Un párrafo entero en Gótico o Zalgo cuesta de leer, y algunas apps recortan o aplanan las marcas combinantes, lo que puede romper el Zalgo por completo.</li>
+            <li><strong>Los dispositivos antiguos pueden mostrar cuadros.</strong> Teléfonos muy viejos o apps poco comunes a veces no tienen un glifo y muestran un cuadro vacío. Los estilos Básicos son la opción más segura.</li>
+          </ul>
+
+          <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mt-8 mb-4">Preguntas frecuentes</h2>
           <div className="space-y-3 not-prose">
-            {[
-              { q: '¿Funcionan las fuentes bonitas en todos los teléfonos?', a: '¡Sí! Al tratarse de caracteres Unicode oficiales, se visualizan correctamente en Android, iPhone, iPad, Windows y Mac.' },
-              { q: '¿Instagram puede banearme por usar fuentes elegantes?', a: 'No. El texto Unicode es completamente legal y soportado por Instagram. Millones de creadores lo usan en sus biografías a diario.' },
-              { q: '¿Puedo usar texto elegante en mi nombre de usuario (@handle)?', a: 'No. Los nombres de usuario @handle solo admiten letras y números estándar. Debes colocarlo en el campo "Nombre para mostrar" o en la "Biografía".' },
-              { q: '¿Es 100% gratis este generador?', a: 'Sí, totalmente gratis, sin registros, sin anuncios invasivos y sin límites de generación.' },
-              { q: '¿Qué es el texto Zalgo o Glitch?', a: 'Es un efecto que superpone marcas diacríticas arriba y abajo de las letras, creando una apariencia misteriosa y distorsionada.' },
-            ].map((faq, i) => (
+            {faqs.map((faq, i) => (
               <details key={i} className="group bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800">
                 <summary className="flex items-center justify-between px-4 py-3 cursor-pointer text-sm font-semibold text-gray-800 dark:text-gray-200 hover:text-brand">
                   {faq.q}

@@ -6,6 +6,42 @@ import {
   FaBroom, FaCopy, FaCheck, FaRepeat, FaWandMagicSparkles, FaGhost, FaHashtag, FaWhatsapp
 } from 'react-icons/fa6';
 
+const FAQS = [
+  { q: '¿Qué hace esta herramienta de limpieza de líneas?', a: 'Arregla texto pegado línea por línea: elimina líneas vacías, recorta los espacios del principio y del final de cada renglón, quita líneas duplicadas y ordena de la A a la Z. Tú eliges cuáles de los cuatro arreglos aplicar y el resultado se actualiza al instante en el panel de la derecha.' },
+  { q: '¿Cómo elimino las líneas en blanco de una lista copiada?', a: 'Pega la lista en el cuadro de entrada. Las opciones Eliminar Líneas Vacías y Recortar Espacios ya vienen activadas, así que las filas en blanco y las que solo contienen espacios desaparecen de inmediato. Después pulsa Copiar Resultado o Descargar .TXT.' },
+  { q: '¿También elimina líneas duplicadas?', a: 'Sí. Activa Eliminar Duplicados y la herramienta conserva la primera copia de cada línea y borra las repeticiones posteriores, sin cambiar el orden de las líneas que quedan. La comparación es exacta, así que líneas que difieren en mayúsculas o en espacios finales se conservan como líneas distintas.' },
+  { q: '¿Por qué siguen apareciendo duplicados después de limpiar?', a: 'Porque las líneas no son idénticas carácter a carácter. Las causas más comunes son mayúsculas distintas, como Ana y ana, o un espacio al final de una de las copias. Deja Recortar Espacios activado para resolver lo del espacio y unifica las mayúsculas si quieres que esas variantes se fusionen.' },
+  { q: '¿Puedo ordenar de la Z a la A?', a: 'No, en esta página el orden es solo de la A a la Z. Si necesitas el orden inverso, ordena aquí de la A a la Z, pega el resultado en una hoja de cálculo e invierte la columna allí. Ten en cuenta que los números se ordenan como texto, así que el 10 va antes que el 2.' },
+  { q: '¿Mi texto se sube a algún servidor?', a: 'No. Toda la limpieza ocurre en tu navegador con JavaScript. Nada de lo que pegas se sube, se guarda ni se rastrea, así que es seguro para listas de contactos, listas de palabras clave y otros datos privados.' },
+  { q: '¿Puedo descargar el texto limpio o enviarlo por WhatsApp?', a: 'Sí. Descargar .TXT guarda todo el resultado como archivo de texto y Copiar Resultado lo pone en tu portapapeles. El botón de WhatsApp comparte solo los primeros 1.800 caracteres, así que para listas largas usa copiar o descargar y evitarás que se corte.' },
+  { q: '¿En qué se diferencia del eliminador de líneas duplicadas?', a: 'Esta página combina cuatro trabajos en un solo lugar: quitar líneas vacías, recortar espacios, eliminar duplicados y ordenar. La página del eliminador se centra solo en quitar líneas repetidas. Usa esta página cuando tu texto necesita más de un tipo de arreglo.' },
+];
+
+const SCHEMA = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Limpieza de Líneas',
+    url: 'https://textbolt.net/es/limpieza-de-lineas',
+    description: 'Herramienta gratuita de limpieza de líneas para eliminar líneas vacías, recortar espacios, quitar duplicados y ordenar de la A a la Z.',
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Any',
+    inLanguage: 'es',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    dateModified: '2026-12-14',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    inLanguage: 'es',
+    mainEntity: FAQS.map(faq => ({
+      '@type': 'Question',
+      name: faq.q,
+      acceptedAnswer: { '@type': 'Answer', text: faq.a },
+    })),
+  },
+];
+
 export default function LimpiezaDeLineas() {
   const [input, setInput] = useState('');
   const [removeEmpty, setRemoveEmpty] = useState(true);
@@ -41,12 +77,13 @@ export default function LimpiezaDeLineas() {
     <>
       <SEOHead
         lang="es"
-        title="🧹 Limpieza de Líneas de Texto — Quita Espacios y Ordena"
-        description="Limpia texto y listas al instante. Elimina líneas vacías, recorta espacios sobrantes, quita duplicados y ordena alfabéticamente A-Z gratis."
+        title="Limpieza de Líneas: Quita Vacíos y Ordena | TextBolt"
+        description="Herramienta gratuita de limpieza de líneas para eliminar líneas vacías, recortar espacios, quitar duplicados y ordenar de la A a la Z en tu navegador."
         canonical="/es/limpieza-de-lineas"
         keywords="Limpieza de Líneas, Quitar Líneas en Blanco, Recortar Espacios, Eliminar Duplicados, Limpiador de Texto Online"
         hreflangEn="/line-cleanup"
         hreflangEs="/es/limpieza-de-lineas"
+        schema={SCHEMA}
       />
 
       <section className="bg-gradient-to-br from-teal-50 via-white to-cyan-50 dark:from-gray-900 dark:via-gray-950 dark:to-teal-950/20 py-6 sm:py-10">
@@ -57,7 +94,7 @@ export default function LimpiezaDeLineas() {
               Quita Vacíos, Espacios, Duplicados y Ordena <FaBroom className="text-teal-500 text-xl" />
             </span>
           </h1>
-          <p className="mt-3 text-sm sm:text-base text-gray-600 dark:text-gray-400">Limpia y da formato a textos y listas al instante. 100% en el navegador, seguro y privado.</p>
+          <p className="mt-3 text-sm sm:text-base text-gray-600 dark:text-gray-400">Herramienta gratuita de <strong>limpieza de líneas</strong>: elimina líneas vacías, recorta espacios, quita duplicados y ordena de la A a la Z. Todo ocurre en tu navegador, sin registro.</p>
         </div>
       </section>
 
@@ -120,43 +157,80 @@ export default function LimpiezaDeLineas() {
 
         {/* Contenido SEO Extenso */}
         <div className="mt-12 prose prose-gray dark:prose-invert max-w-none">
-          <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mb-4">¿Qué es una Herramienta de Limpieza de Líneas?</h2>
+          <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mb-4">¿Qué es la limpieza de líneas?</h2>
           <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
-            Una <strong>herramienta de limpieza de líneas</strong> es una utilidad online gratuita diseñada para formatear y pulir textos desordenados.
-            Elimina automáticamente saltos de línea sobrantes, espacios al principio o al final de cada renglón, entradas repetidas y ordena los datos alfabéticamente.
-          </p>
-
-          <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mt-8 mb-4">Cómo Limpiar Texto y Listas</h2>
-          <ol className="text-gray-600 dark:text-gray-400 space-y-2 list-decimal list-inside">
-            <li>Pega tu texto sin formato en el campo de entrada.</li>
-            <li>Activa las opciones según tus necesidades: Eliminar Vacías, Recortar Espacios, Quitar Duplicados o Ordenar A→Z.</li>
-            <li>Observa el texto formateado al instante en la columna derecha.</li>
-            <li>Copia el resultado o descárgalo como archivo .TXT.</li>
-          </ol>
-
-          <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mt-8 mb-4">Funciones de Limpieza Disponibles</h2>
-          <ul className="text-gray-600 dark:text-gray-400 space-y-1">
-            <li><strong>Eliminar Líneas Vacías</strong> — Suprime líneas en blanco y saltos innecesarios generados al copiar desde documentos PDF o páginas web.</li>
-            <li><strong>Recortar Espacios (Trim)</strong> — Elimina espacios sobrantes y tabulaciones al inicio y final de cada línea sin afectar el contenido interior.</li>
-            <li><strong>Eliminar Duplicados</strong> — Filtra y conserva únicamente los elementos únicos preservando el orden.</li>
-            <li><strong>Ordenar A→Z y Z→A</strong> — Organiza alfabéticamente cualquier listado numérico o de texto en milisegundos.</li>
-          </ul>
-
-          <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mt-8 mb-4">La Importancia de la Normalización de Texto</h2>
-          <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
-            Al extraer datos de correos electrónicos, tablas de bases de datos o archivos escaneados, el texto frecuentemente contiene irregularidades invisibles como retornos de carro (\r\n), espacios dobles y líneas vacías dispersas. Estos defectos suelen provocar errores en scripts de programación, fórmulas de hojas de cálculo (VLOOKUP / BUSCARV) y cargas masivas en sistemas CRM.
+            La <strong>limpieza de líneas</strong> es el proceso de arreglar texto desordenado renglón por renglón: quitar líneas en blanco, recortar espacios sobrantes, eliminar repeticiones y ordenar el resultado. Esta herramienta hace esos cuatro trabajos a la vez, justo en tu navegador.
           </p>
           <p className="text-gray-600 dark:text-gray-400 leading-relaxed mt-3">
-            El motor de limpieza de TextBolt unifica los saltos de línea al estándar UNIX (\n), purga espacios accidentales y entrega un bloque de texto listo para producción en un solo clic, garantizando que tu flujo de trabajo sea eficiente y libre de fallos manuales.
+            Es el arreglo típico para texto copiado de PDFs, correos, páginas web y hojas de cálculo, donde cada pegado trae huecos y espacios que no se ven. Si solo necesitas quitar repeticiones, el <a href="/es/eliminador-lineas-duplicadas" className="text-brand font-semibold hover:underline">eliminador de líneas duplicadas</a> hace ese único trabajo; esta página es para cuando la lista necesita varias pasadas.
           </p>
+
+          <img src="/images/line-cleanup.webp" alt="Limpieza de líneas barriendo renglones vacíos de un texto desordenado" width={1200} height={675} loading="lazy" className="block w-full max-w-3xl h-auto mx-auto rounded-2xl border border-gray-200 dark:border-gray-800 my-6" />
+
+          <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mt-8 mb-4">Cómo limpiar una lista paso a paso</h2>
+          <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
+            Pega el texto, ajusta los cuatro interruptores y copia el resultado. No hay botón de generar: el panel Texto Limpio se actualiza con cada cambio.
+          </p>
+          <ol className="text-gray-600 dark:text-gray-400 space-y-2 list-decimal list-inside mt-3">
+            <li>Pega tu texto en el cuadro Texto de Entrada.</li>
+            <li>Revisa los interruptores. Eliminar Líneas Vacías y Recortar Espacios vienen activados; Eliminar Duplicados y Ordenar A→Z empiezan apagados.</li>
+            <li>Comprueba el contador sobre el resultado: muestra cuántas líneas quedan y cuántas se eliminaron.</li>
+            <li>Pulsa Copiar Resultado, Descargar .TXT o el botón de WhatsApp para compartir.</li>
+          </ol>
+
+          <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mt-8 mb-4">Qué hace cada opción, y en qué orden</h2>
+          <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
+            Las opciones se aplican siempre en el mismo orden interno: primero recortar, después quitar vacías, luego duplicados y al final ordenar. Ese orden importa, porque recortar primero hace que dos líneas que solo diferían en espacios finales se vuelvan idénticas y el filtro de duplicados las fusione.
+          </p>
+          <ul className="text-gray-600 dark:text-gray-400 space-y-2 mt-3">
+            <li><strong>Recortar Espacios</strong> quita espacios y tabulaciones del principio y del final de cada línea. Los espacios entre palabras no se tocan.</li>
+            <li><strong>Eliminar Líneas Vacías</strong> borra los renglones en blanco. Una línea que solo contiene espacios también desaparece, porque el recorte la deja vacía antes de este paso.</li>
+            <li><strong>Eliminar Duplicados</strong> conserva la primera aparición de cada línea y descarta las repeticiones exactas posteriores. El orden original se mantiene.</li>
+            <li><strong>Ordenar A→Z</strong> ordena alfabéticamente de la A a la Z. No hay opción de la Z a la A en esta página.</li>
+          </ul>
+
+          <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mt-8 mb-4">Ejemplo: limpiar una lista de correos</h2>
+          <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
+            Imagina que pegas esta lista, con una línea en blanco y un correo repetido. Con las cuatro opciones activadas, el resultado queda así:
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 not-prose my-4">
+            <div>
+              <p className="text-xs font-bold text-gray-500 dark:text-gray-400 mb-1">Antes (5 líneas)</p>
+              <pre className="text-sm font-mono bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl p-4 whitespace-pre-wrap">carlos@ejemplo.com{String.fromCharCode(10)}{String.fromCharCode(10)}ana@ejemplo.com{String.fromCharCode(10)}carlos@ejemplo.com{String.fromCharCode(10)}Beatriz@ejemplo.com</pre>
+            </div>
+            <div>
+              <p className="text-xs font-bold text-gray-500 dark:text-gray-400 mb-1">Después (3 líneas, 2 eliminadas)</p>
+              <pre className="text-sm font-mono bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl p-4 whitespace-pre-wrap">ana@ejemplo.com{String.fromCharCode(10)}Beatriz@ejemplo.com{String.fromCharCode(10)}carlos@ejemplo.com</pre>
+            </div>
+          </div>
+          <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
+            La línea en blanco y el duplicado desaparecen, y el orden alfabético pone ana primero. Fíjate en que Beatriz conserva su mayúscula: la herramienta no cambia el contenido de las líneas, solo decide cuáles quedan y en qué orden.
+          </p>
+
+          <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mt-8 mb-4">Usos frecuentes</h2>
+          <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
+            Los casos más comunes son listas que van a parar a otra herramienta: contactos para un CRM, palabras clave para una hoja de cálculo, nombres para un sorteo o registros para un script. Un solo espacio final basta para que una fórmula BUSCARV no encuentre un valor que a simple vista está ahí.
+          </p>
+          <p className="text-gray-600 dark:text-gray-400 leading-relaxed mt-3">
+            También sirve antes de repetir un mensaje: limpia primero la lista y después pásala por el <a href="/es/" className="text-brand font-semibold hover:underline">repetidor de texto</a> si quieres enviarla muchas veces. Y si el texto limpio va para un chat, nuestra <a href="/es/blog/guia-repetidor-texto-whatsapp" className="text-brand font-semibold hover:underline">guía del repetidor para WhatsApp</a> explica qué tamaños se pegan sin cortarse.
+          </p>
+
+          <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mt-8 mb-4">Errores comunes y casos límite</h2>
+          <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
+            La mayoría de las sorpresas vienen de la comparación exacta. Ana y ana cuentan como líneas distintas, así que ambas sobreviven al filtro de duplicados. Lo mismo pasa con una línea que lleva una tabulación al final si apagas Recortar Espacios.
+          </p>
+          <ul className="text-gray-600 dark:text-gray-400 space-y-2 mt-3">
+            <li><strong>Los números se ordenan como texto:</strong> el 10 queda antes que el 2, porque la comparación es carácter a carácter. Rellena con ceros (02, 10) si necesitas orden numérico.</li>
+            <li><strong>El botón de WhatsApp corta a 1.800 caracteres:</strong> comparte solo el principio del resultado. Para listas largas usa Copiar o Descargar .TXT.</li>
+            <li><strong>El contador cuenta líneas, no caracteres:</strong> si necesitas contar letras o palabras del resultado, pégalo en el contador de caracteres.</li>
+            <li><strong>Apagar una opción no deshace el pegado:</strong> el resultado siempre se calcula desde tu texto de entrada original, así que puedes probar combinaciones sin miedo a perder datos.</li>
+          </ul>
+
+          <p className="text-xs text-gray-400 dark:text-gray-500 mt-8">Última actualización: 14 de diciembre de 2026</p>
 
           <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mt-8 mb-4">Preguntas Frecuentes</h2>
           <div className="space-y-3 not-prose">
-            {[
-              { q: '¿Qué hace esta herramienta de limpieza?', a: 'Elimina líneas vacías, recorta espacios, remueve duplicados y ordena alfabéticamente tu texto.' },
-              { q: '¿Es seguro para datos confidenciales?', a: 'Sí, todo el formateo se realiza localmente en tu navegador sin enviar nada a servidores externos.' },
-              { q: '¿Puedo ordenar listas alfabéticamente?', a: 'Sí, activa "Ordenar A→Z" para organizar instantáneamente cualquier lista.' },
-            ].map((faq, i) => (
+            {FAQS.map((faq, i) => (
               <details key={i} className="group bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800">
                 <summary className="flex items-center justify-between px-4 py-3 cursor-pointer text-sm font-semibold text-gray-800 dark:text-gray-200 hover:text-brand">
                   {faq.q}

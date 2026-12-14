@@ -9,10 +9,10 @@ import {
 } from 'react-icons/fa6';
 
 const BLANK_CHARS = [
-  { name: 'Hangul Filler', code: 'U+3164', char: '\u3164', desc: 'Mejor para WhatsApp, Free Fire, BGMI e Instagram (Nunca filtrado)', recommended: true, badge: 'Mejor para WhatsApp y Juegos' },
-  { name: 'Figure Space', code: 'U+2007', char: '\u2007', desc: 'Espacio ancho de dígito — 100% fiable para Bloc de Notas', recommended: true, badge: 'Mejor para Notas' },
+  { name: 'Hangul Filler', code: 'U+3164', char: '\u3164', desc: 'Primera opción para WhatsApp, Free Fire, BGMI e Instagram', recommended: true, badge: 'Mejor para WhatsApp y Juegos' },
+  { name: 'Figure Space', code: 'U+2007', char: '\u2007', desc: 'Espacio con ancho de dígito, útil para notas y alineación', recommended: true, badge: 'Mejor para Notas' },
   { name: 'Braille Blank', code: 'U+2800', char: '\u2800', desc: 'Patrón braille vacío — Ideal para Roblox y Bio de Instagram', recommended: true, badge: 'Mejor para Bios' },
-  { name: 'Em Space', code: 'U+2003', char: '\u2003', desc: 'Espacio ancho completo — Espacio visible para mensajería', recommended: true, badge: 'Espacio Ancho' },
+  { name: 'Em Space', code: 'U+2003', char: '\u2003', desc: 'Espacio ancho completo para separar texto en mensajes', recommended: true, badge: 'Espacio Ancho' },
   { name: 'Zero-Width Space', code: 'U+200B', char: '\u200B', desc: 'Anchura cero — Nota: Puede ser ocultado en algunas apps' },
   { name: 'Zero-Width Non-Joiner', code: 'U+200C', char: '\u200C', desc: 'Funciona en plataformas que filtran U+200B' },
   { name: 'Zero-Width Joiner', code: 'U+200D', char: '\u200D', desc: 'Variante de carácter invisible' },
@@ -78,6 +78,17 @@ export default function GeneradorTextoInvisible() {
     window.open(url, '_blank');
   };
 
+  const faqs = [
+    { q: '¿Cómo envío un mensaje en blanco en WhatsApp?', a: 'Elige Hangul Filler (U+3164), pon la cantidad en 50 o 100, copia, pega en un chat de WhatsApp y toca enviar. El mensaje llega con aspecto vacío. Usa el modo Salto de Línea con cantidad 100 para el mensaje en blanco alto. Si el botón de enviar sigue en gris, WhatsApp eliminó ese carácter, así que cambia a Braille Blank (U+2800).' },
+    { q: '¿Qué carácter invisible funciona mejor?', a: 'Depende de la app. Hangul Filler (U+3164) es la primera opción para WhatsApp y para nombres en Free Fire, BGMI y PUBG. Braille Blank (U+2800) va bien en bios de Instagram, Roblox y Steam. Zero-Width Space (U+200B) es común en Discord, pero WhatsApp puede eliminarlo. Si uno falla, prueba el siguiente en lugar de añadir más copias.' },
+    { q: '¿Puedo usar texto invisible en mi bio de Instagram?', a: 'Sí. Copia uno o dos caracteres Braille Blank o Hangul Filler y pégalos en el campo de bio o de nombre para mostrar, luego guarda. El mismo carácter en una línea vacía del pie de foto también evita que Instagram junte tus párrafos y pierdas el espaciado.' },
+    { q: '¿Funciona el texto invisible en Discord?', a: 'Normalmente sí. Zero-Width Space (U+200B) y Hangul Filler funcionan en apodos y mensajes de Discord para la mayoría de usuarios. Los campos de nombre de usuario estrictos, que solo permiten letras y números normales, seguirán rechazando caracteres invisibles, y las normas de un servidor pueden prohibir apodos en blanco aunque el campo los acepte.' },
+    { q: '¿Puedo usar caracteres invisibles para mi nombre en un juego?', a: 'Sí, Hangul Filler (U+3164) es la opción habitual para Free Fire, BGMI y PUBG. Si el juego dice que el nombre ya está en uso, combina dos caracteres invisibles distintos o cambia la cantidad. Seguirá viéndose en blanco, pero el juego lo tratará como un nombre diferente.' },
+    { q: '¿Por qué un espacio normal no funciona?', a: 'Las apps recortan los espacios normales y luego comprueban si queda algo, así que un mensaje de espacios cuenta como vacío y no se puede enviar. Los caracteres Unicode invisibles no son espacios normales. Hangul Filler es una letra coreana y Braille Blank es un patrón braille, así que los validadores los cuentan como contenido real.' },
+    { q: '¿Es seguro usar texto invisible?', a: 'Los caracteres en sí son Unicode estándar e inofensivos para tu dispositivo. Que un nombre o mensaje en blanco esté permitido depende de cada plataforma y, en Discord, de cada servidor. Revisa las normas donde importe y ten en cuenta que una actualización de la app puede empezar a filtrar un carácter que hoy funciona.' },
+    { q: '¿Cuántos caracteres en blanco necesito?', a: 'Uno o dos para un nombre o una bio en blanco. Entre 50 y 100 para un mensaje vacío grande en WhatsApp, mejor en modo Salto de Línea. Este generador de texto invisible copia hasta 500 de una vez, más de lo que cualquiera de estos usos necesita.' },
+  ];
+
   const blankSchemas = [
     {
       "@context": "https://schema.org",
@@ -85,17 +96,21 @@ export default function GeneradorTextoInvisible() {
       "name": "Generador de Texto Invisible",
       "url": "https://textbolt.net/es/generador-texto-invisible",
       "applicationCategory": "UtilitiesApplication",
-      "operatingSystem": "All",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
-      "description": "Copia más de 17 caracteres Unicode invisibles para enviar mensajes en blanco en WhatsApp, biografías de Instagram y nombres en Free Fire y BGMI."
+      "operatingSystem": "Any",
+      "inLanguage": "es",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "dateModified": "2026-12-14",
+      "description": "Copia 17 caracteres Unicode invisibles para mensajes en blanco en WhatsApp, bios de Instagram y nombres en Free Fire y BGMI."
     },
     {
       "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://textbolt.net/es/" },
-        { "@type": "ListItem", "position": 2, "name": "Generador de Texto Invisible", "item": "https://textbolt.net/es/generador-texto-invisible" }
-      ]
+      "@type": "FAQPage",
+      "inLanguage": "es",
+      "mainEntity": faqs.map(f => ({
+        "@type": "Question",
+        "name": f.q,
+        "acceptedAnswer": { "@type": "Answer", "text": f.a }
+      }))
     }
   ];
 
@@ -103,8 +118,8 @@ export default function GeneradorTextoInvisible() {
     <>
       <SEOHead
         lang="es"
-        title="👻 Generador de Texto Invisible — Copia Caracteres en Blanco"
-        description="Copia caracteres Unicode invisibles para enviar mensajes en blanco en WhatsApp, bios de Instagram y nombres ocultos para Free Fire."
+        title="Generador de texto invisible: copia caracteres en blanco"
+        description="Generador de texto invisible gratis: 17 caracteres Unicode en blanco para mensajes vacíos de WhatsApp, bios de Instagram y nombres en juegos."
         canonical="/es/generador-texto-invisible"
         keywords="Generador de Texto Invisible, Texto en Blanco, Mensaje Vacío WhatsApp, Zero Width Space, Copiar Carácter Invisible, Bio Vacía Instagram, Nombres Invisibles Juegos"
         schema={blankSchemas}
@@ -121,7 +136,7 @@ export default function GeneradorTextoInvisible() {
               Copia Caracteres Unicode en Blanco <FaGhost className="text-purple-500 text-xl" />
             </span>
           </h1>
-          <p className="mt-3 text-sm sm:text-base text-gray-600 dark:text-gray-400">Más de 17 tipos de caracteres invisibles para WhatsApp, Instagram, Discord y videojuegos.</p>
+          <p className="mt-3 text-sm sm:text-base text-gray-600 dark:text-gray-400">Este <strong>generador de texto invisible</strong> gratis copia 17 caracteres Unicode en blanco para mensajes vacíos de WhatsApp, bios de Instagram, Discord y nombres en juegos.</p>
         </div>
       </section>
 
@@ -224,7 +239,7 @@ export default function GeneradorTextoInvisible() {
             <FaLightbulb className="text-amber-500 text-sm" /> Recomendación de Formato
           </h3>
           <p className="text-xs text-emerald-700 dark:text-emerald-400 leading-relaxed">
-            <strong>U+200B (Zero-Width Space)</strong> funciona en la mayoría de aplicaciones. Si alguna plataforma lo bloquea, prueba <strong>U+2800 (Braille Blank)</strong> o <strong>U+3164 (Hangul Filler)</strong> — generalmente superan la validación sin problemas en WhatsApp, Instagram y juegos.
+            Para WhatsApp y juegos empieza con <strong>U+3164 (Hangul Filler)</strong> y para bios con <strong>U+2800 (Braille Blank)</strong>. El famoso <strong>U+200B (Zero-Width Space)</strong> es el que más apps eliminan, así que déjalo como alternativa para Discord y formato.
           </p>
         </div>
 
@@ -246,63 +261,114 @@ export default function GeneradorTextoInvisible() {
 
         {/* Contenido SEO Extenso */}
         <div className="mt-12 prose prose-gray dark:prose-invert max-w-none">
-          <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mb-4">¿Qué es un Generador de Texto Invisible?</h2>
-          <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
-            Un <strong>generador de texto invisible</strong> crea caracteres Unicode especiales que no tienen representación visual visible pero cuentan como texto válido para los sistemas informáticos.
-            Estos caracteres — como Hangul Filler (U+3164), Braille Blank (U+2800) y Zero Width Space (U+200B) — se utilizan para enviar mensajes vacíos en WhatsApp, crear biografías minimalistas en Instagram, nombres de usuario invisibles en Discord y nicks ocultos en videojuegos como Free Fire y PUBG.
-          </p>
+          <p className="text-xs text-gray-400 dark:text-gray-500 mb-6">Última actualización: 14 de diciembre de 2026</p>
 
-          <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mt-8 mb-4">¿Por Qué los Espacios Normales No Funcionan?</h2>
+          <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mb-4">¿Qué es un generador de texto invisible?</h2>
           <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
-            La mayoría de aplicaciones de mensajería y redes sociales aplican una función automática de recorte (denominada <em>trim</em>) antes de enviar o guardar cualquier texto. Cuando intentas presionar la barra espaciadora ordinaria e intentas enviar el mensaje, la aplicación detecta que la cadena solo contiene espacios convencionales (código ASCII 32) y deshabilita el botón de envío. 
+            Un <strong>generador de texto invisible</strong> te da caracteres Unicode que se ven vacíos en pantalla
+            pero cuentan como texto real. Las apps los aceptan donde un espacio normal se rechaza, así que puedes
+            enviar un mensaje en blanco en WhatsApp, dejar vacía una bio de Instagram o usar un nombre en un juego
+            que parece no tener letras. Esta página ofrece 17 caracteres invisibles distintos, porque ninguno
+            funciona en todas partes.
           </p>
           <p className="text-gray-600 dark:text-gray-400 leading-relaxed mt-3">
-            Los caracteres invisibles proporcionados por TextBolt pertenecen a bloques de alfabetos internacionales reconocidos (como el bloque Hangul coreano o el sistema Braille de 6 puntos). Dado que el software los interpreta como símbolos lingüísticos legítimos con dimensión física pero sin tinta visual, superan todos los filtros de validación sin ser recortados ni eliminados.
+            El carácter importa más que la cantidad. WhatsApp, Instagram, Discord y cada juego filtran los
+            caracteres invisibles de forma distinta, y un carácter que hoy funciona puede quedar bloqueado tras una
+            actualización de la app. Por eso la herramienta te deja cambiar de tipo y probar el resultado antes de
+            confiar en él.
           </p>
 
-          <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mt-8 mb-4">Consejos Prácticos y Solución de Problemas</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 not-prose mb-6">
-            <div className="bg-purple-50/60 dark:bg-purple-950/20 p-4 rounded-xl border border-purple-200 dark:border-purple-800">
-              <h3 className="font-bold text-purple-900 dark:text-purple-300 text-sm mb-1.5">Espaciado Limpio en Instagram</h3>
-              <p className="text-xs text-gray-600 dark:text-gray-400 leading-relaxed">
-                Si deseas crear párrafos separados en el pie de foto de tus publicaciones o en tu biografía sin que Instagram junte las líneas, pega un carácter <strong>Hangul Filler (U+3164)</strong> en la línea intermedia vacía.
-              </p>
-            </div>
-            <div className="bg-purple-50/60 dark:bg-purple-950/20 p-4 rounded-xl border border-purple-200 dark:border-purple-800">
-              <h3 className="font-bold text-purple-900 dark:text-purple-300 text-sm mb-1.5">Nombres Fantasma en Videojuegos</h3>
-              <p className="text-xs text-gray-600 dark:text-gray-400 leading-relaxed">
-                Para juegos como Free Fire o Among Us, si el sistema dice "el nombre ya está en uso", combina dos o tres caracteres invisibles diferentes seguidos (por ejemplo Hangul Filler + Figure Space).
-              </p>
-            </div>
-          </div>
+          <img src="/images/blank-text-generator.webp" alt="Generador de texto invisible copiando caracteres Unicode para WhatsApp e Instagram" width="1200" height="630" loading="lazy" className="block w-full max-w-3xl h-auto mx-auto rounded-2xl border border-gray-200 dark:border-gray-800 my-6" />
 
-          <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mt-8 mb-4">Cómo Enviar un Mensaje en Blanco en WhatsApp</h2>
-          <ol className="text-gray-600 dark:text-gray-400 space-y-2 list-decimal list-inside">
-            <li>Elige un tipo de carácter arriba (se recomienda Hangul Filler o Braille Blank).</li>
-            <li>Define la cantidad deseada (1 a 100 caracteres invisibles).</li>
-            <li>Haz clic en "Copiar".</li>
-            <li>Abre WhatsApp y mantén presionado el campo de texto de cualquier chat para pegar.</li>
-            <li>Toca el botón Enviar — ¡el mensaje se enviará completamente vacío!</li>
+          <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mt-8 mb-4">Cómo copiar texto invisible</h2>
+          <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
+            Elige un carácter, decide cuántas copias quieres y copia. Todo lleva unos segundos y, como este
+            generador de texto invisible funciona en tu navegador, nada de lo que copias se envía a ningún sitio.
+          </p>
+          <ol className="text-gray-600 dark:text-gray-400 space-y-2 list-decimal list-inside mt-3">
+            <li><strong>Elige un tipo de carácter</strong> en la lista de arriba. Empieza con Hangul Filler (U+3164) para WhatsApp y juegos, o Braille Blank (U+2800) para bios. Cada tarjeta muestra el nombre del carácter, su código Unicode y dónde suele funcionar.</li>
+            <li><strong>Define la cantidad.</strong> Arrastra el control deslizante (1 a 100) o escribe un número hasta 500. Un carácter basta para un nombre o una bio en blanco. Un mensaje vacío grande en WhatsApp suele necesitar de 50 a 100.</li>
+            <li><strong>Elige el modo.</strong> &quot;Una Línea&quot; pone los caracteres uno al lado del otro. &quot;Salto de Línea&quot; los apila en vertical, lo que crea un mensaje en blanco alto o líneas vacías extra en una bio.</li>
+            <li><strong>Copia.</strong> Usa el botón principal de copiar para tu cantidad elegida, o los botones rápidos Copiar 1x, 10x y 100x. El botón de WhatsApp abre WhatsApp con el texto en blanco listo para enviar.</li>
+            <li><strong>Prueba antes de confiar.</strong> Pega en el cuadro Prueba de Pegado de esta página para confirmar que los caracteres se copiaron bien, luego pega en la app de destino y comprueba que el botón de enviar o guardar se activa.</li>
           </ol>
 
-          <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mt-8 mb-4">¿Qué Carácter Invisible Funciona Mejor?</h2>
-          <ul className="text-gray-600 dark:text-gray-400 space-y-1">
-            <li><strong>Hangul Filler (U+3164)</strong> — El más compatible para WhatsApp, Instagram, Free Fire y BGMI.</li>
-            <li><strong>Braille Blank (U+2800)</strong> — Ideal para WhatsApp, Roblox, Steam y biografías.</li>
-            <li><strong>Zero Width Space (U+200B)</strong> — Perfecto para Discord y formato tipográfico.</li>
-            <li><strong>Zero Width Non-Joiner (U+200C)</strong> — Alternativa fiable si otra plataforma bloquea U+200B.</li>
+          <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mt-8 mb-4">¿Qué carácter invisible deberías usar?</h2>
+          <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
+            Empieza con la primera opción para tu plataforma. Si la app lo rechaza o muestra un cuadro, pasa a la
+            siguiente opción en lugar de añadir más copias de un carácter que ya está siendo filtrado.
+          </p>
+          <ul className="text-gray-600 dark:text-gray-400 space-y-2 mt-3">
+            <li><strong>Hangul Filler (U+3164):</strong> la primera opción para mensajes en blanco en WhatsApp y para nombres en Free Fire, BGMI y PUBG. Se trata como una letra real, así que la mayoría de comprobaciones de campo vacío lo aceptan.</li>
+            <li><strong>Braille Blank (U+2800):</strong> un patrón vacío y ancho que funciona bien en bios de Instagram y TikTok y en nombres de Roblox y Steam. Su anchura también lo hace útil para espaciado.</li>
+            <li><strong>Figure Space (U+2007) y Em Space (U+2003):</strong> espacios con anchura visible. Úsalos cuando quieres un hueco real, como separar palabras en un nombre o alinear texto, en lugar de un resultado totalmente invisible.</li>
+            <li><strong>Zero-Width Space (U+200B):</strong> anchura realmente cero y común en el formato de Discord. WhatsApp puede eliminarlo, así que es una mala primera opción para mensajes en blanco allí.</li>
+            <li><strong>Zero-Width Non-Joiner (U+200C) y Word Joiner (U+2060):</strong> alternativas para plataformas que filtran U+200B. Pruébalos cuando las opciones comunes fallen.</li>
+            <li><strong>Espacios fino, de pelo y de puntuación (U+2009, U+200A, U+2008):</strong> huecos estrechos para espaciado fino en bios y pies de foto donde un espacio normal es demasiado ancho.</li>
+          </ul>
+          <p className="text-gray-600 dark:text-gray-400 leading-relaxed mt-3">
+            La lista completa de esta página tiene 17 caracteres, incluidos No-Break Space, Ideographic Space y
+            Soft Hyphen. La mayoría de la gente solo necesita los cuatro primeros. El resto existe para el día en
+            que una plataforma bloquee tu opción habitual.
+          </p>
+
+          <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mt-8 mb-4">Cómo enviar un mensaje en blanco en WhatsApp</h2>
+          <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
+            Copia de 50 a 100 caracteres Hangul Filler, pégalos en un chat de WhatsApp y toca enviar. La burbuja del
+            mensaje llega con aspecto completamente vacío. Un solo carácter también se envía, pero la burbuja es
+            diminuta. Para el mensaje en blanco grande que la gente comparte como broma, usa el modo Salto de Línea
+            con cantidad 100 para que la burbuja vacía llene la pantalla. Nuestra guía paso a paso sobre <a href="/es/blog/como-enviar-mensaje-en-blanco-whatsapp" className="text-brand font-semibold hover:underline">cómo enviar un mensaje en blanco en WhatsApp</a> cubre
+            Android, iPhone y WhatsApp Web por separado.
+          </p>
+          <p className="text-gray-600 dark:text-gray-400 leading-relaxed mt-3">
+            Si el botón de enviar sigue en gris, WhatsApp eliminó el carácter que elegiste. Cambia de Zero-Width
+            Space a Hangul Filler o Braille Blank e inténtalo de nuevo. No sigas pegando más del mismo carácter,
+            porque el filtrado los elimina todos a la vez.
+          </p>
+
+          <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mt-8 mb-4">Bios, nombres de usuario y nombres en juegos en blanco</h2>
+          <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
+            Uno o dos caracteres invisibles bastan para un nombre o una bio con aspecto vacío. Pégalos en el campo
+            de nombre o bio y guarda. Funciona en nombres para mostrar de Instagram, bios de TikTok, apodos de
+            Discord y muchos perfiles de juegos, siempre que el campo acepte el carácter.
+          </p>
+          <ul className="text-gray-600 dark:text-gray-400 space-y-2 mt-3">
+            <li><strong>Espaciado en pies de foto de Instagram:</strong> pon un Hangul Filler en la línea vacía entre párrafos. Instagram junta las líneas realmente vacías y el carácter invisible lo evita, dando un espaciado limpio sin puntos.</li>
+            <li><strong>Nombre en juego ya en uso:</strong> los nombres invisibles son populares, así que el tuyo puede estar ya registrado. Combina dos caracteres distintos, por ejemplo Hangul Filler más Figure Space, o cambia la cantidad. El resultado sigue viéndose en blanco, pero para el juego es un nombre diferente.</li>
+            <li><strong>Nombre visible con relleno invisible:</strong> añade caracteres invisibles antes o después de un nombre normal para centrarlo o separar símbolos. Si quieres dar estilo a las letras en sí, combínalo con el <a href="/es/generador-texto-elegante" className="text-brand font-semibold hover:underline">generador de texto elegante</a>.</li>
+            <li><strong>Líneas en blanco repetidas:</strong> para un bloque vacío largo en un pie de foto o mensaje, copia el texto en blanco una vez y pásalo por el <a href="/es/" className="text-brand font-semibold hover:underline">repetidor de texto</a> en lugar de tocar pegar una y otra vez.</li>
           </ul>
 
-          <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mt-8 mb-4">Preguntas Frecuentes</h2>
+          <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mt-8 mb-4">Por qué un espacio normal no funciona</h2>
+          <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
+            Las apps recortan los espacios normales del principio y el final de un campo y luego comprueban si
+            queda algo. Un mensaje hecho solo de espacios queda vacío tras el recorte, así que el botón de enviar
+            sigue desactivado. Los caracteres Unicode invisibles sobreviven porque no se clasifican como espacios
+            normales. Hangul Filler es una letra del alfabeto coreano y Braille Blank es un patrón braille, así que
+            los validadores los cuentan como contenido aunque tus ojos no vean nada.
+          </p>
+          <p className="text-gray-600 dark:text-gray-400 leading-relaxed mt-3">
+            Esto también explica los fallos. Las plataformas que bloquean específicamente estos caracteres los
+            eliminan antes de la misma comprobación y el campo vuelve a parecer vacío. Cuando eso pasa, la solución
+            es un carácter distinto de la lista, no una cantidad mayor.
+          </p>
+
+          <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mt-8 mb-4">Errores comunes</h2>
+          <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
+            La mayoría de fallos con un generador de texto invisible se deben a las mismas causas. Revísalas antes
+            de suponer que la plataforma ha bloqueado el texto invisible por completo.
+          </p>
+          <ul className="text-gray-600 dark:text-gray-400 space-y-2 mt-3">
+            <li><strong>Usar Zero-Width Space en WhatsApp.</strong> Es el carácter invisible más famoso y el que más se elimina. Empieza allí con Hangul Filler.</li>
+            <li><strong>Copiar desde un mensaje de chat.</strong> Los caracteres invisibles a menudo se recortan al reenviarlos o copiarlos desde algunas apps. Copia de nuevo desde esta página y usa el cuadro Prueba de Pegado para confirmar.</li>
+            <li><strong>Esperar que funcione en todos los campos.</strong> Algunos campos de nombre de usuario solo permiten letras y números normales y ningún carácter invisible pasará. Los nombres para mostrar y las bios son mucho más permisivos.</li>
+            <li><strong>Demasiado pocos caracteres para un mensaje en blanco grande.</strong> Un carácter envía una burbuja vacía pequeña. Para el mensaje en blanco alto, usa el modo Salto de Línea con una cantidad alta.</li>
+            <li><strong>Suponer que es permanente.</strong> Una actualización de la app puede empezar a filtrar un carácter que antes funcionaba y un nombre en blanco puede dejar de guardarse. Ten un segundo tipo de carácter en mente como reserva.</li>
+          </ul>
+
+          <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mt-8 mb-4">Preguntas frecuentes</h2>
           <div className="space-y-3 not-prose">
-            {[
-              { q: '¿Cómo envío un mensaje en blanco en WhatsApp?', a: 'Copia el carácter invisible desde la herramienta arriba, abre WhatsApp, pégalo en el chat y pulsa enviar. El mensaje se enviará vacío.' },
-              { q: '¿Es seguro usar texto invisible?', a: 'Sí, son caracteres Unicode estándar reconocidos por todos los sistemas operativos modernos. No infringen ninguna política de uso.' },
-              { q: '¿Puedo usar texto en blanco para mi biografía de Instagram?', a: '¡Sí! Copia el texto invisible y pégalo en el campo de Biografía de tu perfil de Instagram para crear espacios limpios o dejarla en blanco.' },
-              { q: '¿Funciona el texto invisible en Discord?', a: 'Sí, Hangul Filler y Zero Width Space funcionan excelente para nombres de servidor, canales y nicks.' },
-              { q: '¿Puedo usarlo para mi nombre en Free Fire?', a: '¡Sí! Hangul Filler (U+3164) es el carácter preferido por los jugadores para crear nombres invisibles en Free Fire y PUBG.' },
-              { q: '¿Cuál es la diferencia entre los caracteres invisibles?', a: 'Cada carácter Unicode tiene un propósito y compatibilidad diferente. Hangul Filler es el más compatible con apps de mensajería, mientras que Braille Blank es el más ancho.' },
-            ].map((faq, i) => (
+            {faqs.map((faq, i) => (
               <details key={i} className="group bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800">
                 <summary className="flex items-center justify-between px-4 py-3 cursor-pointer text-sm font-semibold text-gray-800 dark:text-gray-200 hover:text-brand">
                   {faq.q}
@@ -320,7 +386,7 @@ export default function GeneradorTextoInvisible() {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             {[
               { href: '/es/', icon: <FaRepeat className="text-brand" />, title: 'Repetidor de Texto', desc: 'Repite texto hasta 100K veces.' },
-              { href: '/es/generador-texto-elegante', icon: <FaWandMagicSparkles className="text-amber-500" />, title: 'Texto Elegante', desc: '50+ estilos Unicode.' },
+              { href: '/es/generador-texto-elegante', icon: <FaWandMagicSparkles className="text-amber-500" />, title: 'Texto Elegante', desc: '54 estilos Unicode.' },
               { href: '/es/contador-de-caracteres', icon: <FaHashtag className="text-blue-500" />, title: 'Contador de Caracteres', desc: 'Cuenta letras y palabras.' },
               { href: '/es/blog/como-enviar-mensaje-en-blanco-whatsapp', icon: null, title: '📖 Guía WhatsApp en Blanco', desc: 'Tutorial paso a paso.' },
               { href: '/es/blog/generador-texto-invisible-guia', icon: null, title: '📖 Guía Texto Invisible', desc: 'Todo sobre caracteres vacíos.' },
