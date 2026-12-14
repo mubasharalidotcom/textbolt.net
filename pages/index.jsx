@@ -449,6 +449,9 @@ export default function Home() {
     { q: 'How many times can I repeat text?', a: 'TextBolt supports up to 100,000 repetitions. For counts above 10,000, you may see a performance warning, but the tool uses Web Workers to keep your browser responsive.' },
     { q: 'Can I download the repeated text?', a: 'Yes! Click "Download .TXT" to save as a text file, or "Download PNG" to save as an image for sharing on Instagram or WhatsApp Status.' },
     { q: 'Does this work on mobile phones?', a: 'Yes, fully mobile-responsive and optimized for WhatsApp sharing on mobile. Works on Android, iPhone, iPad, and all modern browsers.' },
+    { q: 'How do I repeat a word 100 or 1,000 times?', a: 'Type the word, tap the 100 or 1000 preset (or type any count up to 100,000), choose New Line or Same Line format, then click Generate and Copy. The whole repeated block is ready to paste in under a second.' },
+    { q: 'Can I repeat text without spaces or commas?', a: 'Yes. Choose the "No Separator" option to join every repetition directly, or type your own custom separator such as a space, comma, dash, or emoji.' },
+    { q: 'Why does WhatsApp cut off very long repeated messages?', a: 'WhatsApp limits how much text one message can hold, so extremely long outputs (for example 100,000 repetitions) may be trimmed when pasted. For WhatsApp, counts between 100 and 1,000 usually paste cleanly; use Download .TXT for anything longer.' },
   ];
 
   const homeSchemas = [
@@ -461,7 +464,7 @@ export default function Home() {
       "operatingSystem": "All",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
       "description": "Free online text repeater. Repeat any text, word, emoji, or symbol up to 100,000 times instantly with custom separators, numbering, and WhatsApp sharing.",
-      "dateModified": "2026-08-27",
+      "dateModified": "2026-12-14",
       "inLanguage": ["en", "es"]
     },
     {
@@ -496,9 +499,9 @@ export default function Home() {
 
   return (
     <>
-      <SEOHead 
-        title="Text Repeater — Repeat Text Online Free 100,000 Times | TextBolt" 
-        description="Free text repeater online. Repeat any word, sentence, emoji, or symbol up to 100,000 times instantly. Copy & paste repeated text for WhatsApp, Instagram. No signup." 
+      <SEOHead
+        title="Text Repeater — Repeat Text Online Free (Copy & Paste) | TextBolt"
+        description="Free online text repeater. Repeat any word, sentence, emoji or symbol 100, 1,000 or up to 100,000 times, then copy & paste for WhatsApp and Instagram. No signup."
         canonical="/" 
         keywords="text repeater, repeat text online, word repeater, text repeater online free, whatsapp text repeater, emoji repeater, repeat text 1000 times, copy paste text repeater, character repeater, symbol repeater, bulk text repeater, repeat text with comma, repeat text with space" 
         schema={homeSchemas} 
@@ -515,7 +518,7 @@ export default function Home() {
               Repeat Any Text Instantly <FaBolt className="text-brand text-xl sm:text-3xl lg:text-4xl" />
             </span>
           </h1>
-          <p className="hidden sm:block mt-4 text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">Free online text repeater tool. Repeat words, sentences, emojis, or symbols up to <strong>100,000 times</strong>.</p>
+          <p className="mt-4 text-base sm:text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">Free <strong>online text repeater</strong> and word repeater. Repeat any word, sentence, emoji, or symbol <strong>100, 1,000 or up to 100,000 times</strong> — then copy &amp; paste it anywhere. No signup, works on mobile.</p>
         </div>
       </section>
 
@@ -1273,7 +1276,7 @@ export default function Home() {
           </div>
 
           {/* Last Updated — GEO freshness signal */}
-          <p className="text-xs text-gray-400 dark:text-gray-500 mb-6">Last updated: August 27, 2026 · Reviewed and verified for accuracy.</p>
+          <p className="text-xs text-gray-400 dark:text-gray-500 mb-6">Last updated: December 14, 2026 · Reviewed and verified for accuracy.</p>
 
           {/* What is a Text Repeater */}
           <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mb-4">What Is a Text Repeater?</h2>
@@ -1286,13 +1289,30 @@ export default function Home() {
           <p className="text-gray-600 dark:text-gray-400 leading-relaxed mt-3">
             This text repeater gives you full control over the output. Choose between multiple modes — same line with a custom separator, new line, numbered list, or paragraph. Add prefixes, suffixes, numbering, percentage counters, zigzag patterns, and even glitch effects. It works with all text: letters, numbers, symbols, and emojis.
           </p>
+          <p className="text-gray-600 dark:text-gray-400 leading-relaxed mt-3">
+            Whether you need a <strong>word repeater</strong> to repeat a single word 100 times, a sentence repeater for a full message, or an emoji repeater for a wall of hearts, the same tool handles all three. If you are sending the result to a chat app, our <a href="/blog/whatsapp-text-repeater-guide" className="text-brand font-semibold hover:underline">WhatsApp text repeater guide</a> shows the counts that paste cleanly, and the ready-made <a href="/blog/i-love-you-1000-times-copy-paste" className="text-brand font-semibold hover:underline">I love you 1000 times</a> messages are one tap away.
+          </p>
+
+          {/* Repeat counts — matches the counts people actually search for */}
+          <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mt-10 mb-4">Repeat Text 100, 1,000 or 100,000 Times</h2>
+          <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
+            Most people repeat text at one of three sizes. Here is what each one is good for — and what the output looks like:
+          </p>
+          <ul className="text-gray-600 dark:text-gray-400 space-y-3 list-disc list-inside mt-3">
+            <li><strong>Repeat 100 times</strong> — the classic copy-paste block for chats and captions. Example: type <em>good luck</em>, set the count to 100, and you get 100 lines ready to paste.</li>
+            <li><strong>Repeat 1,000 times</strong> — the famous &ldquo;1000 times&rdquo; love messages and emoji walls. This is the largest count that still pastes reliably into WhatsApp and Instagram.</li>
+            <li><strong>Repeat 100,000 times</strong> — maximum size for downloads, testing, and pranks. Output this large is best saved with <strong>Download .TXT</strong> instead of pasting, because chat apps trim very long messages.</li>
+          </ul>
+          <p className="text-gray-600 dark:text-gray-400 leading-relaxed mt-3">
+            You are not locked to presets: type any count between 1 and 100,000. Counts above 10,000 run in a Web Worker, so the page stays responsive while the repeated text is generated.
+          </p>
 
           {/* Features — structured table for AI extraction */}
           <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mt-10 mb-4">TextBolt Features</h2>
           <table className="w-full text-sm border-collapse mb-6">
             <thead><tr className="bg-emerald-50 dark:bg-emerald-900/20"><th className="text-left p-3 font-bold text-emerald-800 dark:text-emerald-300">Feature</th><th className="text-left p-3 font-bold text-emerald-800 dark:text-emerald-300">Details</th></tr></thead>
             <tbody>
-              <tr className="border-t border-gray-200 dark:border-gray-700"><td className="p-3 font-semibold">Repeat Limit</td><td className="p-3">Up to 100,000 repetitions — highest of any free text repeater</td></tr>
+              <tr className="border-t border-gray-200 dark:border-gray-700"><td className="p-3 font-semibold">Repeat Limit</td><td className="p-3">Up to 100,000 repetitions in one go, generated in your browser</td></tr>
               <tr className="border-t border-gray-200 dark:border-gray-700"><td className="p-3 font-semibold">Output Modes</td><td className="p-3">New Line, Same Line, Numbered, Paragraph, Custom separator</td></tr>
               <tr className="border-t border-gray-200 dark:border-gray-700"><td className="p-3 font-semibold">Formatting</td><td className="p-3">Prefix, Suffix, Auto Numbering, Percentage counter, Zigzag pattern</td></tr>
               <tr className="border-t border-gray-200 dark:border-gray-700"><td className="p-3 font-semibold">Effects</td><td className="p-3">Glitch / Zalgo text, Pattern noise, Reverse text</td></tr>
@@ -1356,25 +1376,27 @@ export default function Home() {
           {/* WhatsApp Text Repeater */}
           <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mt-10 mb-4">WhatsApp Text Repeater</h2>
           <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
-            TextBolt is optimized as a <strong>WhatsApp text repeater</strong>. Repeat any message, emoji, or symbol and share directly to WhatsApp with one click. 
-            Perfect for sending repeated love messages, birthday wishes, emoji bombs, and prank texts to friends and family. 
+            TextBolt is optimized as a <strong>WhatsApp text repeater</strong>. Repeat any message, emoji, or symbol and share directly to WhatsApp with one click.
+            Perfect for sending repeated love messages, birthday wishes, emoji bombs, and prank texts to friends and family.
             Works on Android, iPhone, and WhatsApp Web. The share button uses a <code>wa.me</code> deep link to open WhatsApp with your repeated text pre-filled.
+            For counts, formats, and the message-length limits to watch, see the full <a href="/blog/whatsapp-text-repeater-guide" className="text-brand font-semibold hover:underline">WhatsApp text repeater guide</a>.
           </p>
 
           {/* Emoji Repeater */}
           <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mt-10 mb-4">Emoji Repeater</h2>
           <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
-            Use the <strong>Emoji Repeater</strong> tab to repeat any emoji or symbol multiple times. 
-            Choose from 8 categories — Love, Popular, Funny, Food, Gaming, Tech, Nature, Sports. 
+            Use the <strong>Emoji Repeater</strong> tab to repeat any emoji or symbol multiple times.
+            Choose from 8 categories — Love, Popular, Funny, Food, Gaming, Tech, Nature, Sports.
             Perfect for creating emoji bombs for WhatsApp, Instagram captions, and social media posts.
+            Want the repeated text itself to look stylish? Run it through the <a href="/fancy-text-generator" className="text-brand font-semibold hover:underline">Fancy Text Generator</a> first, or grab invisible characters from the <a href="/blank-text-generator" className="text-brand font-semibold hover:underline">Blank Text Generator</a>.
           </p>
 
           {/* Privacy */}
           <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mt-10 mb-4">Is This Text Repeater Safe?</h2>
           <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
-            <strong>Yes, completely safe and private.</strong> TextBolt processes all text in your browser using client-side JavaScript and Web Workers. 
-            Your text is never transmitted to any server, never stored in any database, and never tracked. 
-            What you type stays on your device. This makes TextBolt the safest text repeater available online.
+            <strong>Yes, completely safe and private.</strong> TextBolt processes all text in your browser using client-side JavaScript and Web Workers.
+            Your text is never transmitted to any server, never stored in any database, and never tracked.
+            What you type stays on your device — you can even disconnect from the internet after the page loads and the repeater keeps working.
           </p>
         </div>
       </section>
