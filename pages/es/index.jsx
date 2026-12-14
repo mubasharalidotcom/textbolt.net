@@ -405,26 +405,19 @@ export default function HomeES() {
   const [emojiCategory, setEmojiCategory] = useState('🔥 Popular');
 
   const faqs = [
-    { q: '¿Qué es un Repetidor de Texto?', a: 'Un Repetidor de Texto es una herramienta en línea gratuita que duplica cualquier palabra, oración, emoji o símbolo múltiples veces. TextBolt te permite repetir texto hasta 100,000 veces con separadores personalizados, prefijos, sufijos y opciones de numeración automática.' },
-    { q: '¿Cómo repito texto usando TextBolt?', a: 'Simplemente escribe o pega tu texto en el cuadro de entrada, selecciona cuántas veces deseas repetirlo, elige el estilo de separador y haz clic en Copiar o Generar. El resultado aparece al instante.' },
-    { q: '¿Cuál es el número máximo de veces que puedo repetir texto?', a: 'TextBolt admite hasta 100,000 repeticiones. Para cantidades superiores a 10,000 repeticiones, nuestro motor web worker procesa todo de forma fluida sin congelar tu navegador.' },
-    { q: '¿Puedo agregar numeración a cada línea repetida?', a: '¡Sí! Activa el interruptor de "Añadir Números" y cada repetición se numerará automáticamente con formato y número inicial personalizables.' },
-    { q: '¿Puedo agregar texto antes y después de cada repetición?', a: 'Por supuesto. Usa los campos de Prefijo y Sufijo en Opciones Avanzadas para agregar texto o emojis personalizados antes y después de cada instancia repetida.' },
-    { q: '¿Cómo comparto texto repetido en WhatsApp?', a: 'Haz clic en el botón verde de WhatsApp para abrir un enlace directo con tu texto listo para enviar, o cópialo y pégalo directamente en cualquier chat.' },
-    { q: '¿Puedo repetir emojis y símbolos especiales?', a: '¡Sí! TextBolt es 100% compatible con todos los caracteres Unicode, incluidos emojis, símbolos matemáticos, arte ASCII y caracteres especiales.' },
-    { q: '¿Qué opciones de separador están disponibles?', a: 'Salto de línea (Nueva Línea ↵), Espacio, Coma, Ninguno y la opción de Separador Personalizado (ej. guiones, barras, etc.).' },
-    { q: '¿TextBolt es gratis?', a: 'Sí, 100% gratuito, sin necesidad de registro ni descargas de aplicaciones.' },
-    { q: '¿Mis datos y textos están seguros y privados?', a: 'Totalmente. Todo el procesamiento de texto ocurre localmente en tu navegador mediante JavaScript del lado del cliente. Tu texto nunca se envía ni se almacena en ningún servidor.' },
-    { q: '¿Puedo descargar el texto repetido como archivo?', a: '¡Sí! Puedes descargar tu texto generado como archivo de texto plano .TXT o como imagen PNG de alta calidad.' },
-    { q: '¿TextBolt funciona en teléfonos móviles?', a: 'Sí, está totalmente adaptado para pantallas móviles y optimizado para compartir en 1 toque en WhatsApp, Telegram y SMS.' },
-    { q: '¿Qué es el Generador de Texto Elegante?', a: 'Es una herramienta integrada que convierte tus letras normales en más de 50 estilos de fuentes Unicode (Negrita, Cursiva, Gótico, Círculos, Burbuja, Zalgo, etc.).' },
-    { q: '¿Qué es el Texto Invisible o en Blanco?', a: 'Son caracteres Unicode especiales que no tienen apariencia visual y te permiten enviar mensajes vacíos en WhatsApp, crear nombres invisibles en juegos como Free Fire y biografías limpias en Instagram.' },
-    { q: '¿Puedo usar TextBolt para crear nombres de juegos?', a: '¡Sí! Miles de jugadores crean nicks únicos para Free Fire, BGMI, PUBG, Roblox y Fortnite con nuestras fuentes y símbolos.' },
-    { q: '¿Cómo uso los botones de plantillas rápidas?', a: 'Plantillas como "Bomba de Disculpas", "Spam de Amor" o "Cumpleaños" aplican instantáneamente textos, emojis y repeticiones prediseñadas.' },
-    { q: '¿Puedo subir un archivo de texto para repetirlo?', a: 'Sí, puedes subir un archivo .txt de hasta 1MB y repetirlo con un solo clic.' },
-    { q: '¿Qué es la opción de Repetición Invertida?', a: 'Invierte el orden de tus letras o frases repetidas para crear efectos visuales creativos.' },
-    { q: '¿Puedo descargar el resultado como imagen PNG?', a: '¡Sí! Pulsa "Imagen PNG" y TextBolt creará una imagen descargable con tu texto formateado.' },
-    { q: '¿TextBolt tiene modo oscuro?', a: '¡Sí! Puedes alternar entre modo claro y oscuro con el botón en la barra superior. Tu preferencia se guarda automáticamente.' },
+    { q: '¿Qué es un repetidor de texto?', a: 'Un repetidor de texto es una herramienta online gratuita que duplica cualquier palabra, frase, emoji o símbolo el número de veces que elijas. En TextBolt puedes repetir texto hasta 100.000 veces, con separadores, prefijos, sufijos y numeración automática, y copiar el resultado con un toque.' },
+    { q: '¿Cómo repito texto con TextBolt?', a: 'Escribe o pega tu texto en el cuadro de arriba, elige cuántas veces quieres repetirlo (hay botones rápidos de 100, 200, 500, 1.000 y 10.000), selecciona el separador y pulsa Copiar. El texto repetido aparece al instante, listo para pegar en WhatsApp, Instagram o donde quieras.' },
+    { q: '¿Cuál es el máximo de veces que puedo repetir texto?', a: 'El máximo es 100.000 repeticiones. Las cantidades grandes se generan en un Web Worker, así que la página no se congela mientras se crea el bloque. Para 100.000 repeticiones lo práctico es descargar el archivo .TXT, porque las apps de chat recortan los mensajes demasiado largos.' },
+    { q: '¿Cómo envío "te quiero" 1.000 veces por WhatsApp?', a: 'Escribe "Te Quiero ❤️", pon la cantidad en 1.000, elige el separador Salto de línea y pulsa Copiar; después pega el bloque en el chat. Copiar y pegar es la ruta fiable: el botón de compartir de WhatsApp solo envía los primeros 1.800 caracteres, así que un mensaje de 1.000 líneas compartido con un toque llega recortado.' },
+    { q: '¿Por qué mi mensaje repetido llega cortado a WhatsApp?', a: 'Por dos límites distintos. El botón de compartir pasa el texto dentro de un enlace y solo viajan los primeros 1.800 caracteres. Y WhatsApp también recorta textos pegados extremadamente largos, según el teléfono. Para 500 o 1.000 repeticiones usa Copiar y pegar, y si el final falta, envía el resto en un segundo mensaje.' },
+    { q: '¿Puedo repetir una sola palabra o una frase completa?', a: 'Sí, ambas cosas. Funciona igual con una palabra ("gracias" 100 veces), una frase ("Feliz cumpleaños" 50 veces) o un párrafo corto. Cuanto más largo sea el texto, menor debería ser la cantidad para que el bloque quepa en un solo mensaje.' },
+    { q: '¿Puedo añadir números a cada línea repetida?', a: 'Sí. Activa la opción "Añadir Números" y cada repetición se numera automáticamente, con el número inicial y el formato que elijas. Es la forma de demostrar que un mensaje de 1.000 veces lleva de verdad las 1.000 líneas.' },
+    { q: '¿Puedo poner texto antes y después de cada repetición?', a: 'Sí, con los campos Prefijo y Sufijo de las opciones avanzadas. Por ejemplo, un corazón antes y después de cada línea convierte "Te Quiero" en "❤️ Te Quiero ❤️" en todas las repeticiones sin escribirlo a mano.' },
+    { q: '¿Puedo repetir emojis?', a: 'Sí, con la pestaña Repetidor de Emojis (8 categorías, hasta 500 repeticiones) o pegando emojis en el repetidor principal, que llega a 100.000. Ten en cuenta que cada emoji cuenta como 2 caracteres: 1.000 corazones son 2.000 caracteres, más que el límite de 1.800 del botón de compartir.' },
+    { q: '¿Qué separadores puedo usar?', a: 'Salto de línea (cada repetición en su renglón, lo mejor para WhatsApp), Misma línea, Coma, Ninguno y un separador personalizado donde escribes cualquier carácter o texto, como guiones o barras.' },
+    { q: '¿El repetidor de texto es gratis?', a: 'Sí, es gratuito y no pide registro ni descargar ninguna aplicación. Abres la página en el móvil o el ordenador y repites texto al momento.' },
+    { q: '¿Mi texto es privado?', a: 'Sí. Todo el procesamiento ocurre en tu navegador con JavaScript del lado del cliente: tu texto no se envía a ningún servidor ni se almacena en ninguna base de datos. Lo que escribes se queda en tu dispositivo.' },
+    { q: '¿Puedo descargar el texto repetido?', a: 'Sí. Puedes copiarlo al portapapeles, descargarlo como archivo de texto .TXT o como imagen PNG. La descarga .TXT es la mejor opción para cantidades muy grandes, como 10.000 o 100.000 repeticiones.' },
   ];
 
   const homeSchemas = [
@@ -436,8 +429,9 @@ export default function HomeES() {
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "All",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
-      "description": "Repetidor de texto online gratuito. Repite texto, palabras o emojis hasta 100,000 veces al instante. Comparte en WhatsApp.",
-      "inLanguage": "es"
+      "description": "Repetidor de texto online gratuito. Repite una palabra, frase o emoji 100, 1.000 o hasta 100.000 veces y cópialo para WhatsApp e Instagram.",
+      "inLanguage": "es",
+      "dateModified": "2026-12-14"
     },
     {
       "@context": "https://schema.org",
@@ -469,10 +463,10 @@ export default function HomeES() {
     <>
       <SEOHead
         lang="es"
-        title="⚡ Repetidor de Texto Online — Repite Texto 100K Veces Gratis"
-        description="Repite cualquier texto, palabra o emoji hasta 100,000 veces al instante. Duplicador gratuito con emojis, números y compartir en WhatsApp."
+        title="Repetidor de Texto: Repite Texto Online Gratis | TextBolt"
+        description="Repetidor de texto online gratis: repite una palabra, frase o emoji 100, 1.000 o hasta 100.000 veces y cópialo para WhatsApp e Instagram. Sin registro."
         canonical="/es/"
-        keywords="repetidor de texto, repetir texto online gratis, duplicador de texto, repetir texto whatsapp, repetir emojis, generador texto repetido"
+        keywords="repetidor de texto, repetir texto, repetidor de texto 1000 veces, repetir texto online gratis, duplicador de texto, repetir texto whatsapp, repetir emojis"
         schema={homeSchemas}
         hreflangEn="/"
         hreflangEs="/es/"
@@ -489,8 +483,8 @@ export default function HomeES() {
               Repite Cualquier Texto al Instante <FaBolt className="text-brand text-xl sm:text-3xl lg:text-4xl" />
             </span>
           </h1>
-          <p className="hidden sm:block mt-4 text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-            Herramienta online gratuita de repetición de texto. Repite palabras, oraciones, emojis o símbolos hasta <strong>100,000 veces</strong>.
+          <p className="mt-3 sm:mt-4 text-sm sm:text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
+            Repetidor de texto online gratuito: repite una palabra, frase, emoji o símbolo 100, 1.000 o hasta <strong>100.000 veces</strong> y cópialo para WhatsApp o Instagram. Sin registro y sin descargar nada.
           </p>
         </div>
       </section>
@@ -1095,7 +1089,7 @@ export default function HomeES() {
 
                   <div className="bg-emerald-50 dark:bg-emerald-900/20 rounded-xl p-3 border border-emerald-200 dark:border-emerald-800">
                     <p className="text-[11px] text-emerald-700 dark:text-emerald-400 flex items-center gap-1">
-                      <FaLightbulb className="text-amber-500 text-xs flex-shrink-0" /> <span><strong>Consejo:</strong> <strong>Hangul Filler (U+3164)</strong> y <strong>Figure Space (U+2007)</strong> funcionan 100% perfecto en WhatsApp, Free Fire y Bloc de Notas.</span>
+                      <FaLightbulb className="text-amber-500 text-xs flex-shrink-0" /> <span><strong>Consejo:</strong> <strong>Hangul Filler (U+3164)</strong> y <strong>Figure Space (U+2007)</strong> son la primera opción para WhatsApp y Free Fire; si un carácter es filtrado, prueba con el otro.</span>
                     </p>
                   </div>
 
@@ -1196,7 +1190,7 @@ export default function HomeES() {
             <div className="text-center p-4 bg-emerald-50 dark:bg-emerald-900/20 rounded-xl border border-emerald-100 dark:border-emerald-800">
               <FaUserShield className="text-3xl text-emerald-600 dark:text-emerald-400 mx-auto mb-2" />
               <p className="font-bold text-sm text-emerald-800 dark:text-emerald-300">Sin Registro</p>
-              <p className="text-xs text-emerald-600 dark:text-emerald-400 mt-1">Sin email, sin registro, sin límites de uso — nunca.</p>
+              <p className="text-xs text-emerald-600 dark:text-emerald-400 mt-1">Sin email y sin registro: abre la página y repite texto al instante.</p>
             </div>
             <div className="text-center p-4 bg-emerald-50 dark:bg-emerald-900/20 rounded-xl border border-emerald-100 dark:border-emerald-800">
               <FaLock className="text-3xl text-emerald-600 dark:text-emerald-400 mx-auto mb-2" />
@@ -1206,7 +1200,7 @@ export default function HomeES() {
           </div>
 
           {/* Last Updated */}
-          <p className="text-xs text-gray-400 dark:text-gray-500 mb-6">Última actualización: 27 de Agosto de 2026 · Revisado y verificado para precisión.</p>
+          <p className="text-xs text-gray-400 dark:text-gray-500 mb-6">Última actualización: 14 de diciembre de 2026 · Revisado y verificado para precisión.</p>
 
           {/* What is a Text Repeater */}
           <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mb-4">¿Qué es un Repetidor de Texto?</h2>
@@ -1217,7 +1211,24 @@ export default function HomeES() {
             Estas herramientas son útiles para tareas cotidianas: repetir mensajes en WhatsApp, crear cadenas de emojis para publicaciones en redes sociales, generar datos de prueba para desarrollo, o simplemente enviar frases repetidas a amigos. A diferencia de copiar y pegar manualmente, un repetidor de texto maneja miles de repeticiones en menos de un segundo.
           </p>
           <p className="text-gray-600 dark:text-gray-400 leading-relaxed mt-3">
-            Este repetidor de texto te da control total sobre la salida. Elige entre múltiples modos — misma línea con separador personalizado, nueva línea, lista numerada o párrafo. Añade prefijos, sufijos, numeración, contadores de porcentaje, patrones zigzag e incluso efectos glitch. Funciona con todo tipo de texto: letras, números, símbolos y emojis.
+            Funciona igual con una sola palabra que con una frase completa: repetir &ldquo;gracias&rdquo; 100 veces para un mensaje de agradecimiento, &ldquo;Feliz cumpleaños&rdquo; 50 veces para un muro de cumpleaños o &ldquo;Te Quiero&rdquo; 1.000 veces para el gesto romántico clásico. Si buscas ese último caso ya preparado, nuestra página de <Link href="/es/blog/te-quiero-1000-veces-copiar-pegar" className="text-brand font-semibold hover:underline">te quiero 1000 veces para copiar y pegar</Link> trae versiones listas en varias cantidades.
+          </p>
+          <p className="text-gray-600 dark:text-gray-400 leading-relaxed mt-3">
+            Este repetidor de texto te da control total sobre la salida: separador de salto de línea, misma línea, coma o personalizado, además de prefijos, sufijos y numeración automática. Y si antes de repetir quieres darle estilo al texto, el <Link href="/es/generador-texto-elegante" className="text-brand font-semibold hover:underline">generador de texto elegante</Link> convierte tus letras en 54 estilos Unicode que se pegan en cualquier app.
+          </p>
+
+          {/* Counts */}
+          <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mt-10 mb-4">Repite Texto 100, 1.000 o 100.000 Veces</h2>
+          <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
+            La mayoría de la gente repite texto en tres tamaños. Esto es lo que sirve cada uno y dónde encaja:
+          </p>
+          <ul className="text-gray-600 dark:text-gray-400 space-y-3 list-disc list-inside mt-3">
+            <li><strong>Repetir 100 veces</strong> — el bloque clásico para chats y pies de foto. Ejemplo: escribe <em>buena suerte</em>, pon la cantidad en 100 y obtienes 100 líneas listas para pegar.</li>
+            <li><strong>Repetir 1.000 veces</strong> — los famosos mensajes de amor y paredes de emojis. Es la cantidad grande que todavía se pega bien en WhatsApp e Instagram si usas copiar y pegar.</li>
+            <li><strong>Repetir 100.000 veces</strong> — el tamaño máximo, pensado para descargas, pruebas y bromas. Un bloque así se guarda mejor con <strong>Descargar .TXT</strong> que pegándolo, porque las apps de chat recortan los mensajes muy largos.</li>
+          </ul>
+          <p className="text-gray-600 dark:text-gray-400 leading-relaxed mt-3">
+            No estás atado a los botones rápidos: escribe cualquier cantidad entre 1 y 100.000. Las cantidades altas se generan en un Web Worker, así que la página sigue respondiendo mientras se crea el texto repetido.
           </p>
 
           {/* Features table */}
@@ -1225,15 +1236,15 @@ export default function HomeES() {
           <table className="w-full text-sm border-collapse mb-6">
             <thead><tr className="bg-emerald-50 dark:bg-emerald-900/20"><th className="text-left p-3 font-bold text-emerald-800 dark:text-emerald-300">Característica</th><th className="text-left p-3 font-bold text-emerald-800 dark:text-emerald-300">Detalles</th></tr></thead>
             <tbody>
-              <tr className="border-t border-gray-200 dark:border-gray-700"><td className="p-3 font-semibold">Límite de Repeticiones</td><td className="p-3">Hasta 100,000 repeticiones — el más alto entre repetidores gratuitos</td></tr>
+              <tr className="border-t border-gray-200 dark:border-gray-700"><td className="p-3 font-semibold">Límite de Repeticiones</td><td className="p-3">Hasta 100.000 repeticiones por bloque</td></tr>
               <tr className="border-t border-gray-200 dark:border-gray-700"><td className="p-3 font-semibold">Modos de Salida</td><td className="p-3">Nueva Línea, Misma Línea, Numerado, Párrafo, Separador personalizado</td></tr>
               <tr className="border-t border-gray-200 dark:border-gray-700"><td className="p-3 font-semibold">Formato</td><td className="p-3">Prefijo, Sufijo, Numeración automática, Contador de porcentaje, Patrón zigzag</td></tr>
               <tr className="border-t border-gray-200 dark:border-gray-700"><td className="p-3 font-semibold">Efectos</td><td className="p-3">Texto Glitch / Zalgo, Ruido de patrón, Texto invertido</td></tr>
               <tr className="border-t border-gray-200 dark:border-gray-700"><td className="p-3 font-semibold">Exportar</td><td className="p-3">Copiar al portapapeles, Descargar .TXT, Descargar imagen .PNG</td></tr>
               <tr className="border-t border-gray-200 dark:border-gray-700"><td className="p-3 font-semibold">Compartir</td><td className="p-3">WhatsApp, Telegram, Messenger, Twitter/X, SMS, Email</td></tr>
-              <tr className="border-t border-gray-200 dark:border-gray-700"><td className="p-3 font-semibold">Herramientas Adicionales</td><td className="p-3">Generador de Texto Elegante (50+ estilos), Generador de Texto Invisible (17 tipos), Repetidor de Emojis</td></tr>
-              <tr className="border-t border-gray-200 dark:border-gray-700"><td className="p-3 font-semibold">Privacidad</td><td className="p-3">100% del lado del cliente — tu texto nunca sale de tu navegador</td></tr>
-              <tr className="border-t border-gray-200 dark:border-gray-700"><td className="p-3 font-semibold">Precio</td><td className="p-3">Gratis para siempre, sin registro, sin límites</td></tr>
+              <tr className="border-t border-gray-200 dark:border-gray-700"><td className="p-3 font-semibold">Herramientas Adicionales</td><td className="p-3">Generador de Texto Elegante (54 estilos), Generador de Texto Invisible (17 caracteres), Repetidor de Emojis</td></tr>
+              <tr className="border-t border-gray-200 dark:border-gray-700"><td className="p-3 font-semibold">Privacidad</td><td className="p-3">Del lado del cliente: tu texto se procesa en tu navegador</td></tr>
+              <tr className="border-t border-gray-200 dark:border-gray-700"><td className="p-3 font-semibold">Precio</td><td className="p-3">Gratuito, sin registro ni descargas</td></tr>
             </tbody>
           </table>
 
@@ -1264,7 +1275,7 @@ export default function HomeES() {
             </div>
             <div className="p-4 bg-gray-50 dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700">
               <h3 className="font-bold text-sm text-gray-800 dark:text-gray-200 mb-1">Gaming</h3>
-              <p className="text-xs text-gray-500 dark:text-gray-400">Crea nombres estilosos para Free Fire, BGMI, PUBG con texto elegante y símbolos.</p>
+              <p className="text-xs text-gray-500 dark:text-gray-400">Crea nombres estilosos para Free Fire, BGMI y PUBG con texto elegante y símbolos; hay 64 ideas listas en la guía de nombres para Free Fire.</p>
             </div>
             <div className="p-4 bg-gray-50 dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700">
               <h3 className="font-bold text-sm text-gray-800 dark:text-gray-200 mb-1">Bromas y Diversión</h3>
@@ -1283,24 +1294,24 @@ export default function HomeES() {
           {/* WhatsApp Text Repeater */}
           <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mt-10 mb-4">Repetidor de Texto para WhatsApp</h2>
           <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
-            TextBolt está optimizado como <strong>repetidor de texto para WhatsApp</strong>. Repite cualquier mensaje, emoji o símbolo y compártelo directamente en WhatsApp con un solo clic. Perfecto para enviar mensajes de amor repetidos, felicitaciones de cumpleaños, bombas de emojis y textos de broma a amigos y familiares. Funciona en Android, iPhone y WhatsApp Web. El botón de compartir usa un enlace profundo de <code>wa.me</code> para abrir WhatsApp con tu texto repetido prellenado.
+            TextBolt funciona como <strong>repetidor de texto para WhatsApp</strong> en Android, iPhone y WhatsApp Web: repites el mensaje, lo copias y lo pegas en el chat, o usas el botón verde para compartirlo con un toque. Un detalle honesto que casi ninguna herramienta menciona: el botón de compartir solo envía los <strong>primeros 1.800 caracteres</strong>, porque el texto viaja dentro de un enlace. Para bloques cortos compartir es lo más rápido; para 500 o 1.000 repeticiones, copiar y pegar es la ruta que llega completa. Nuestra <Link href="/es/blog/guia-repetidor-texto-whatsapp" className="text-brand font-semibold hover:underline">guía del repetidor de texto para WhatsApp</Link> explica qué cantidades se pegan limpias y por qué se cortan los bloques largos.
           </p>
 
           {/* Emoji Repeater */}
           <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mt-10 mb-4">Repetidor de Emojis</h2>
           <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
-            Usa la pestaña de <strong>Repetidor de Emojis</strong> para repetir cualquier emoji o símbolo múltiples veces. Elige entre 8 categorías — Amor, Popular, Divertido, Comida, Gaming, Tecnología, Naturaleza, Deportes. Perfecto para crear bombas de emojis para WhatsApp, captions de Instagram y publicaciones en redes sociales.
+            Usa la pestaña de <strong>Repetidor de Emojis</strong> para repetir cualquier emoji o combinación hasta 500 veces, eligiendo entre 8 categorías: Amor, Popular, Divertido, Comida, Gaming, Tecnología, Naturaleza y Deportes. Si necesitas más, pega la misma cadena de emojis en el repetidor principal, que llega a 100.000. Recuerda que cada emoji cuenta como 2 caracteres, así que las combinaciones grandes alcanzan rápido el límite de WhatsApp; la guía de <Link href="/es/blog/spam-emojis-whatsapp" className="text-brand font-semibold hover:underline">spam de emojis para WhatsApp</Link> trae las cuentas hechas por ocasión.
           </p>
 
           {/* Privacy */}
           <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mt-10 mb-4">¿Es Seguro Este Repetidor de Texto?</h2>
           <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
-            <strong>Sí, completamente seguro y privado.</strong> TextBolt procesa todo el texto en tu navegador usando JavaScript del lado del cliente y Web Workers. Tu texto nunca se transmite a ningún servidor, nunca se almacena en ninguna base de datos y nunca se rastrea. Lo que escribes permanece en tu dispositivo. Esto hace de TextBolt el repetidor de texto más seguro disponible en línea.
+            <strong>Sí.</strong> TextBolt procesa todo el texto en tu navegador usando JavaScript del lado del cliente y Web Workers. Tu texto no se transmite a ningún servidor ni se almacena en ninguna base de datos: lo que escribes permanece en tu dispositivo. Si además quieres enviar un mensaje aparentemente vacío, el <Link href="/es/generador-texto-invisible" className="text-brand font-semibold hover:underline">generador de texto invisible</Link> guarda 17 caracteres en blanco para WhatsApp, Instagram y juegos.
           </p>
         </div>
       </section>
 
-      {/* Preguntas Frecuentes (20 FAQs) */}
+      {/* Preguntas Frecuentes */}
       <section className="max-w-4xl mx-auto px-4 py-12">
         <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mb-8 text-center">Preguntas Frecuentes</h2>
         <div className="space-y-3">
@@ -1321,11 +1332,11 @@ export default function HomeES() {
         <h2 className="text-lg font-bold text-gray-800 dark:text-gray-200 mb-4">Explora Nuestras Otras Herramientas Gratuitas</h2>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           {[
-            { href: '/es/generador-texto-elegante', icon: <FaWandMagicSparkles className="text-amber-500 text-base" />, title: 'Generador de Texto Elegante', desc: '50+ estilos de fuentes Unicode para redes sociales.' },
+            { href: '/es/generador-texto-elegante', icon: <FaWandMagicSparkles className="text-amber-500 text-base" />, title: 'Generador de Texto Elegante', desc: '54 estilos de fuentes Unicode para redes sociales.' },
             { href: '/es/generador-texto-invisible', icon: <FaGhost className="text-purple-500 text-base" />, title: 'Generador de Texto Invisible', desc: 'Texto en blanco para WhatsApp, Discord e Instagram.' },
             { href: '/es/contador-de-caracteres', icon: <FaHashtag className="text-blue-500 text-base" />, title: 'Contador de Caracteres', desc: 'Cuenta caracteres, palabras, frases y tiempos de lectura.' },
             { href: '/es/blog/como-enviar-mensaje-en-blanco-whatsapp', icon: <FaBookOpen className="text-emerald-500" />, title: 'Mensaje en Blanco en WhatsApp', desc: 'Guía paso a paso con caracteres Unicode invisibles.' },
-            { href: '/es/blog/generador-nombres-free-fire', icon: <FaBookOpen className="text-emerald-500" />, title: 'Nombres Estilosos para Free Fire', desc: '+1000 ideas de nombres de gaming con símbolos.' },
+            { href: '/es/blog/generador-nombres-free-fire', icon: <FaBookOpen className="text-emerald-500" />, title: 'Nombres para Free Fire', desc: '64 ideas de nombres de gaming con símbolos.' },
             { href: '/es/blog', icon: <FaBookOpen className="text-emerald-500" />, title: 'Ver Todos los Artículos del Blog', desc: 'Consejos, guías y tutoriales completos de texto.' },
           ].map(tool => (
             <Link key={tool.href} href={tool.href} className="block p-4 bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 hover:border-brand hover:shadow-md transition-all">

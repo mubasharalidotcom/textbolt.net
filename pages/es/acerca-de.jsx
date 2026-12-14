@@ -10,7 +10,7 @@ export default function AcercaDe() {
   const stats = [
     { value: '100K+', label: 'Límite Máximo de Repeticiones' },
     { value: '0 Bytes', label: 'Datos Almacenados en Servidor' },
-    { value: '50+', label: 'Estilos Unicode Disponibles' },
+    { value: '54', label: 'Estilos Unicode Disponibles' },
     { value: '100%', label: 'Gratis y Privado' },
   ];
 
@@ -28,30 +28,25 @@ export default function AcercaDe() {
     {
       icon: <FaWandMagicSparkles className="text-purple-500 text-2xl" />,
       title: 'Estilos Unicode Ricos',
-      desc: 'Accede a 50+ estilos de fuentes Unicode (Negrita, Cursiva, Gótico, Burbuja, Zalgo), caracteres invisibles, separadores personalizados y plantillas instantáneas.',
+      desc: 'Accede a 54 estilos de fuentes Unicode (Negrita, Cursiva, Gótico, Burbuja, Zalgo), caracteres invisibles, separadores personalizados y plantillas instantáneas.',
     },
     {
       icon: <FaMobileScreen className="text-blue-500 text-2xl" />,
       title: 'Móvil y WhatsApp Ready',
-      desc: 'Optimizado para pantallas táctiles móviles con compartir en 1 toque en WhatsApp, Telegram, SMS y portapapeles. Diseño mobile-first para usuarios de India y Latinoamérica.',
+      desc: 'Optimizado para pantallas táctiles móviles con compartir en 1 toque en WhatsApp, Telegram, SMS y portapapeles.',
     },
   ];
 
   const tools = [
     { href: '/es/', icon: <FaRepeat className="text-brand text-xl" />, title: 'Repetidor de Texto', desc: 'Repite texto, palabras y emojis hasta 100,000 veces al instante' },
-    { href: '/es/generador-texto-elegante', icon: <FaWandMagicSparkles className="text-amber-500 text-xl" />, title: 'Generador de Texto Elegante', desc: '50+ fuentes Unicode para Instagram, WhatsApp y juegos' },
+    { href: '/es/generador-texto-elegante', icon: <FaWandMagicSparkles className="text-amber-500 text-xl" />, title: 'Generador de Texto Elegante', desc: '54 fuentes Unicode para Instagram, WhatsApp y juegos' },
     { href: '/es/generador-texto-invisible', icon: <FaGhost className="text-purple-500 text-xl" />, title: 'Generador de Texto Invisible', desc: '17 tipos de caracteres invisibles para mensajes en blanco' },
     { href: '/es/contador-de-caracteres', icon: <FaHashtag className="text-blue-500 text-xl" />, title: 'Contador de Caracteres', desc: 'Cuenta caracteres, palabras, oraciones y tiempo de lectura' },
     { href: '/es/eliminador-lineas-duplicadas', icon: <FaFilter className="text-emerald-500 text-xl" />, title: 'Eliminador de Líneas Duplicadas', desc: 'Elimina líneas repetidas con opciones de mayúsculas' },
     { href: '/es/limpieza-de-lineas', icon: <FaBroom className="text-teal-500 text-xl" />, title: 'Limpieza de Líneas', desc: 'Recorta espacios, elimina líneas vacías y ordena texto' },
-    { href: '/es/generador-arte-texto', icon: <FaPalette className="text-pink-500 text-xl" />, title: 'Generador de Arte de Texto', desc: 'Corazones, estrellas, cajas ASCII y patrones decorativos' },
+    { href: '/es/generador-arte-texto', icon: <FaPalette className="text-pink-500 text-xl" />, title: 'Generador de Arte de Texto', desc: '39 patrones: corazones, estrellas y cajas de texto' },
   ];
 
-  const timeline = [
-    { year: '2024', title: 'Inicio del Proyecto', desc: 'TextBolt nace como una herramienta simple de repetición de texto en PHP.' },
-    { year: '2025', title: 'Migración a Next.js', desc: 'Reescritura completa con Next.js, Tailwind CSS y motor client-side para máxima velocidad.' },
-    { year: '2026', title: 'Plataforma Completa', desc: 'Expansión a 7 herramientas, 11+ artículos de blog, soporte en español y optimización GEO para IA.' },
-  ];
 
   const aboutSchema = [
     {
@@ -59,12 +54,13 @@ export default function AcercaDe() {
       "@type": "AboutPage",
       "name": "Acerca de TextBolt",
       "url": "https://textbolt.net/es/acerca-de",
+      "dateModified": "2026-12-14",
+      "inLanguage": "es",
       "mainEntity": {
         "@type": "Organization",
         "name": "TextBolt",
         "url": "https://textbolt.net",
-        "description": "Plataforma gratuita de utilidades de texto: repetidor de texto, generador de fuentes elegantes y texto invisible.",
-        "foundingDate": "2024"
+        "description": "Herramientas de texto gratuitas en el navegador: repetidor de texto, generador de texto elegante, texto invisible y más. Sin registro."
       }
     },
     {
@@ -81,8 +77,8 @@ export default function AcercaDe() {
     <>
       <SEOHead
         lang="es"
-        title="Acerca de TextBolt — Utilidades de Texto Gratuitas y Privadas"
-        description="Conoce TextBolt: la plataforma gratuita de repetidor de texto, fuentes bonitas y texto invisible. 100% privado, client-side, sin registro. Repite texto hasta 100,000 veces."
+        title="Acerca de TextBolt: Herramientas de Texto Gratuitas"
+        description="TextBolt reúne herramientas de texto gratuitas en el navegador: repite texto hasta 100.000 veces, crea fuentes elegantes y copia caracteres invisibles."
         canonical="/es/acerca-de"
         keywords="acerca de TextBolt, repetidor de texto gratis, utilidades de texto, fuentes bonitas online, herramientas de texto privadas"
         schema={aboutSchema}
@@ -94,13 +90,13 @@ export default function AcercaDe() {
       <section className="bg-gradient-to-br from-emerald-50 via-white to-green-50 dark:from-gray-900 dark:via-gray-950 dark:to-emerald-950/20 py-10 sm:py-16 border-b border-gray-200 dark:border-gray-800">
         <div className="max-w-4xl mx-auto px-4 text-center">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 font-bold text-xs mb-4 border border-emerald-200 dark:border-emerald-800">
-            <FaBolt className="text-brand text-sm" /> El Futuro de las Utilidades de Texto
+            <FaBolt className="text-brand text-sm" /> Herramientas de Texto Gratis, Sin Registro
           </div>
           <h1 className="text-3xl sm:text-5xl font-extrabold text-gray-900 dark:text-gray-100 leading-tight mb-4">
             Acerca de <span className="bg-gradient-to-r from-brand to-emerald-400 bg-clip-text text-transparent">TextBolt</span>
           </h1>
           <p className="text-base sm:text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto leading-relaxed">
-            La plataforma de procesamiento de texto todo en uno creada para máxima velocidad, privacidad total y mensajería creativa. Usada por miles de personas en India, Latinoamérica y todo el mundo.
+            Herramientas de texto gratuitas que funcionan en tu navegador: repite, estiliza, cuenta y limpia texto sin cuenta, y sin que tu texto salga de tu dispositivo.
           </p>
 
           {/* Key Stats Bar */}
@@ -124,29 +120,29 @@ export default function AcercaDe() {
             <FaRocket className="text-amber-500" /> Nuestra Misión
           </h2>
           <p className="text-gray-600 dark:text-gray-300 text-sm sm:text-base leading-relaxed m-0">
-            TextBolt fue creado para resolver una frustración común: herramientas de repetición de texto lentas y llenas de anuncios que requieren descargas o almacenan datos privados. Creemos que las utilidades web deben ser <strong>ultrarrápidas, 100% gratuitas, privadas y hermosamente diseñadas</strong>.
+            TextBolt existe porque las tareas simples de texto no deberían exigir descargar una aplicación, crear una cuenta o enviar tu texto a un servidor. Repetir un mensaje, estilizar un nombre o eliminar líneas duplicadas toma segundos en el navegador, y ahí es donde funcionan nuestras herramientas: gratis, rápido y privado por diseño.
           </p>
           <p className="text-gray-600 dark:text-gray-300 text-sm sm:text-base leading-relaxed mt-3 m-0">
-            Nuestro objetivo es ser la plataforma de referencia para estudiantes, creadores de contenido, gamers y profesionales de marketing que necesitan herramientas de texto confiables y sin complicaciones.
+            El objetivo es sencillo: que cada herramienta haga bien una tarea, explique sus límites con honestidad y no te pida datos que no necesita.
           </p>
         </div>
 
         {/* Privacy & Engineering Values */}
         <div className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 p-6 sm:p-10 shadow-xs">
           <h2 className="text-xl sm:text-2xl font-extrabold text-gray-900 dark:text-gray-100 mb-4 flex items-center gap-2">
-            <FaShieldHalved className="text-brand" /> Privacidad por Diseño y Cero Telemetría
+            <FaShieldHalved className="text-brand" /> Privacidad por Diseño
           </h2>
           <p className="text-gray-600 dark:text-gray-300 text-sm sm:text-base leading-relaxed">
-            A diferencia de la mayoría de utilidades de texto en línea que envían tus datos a servidores externos para su procesamiento o recopilan registros de tus mensajes, TextBolt opera bajo una estricta arquitectura <strong>Zero-Knowledge del lado del cliente</strong>.
+            Muchas utilidades de texto envían lo que escribes a un servidor para procesarlo. Las herramientas de TextBolt hacen el trabajo <strong>en tu navegador, del lado del cliente</strong>, así que tu texto no se transmite ni se guarda en nuestros servidores.
           </p>
           <p className="text-gray-600 dark:text-gray-300 text-sm sm:text-base leading-relaxed mt-3">
-            Esto significa que tus contraseñas de prueba, listas de clientes, mensajes personales de WhatsApp o extractos confidenciales de bases de datos se procesan exclusivamente en la memoria RAM de tu navegador. Al cerrar la pestaña, cualquier dato no guardado en tu propio almacenamiento local desaparece por completo sin dejar rastro en ningún servidor.
+            Tanto si limpias una lista de clientes como si preparas un mensaje de WhatsApp, el cálculo ocurre en tu pestaña. Al cerrarla, el texto desaparece. El sitio sí carga scripts de publicidad y analítica, descritos en las políticas de privacidad y cookies, pero esos scripts nunca reciben el texto que escribes en las herramientas.
           </p>
           <div className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3">
             {[
               { icon: <FaCheck className="text-brand" />, text: 'Sin servidores externos' },
-              { icon: <FaCheck className="text-brand" />, text: 'Sin cookies de rastreo' },
-              { icon: <FaCheck className="text-brand" />, text: 'Sin recopilación de datos' },
+              { icon: <FaCheck className="text-brand" />, text: 'Tu texto no sale del navegador' },
+              { icon: <FaCheck className="text-brand" />, text: 'Sin registro ni cuenta' },
             ].map(item => (
               <div key={item.text} className="flex items-center gap-2 text-sm text-gray-700 dark:text-gray-300">
                 {item.icon} <span>{item.text}</span>
@@ -158,7 +154,7 @@ export default function AcercaDe() {
         {/* 4 Pillars Grid */}
         <div>
           <h2 className="text-xl sm:text-2xl font-extrabold text-gray-900 dark:text-gray-100 mb-6 text-center">
-            Por Qué Millones Eligen TextBolt
+            Por Qué la Gente Usa TextBolt
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {pillars.map(p => (
@@ -166,27 +162,6 @@ export default function AcercaDe() {
                 <div className="p-3 rounded-xl bg-gray-50 dark:bg-gray-800/80 w-fit mb-3">{p.icon}</div>
                 <h3 className="font-extrabold text-gray-900 dark:text-gray-100 text-base mb-1.5">{p.title}</h3>
                 <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 leading-relaxed m-0">{p.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Timeline */}
-        <div>
-          <h2 className="text-xl sm:text-2xl font-extrabold text-gray-900 dark:text-gray-100 mb-6 text-center">
-            Nuestra Historia
-          </h2>
-          <div className="space-y-4">
-            {timeline.map((t, i) => (
-              <div key={t.year} className="flex gap-4 items-start">
-                <div className="flex flex-col items-center">
-                  <div className="w-10 h-10 rounded-full bg-brand text-white flex items-center justify-center font-bold text-sm">{t.year}</div>
-                  {i < timeline.length - 1 && <div className="w-0.5 h-8 bg-emerald-200 dark:bg-emerald-800 mt-1" />}
-                </div>
-                <div className="pb-4">
-                  <h3 className="font-bold text-gray-900 dark:text-gray-100 text-sm">{t.title}</h3>
-                  <p className="text-xs text-gray-600 dark:text-gray-400 mt-0.5">{t.desc}</p>
-                </div>
               </div>
             ))}
           </div>
@@ -229,6 +204,23 @@ export default function AcercaDe() {
               </div>
             ))}
           </div>
+        </div>
+
+        {/* Qué es TextBolt / Cómo funciona / Para quién */}
+        <div className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 p-6 sm:p-10 shadow-xs space-y-4">
+          <h2 className="text-xl sm:text-2xl font-extrabold text-gray-900 dark:text-gray-100 m-0">Qué es TextBolt</h2>
+          <p className="text-gray-600 dark:text-gray-300 text-sm sm:text-base leading-relaxed m-0">
+            TextBolt es un conjunto de herramientas de texto gratuitas que funcionan en tu navegador. La herramienta principal es el <Link href="/es/" className="text-brand font-semibold hover:underline">repetidor de texto</Link>, que repite una palabra, una frase o un emoji hasta 100.000 veces para mensajes de WhatsApp, pies de foto y bromas. Junto a él hay seis herramientas más: un <Link href="/es/generador-texto-elegante" className="text-brand font-semibold hover:underline">generador de texto elegante</Link> con 54 estilos Unicode, un <Link href="/es/generador-texto-invisible" className="text-brand font-semibold hover:underline">generador de texto invisible</Link> con 17 caracteres, un contador de caracteres, un eliminador de líneas duplicadas, una herramienta de limpieza de líneas y un generador de arte de texto con 39 patrones. Todo es gratis, sin cuenta, en móvil y ordenador.
+          </p>
+          <h2 className="text-xl sm:text-2xl font-extrabold text-gray-900 dark:text-gray-100 m-0 pt-2">Cómo funcionan las herramientas</h2>
+          <p className="text-gray-600 dark:text-gray-300 text-sm sm:text-base leading-relaxed m-0">
+            Cuando escribes en una herramienta de TextBolt, el trabajo ocurre en tu dispositivo. El repetidor usa un Web Worker para cantidades grandes y así la página no se congela, y las demás herramientas convierten o limpian tu texto con JavaScript en la pestaña. El texto que introduces no se envía ni se guarda en nuestros servidores. El sitio se sostiene con publicidad, así que las páginas cargan scripts de anuncios y analítica descritos en la <Link href="/es/politica-cookies" className="text-brand font-semibold hover:underline">política de cookies</Link> y la <Link href="/es/politica-privacidad" className="text-brand font-semibold hover:underline">política de privacidad</Link>. Eso es independiente de tu texto, que se queda en tu navegador. Un detalle honesto: la ñ y las vocales con tilde no tienen versiones con estilo en Unicode, así que quedan en fuente normal dentro del texto elegante.
+          </p>
+          <h2 className="text-xl sm:text-2xl font-extrabold text-gray-900 dark:text-gray-100 m-0 pt-2">Para quién es TextBolt</h2>
+          <p className="text-gray-600 dark:text-gray-300 text-sm sm:text-base leading-relaxed m-0">
+            La mayoría llega con una tarea pequeña: enviar un mensaje repetido por WhatsApp, crear un nombre estiloso para un juego, dejar una biografía de Instagram en blanco o limpiar una lista de líneas. El <Link href="/es/blog" className="text-brand font-semibold hover:underline">blog de TextBolt</Link> explica esas tareas paso a paso, incluidos los límites que sorprenden, como el recorte de WhatsApp en mensajes largos compartidos. Si algo no funciona como se describe, o quieres una herramienta que aún no tenemos, la <Link href="/es/contacto" className="text-brand font-semibold hover:underline">página de contacto</Link> es el lugar para contárnoslo.
+          </p>
+          <p className="text-xs text-gray-400 dark:text-gray-500 m-0 pt-2">Última actualización: 14 de diciembre de 2026</p>
         </div>
 
         {/* Call to Action Banner */}

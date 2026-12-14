@@ -7,6 +7,39 @@ import {
 } from 'react-icons/fa6';
 
 export default function Contacto() {
+  const contactSchema = [
+    {
+      "@context": "https://schema.org",
+      "@type": "ContactPage",
+      "name": "Contacto TextBolt",
+      "url": "https://textbolt.net/es/contacto",
+      "dateModified": "2026-12-14",
+      "inLanguage": "es",
+      "mainEntity": {
+        "@type": "Organization",
+        "name": "TextBolt",
+        "url": "https://textbolt.net/es/",
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "customer support",
+          "url": "https://textbolt.net/es/contacto",
+          "availableLanguage": ["es", "en"]
+        }
+      }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "inLanguage": "es",
+      "mainEntity": [
+        { "@type": "Question", "name": "¿Se guarda mi texto cuando contacto con TextBolt?", "acceptedAnswer": { "@type": "Answer", "text": "No. Las herramientas funcionan en tu navegador y tu texto no se envía ni se guarda en nuestros servidores. Solo los datos que escribes en el formulario se usan para responderte." } },
+        { "@type": "Question", "name": "¿Qué tan rápido responde TextBolt?", "acceptedAnswer": { "@type": "Answer", "text": "TextBolt es un proyecto pequeño, así que las respuestas no son inmediatas y no hay un plazo garantizado. Los mensajes se leen por tandas y se responden lo antes posible, normalmente en pocos días." } },
+        { "@type": "Question", "name": "¿Puedo solicitar una nueva herramienta o función?", "acceptedAnswer": { "@type": "Answer", "text": "Sí. Describe la tarea que quieres hacer y dónde usarías el resultado, por ejemplo WhatsApp, Instagram o un nombre de juego. Los ejemplos concretos hacen la idea mucho más fácil de construir." } },
+        { "@type": "Question", "name": "¿Qué debe incluir un reporte de error?", "acceptedAnswer": { "@type": "Answer", "text": "La dirección de la herramienta, tu dispositivo y navegador, qué escribiste o tocaste, y qué pasó en lugar de lo que esperabas. Un ejemplo corto del texto que falló es lo que más ayuda." } }
+      ]
+    }
+  ];
+
   const [form, setForm] = useState({ name: '', email: '', subject: '', message: '', captcha: '' });
   const [errors, setErrors] = useState({});
   const [sent, setSent] = useState(false);
@@ -45,18 +78,20 @@ export default function Contacto() {
   };
 
   const faqs = [
-    { q: '¿Se guarda mi texto cuando contacto soporte?', a: 'No. Todas nuestras herramientas de texto funcionan 100% en tu navegador. Los mensajes del formulario de contacto solo se usan para responderte.' },
-    { q: '¿Qué tan rápido responden?', a: 'Nuestro equipo responde a todas las consultas en un plazo de 12 a 24 horas en días hábiles.' },
-    { q: '¿Puedo solicitar una nueva función?', a: '¡Por supuesto! Nos encantan las sugerencias de los usuarios. Envíanos tu idea a través del formulario.' },
+    { q: '¿Se guarda mi texto cuando contacto con TextBolt?', a: 'No. Las herramientas funcionan en tu navegador y tu texto no se envía ni se guarda en nuestros servidores. Solo los datos que escribes en el formulario se usan para responderte.' },
+    { q: '¿Qué tan rápido responde TextBolt?', a: 'TextBolt es un proyecto pequeño, así que las respuestas no son inmediatas y no hay un plazo garantizado. Los mensajes se leen por tandas y se responden lo antes posible, normalmente en pocos días.' },
+    { q: '¿Puedo solicitar una nueva herramienta o función?', a: 'Sí. Describe la tarea que quieres hacer y dónde usarías el resultado, por ejemplo WhatsApp, Instagram o un nombre de juego. Los ejemplos concretos hacen la idea mucho más fácil de construir.' },
+    { q: '¿Qué debe incluir un reporte de error?', a: 'La dirección de la herramienta, tu dispositivo y navegador, qué escribiste o tocaste, y qué pasó en lugar de lo que esperabas. Un ejemplo corto del texto que falló es lo que más ayuda.' },
   ];
 
   return (
     <>
-      <SEOHead 
+      <SEOHead
         lang="es"
-        title="Contacto y Soporte — TextBolt" 
-        description="Contacta al equipo de TextBolt para soporte, solicitudes de funciones o consultas generales. Responderemos en 24 horas." 
-        canonical="/es/contacto" 
+        title="Contacto TextBolt: Soporte, Errores, Ideas y Ayuda"
+        description="Contacta con TextBolt por errores, ideas o preguntas. Qué incluir en un reporte, cómo son las respuestas y enlaces a herramientas y guías útiles."
+        canonical="/es/contacto"
+        schema={contactSchema}
         hreflangEn="/contact"
         hreflangEs="/es/contacto"
       />
@@ -71,7 +106,7 @@ export default function Contacto() {
             Contáctanos
           </h1>
           <p className="text-base sm:text-lg text-gray-600 dark:text-gray-400 max-w-xl mx-auto">
-            ¿Tienes preguntas, sugerencias o encontraste un error? Nos encantaría saber de ti.
+            ¿Preguntas, sugerencias o un error que reportar? Envía un mensaje y lo leeremos. TextBolt es un proyecto pequeño, así que la respuesta puede tardar unos días.
           </p>
         </div>
       </section>
@@ -93,7 +128,7 @@ export default function Contacto() {
                 </div>
                 <h3 className="text-base font-extrabold text-gray-900 dark:text-gray-100 m-0">¡Mensaje Enviado!</h3>
                 <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 m-0">
-                  Gracias por contactarnos. Nuestro equipo revisará tu mensaje y te responderá pronto.
+                  Gracias por contactarnos. Leemos los mensajes por tandas y respondemos lo antes posible, normalmente en pocos días.
                 </p>
                 <button 
                   onClick={() => setSent(false)} 
@@ -183,7 +218,7 @@ export default function Contacto() {
                 <FaClock className="text-emerald-500" /> Tiempo de Respuesta
               </h3>
               <p className="text-xs text-gray-600 dark:text-gray-400 m-0">
-                Nuestro equipo monitorea las consultas diariamente. Respondemos a todos los mensajes en un plazo de <strong>12 a 24 horas</strong> en días hábiles.
+                TextBolt es un proyecto pequeño, no un centro de soporte. Los mensajes se leen por tandas y se responden lo antes posible, <strong>normalmente en pocos días</strong>, sin plazo garantizado.
               </p>
             </div>
 
@@ -192,7 +227,7 @@ export default function Contacto() {
                 <FaLock className="text-blue-500" /> Privacidad Garantizada
               </h3>
               <p className="text-xs text-gray-600 dark:text-gray-400 m-0">
-                Tu correo electrónico y los detalles de tu mensaje son estrictamente confidenciales y nunca se compartirán ni venderán a terceros.
+                Tu correo y tu mensaje se usan solo para responderte. No se venden ni se comparten con fines de marketing. Más detalles en la <Link href="/es/politica-privacidad" className="text-brand font-semibold hover:underline">política de privacidad</Link>.
               </p>
             </div>
 
@@ -223,6 +258,24 @@ export default function Contacto() {
 
           </div>
 
+        </div>
+      </section>
+      {/* Secciones de ayuda */}
+      <section className="max-w-5xl mx-auto px-4 pb-10 sm:pb-16">
+        <div className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 p-6 sm:p-10 shadow-xs space-y-4">
+          <h2 className="text-xl sm:text-2xl font-extrabold text-gray-900 dark:text-gray-100 m-0">Antes de escribir: respuestas rápidas</h2>
+          <p className="text-gray-600 dark:text-gray-300 text-sm sm:text-base leading-relaxed m-0">
+            Muchas preguntas ya están respondidas en nuestras guías. Si un mensaje repetido largo llega recortado a WhatsApp, la <Link href="/es/blog/guia-repetidor-texto-whatsapp" className="text-brand font-semibold hover:underline">guía del repetidor de texto para WhatsApp</Link> explica el límite al compartir y la solución de copiar y pegar. Si un carácter invisible deja de funcionar en una biografía o un nombre de juego, la <Link href="/es/blog/generador-texto-invisible-guia" className="text-brand font-semibold hover:underline">guía de texto invisible</Link> indica qué carácter probar en cada plataforma. Revisar el <Link href="/es/blog" className="text-brand font-semibold hover:underline">blog</Link> primero suele resolver el problema antes que esperar una respuesta.
+          </p>
+          <h2 className="text-xl sm:text-2xl font-extrabold text-gray-900 dark:text-gray-100 m-0 pt-2">Reportar un error</h2>
+          <p className="text-gray-600 dark:text-gray-300 text-sm sm:text-base leading-relaxed m-0">
+            Un buen reporte de error tiene cuatro partes: la dirección de la herramienta, tu dispositivo y navegador, qué escribiste o tocaste, y qué pasó en lugar de lo que esperabas. Un ejemplo corto del texto exacto que falló es lo que más ayuda, porque casi todos los problemas vienen de un carácter, una cantidad o un separador. No hace falta enviar texto privado: un ejemplo inventado que muestre el mismo fallo sirve igual.
+          </p>
+          <h2 className="text-xl sm:text-2xl font-extrabold text-gray-900 dark:text-gray-100 m-0 pt-2">Pedir una función o herramienta</h2>
+          <p className="text-gray-600 dark:text-gray-300 text-sm sm:text-base leading-relaxed m-0">
+            Las ideas son bienvenidas, y las más claras describen la tarea, no solo el botón: con qué texto empiezas, qué resultado quieres y dónde lo pegas, como WhatsApp, Instagram o un nombre de Free Fire. Las herramientas de TextBolt funcionan en el navegador sin cuentas, así que las ideas que encajan en ese modelo son las que más probabilidad tienen de construirse. Puedes ver el conjunto actual en la <Link href="/es/" className="text-brand font-semibold hover:underline">página principal</Link> y en la página <Link href="/es/acerca-de" className="text-brand font-semibold hover:underline">acerca de TextBolt</Link>.
+          </p>
+          <p className="text-xs text-gray-400 dark:text-gray-500 m-0 pt-2">Última actualización: 14 de diciembre de 2026</p>
         </div>
       </section>
     </>

@@ -6,8 +6,8 @@ export default function Disclaimer() {
   return (
     <>
       <SEOHead 
-        title="Disclaimer - TextBolt | Website & Tool Disclaimer" 
-        description="TextBolt Disclaimer. Important legal information regarding tool accuracy, Unicode character rendering differences, external links, and liability limitations." 
+        title="Disclaimer | TextBolt Tool and Website Disclaimer" 
+        description="TextBolt disclaimer: tools are provided as-is, Unicode rendering varies by device, ads are served by Google, and external links are not endorsements." 
         canonical="/disclaimer" 
       />
 
@@ -50,7 +50,7 @@ export default function Disclaimer() {
           
           <div className="flex items-center justify-between pb-6 border-b border-gray-200 dark:border-gray-800 text-xs text-gray-500">
             <span><strong>Effective Date:</strong> January 1, 2026</span>
-            <span><strong>Last Updated:</strong> August 8, 2026</span>
+            <span><strong>Last Updated:</strong> December 14, 2026</span>
           </div>
 
           <div>
@@ -58,7 +58,7 @@ export default function Disclaimer() {
               <span className="text-brand">1.</span> General Information Disclaimer
             </h2>
             <p>
-              The information and tools provided on TextBolt.net are for general informational, educational, and utility purposes only. While we strive to maintain high uptime and accurate text utilities, all services are provided on an "as is" basis.
+              The information and tools provided on TextBolt.net are for general informational, educational, and utility purposes only. While we strive to maintain high uptime and accurate text utilities, all services are provided on an "as is" and "as available" basis, without warranties of any kind, express or implied, including fitness for a particular purpose. Nothing on this site is legal, medical, financial, or other professional advice.
             </p>
           </div>
 
@@ -87,7 +87,16 @@ export default function Disclaimer() {
 
           <div>
             <h2 className="text-lg sm:text-xl font-bold text-gray-900 dark:text-gray-100 mb-3 flex items-center gap-2">
-              <span className="text-brand">4.</span> Limitation of Liability
+              <span className="text-brand">4.</span> Advertising and External Links Disclaimer
+            </h2>
+            <p className="text-gray-600 dark:text-gray-400 text-sm">
+              TextBolt displays advertisements served by Google AdSense. We do not choose individual ads and do not endorse the products, services, or claims in them. Clicking an ad or an external link takes you to a third-party website whose content and privacy practices we do not control and are not responsible for. Please review the terms and privacy policy of any external site you visit. How advertising cookies work is explained in our <Link href="/cookie-policy" className="text-brand hover:underline font-bold">Cookie Policy</Link>.
+            </p>
+          </div>
+
+          <div>
+            <h2 className="text-lg sm:text-xl font-bold text-gray-900 dark:text-gray-100 mb-3 flex items-center gap-2">
+              <span className="text-brand">5.</span> Limitation of Liability
             </h2>
             <p className="text-gray-600 dark:text-gray-400 text-sm">
               Under no circumstances shall TextBolt be held responsible or liable for any direct, indirect, or consequential damages resulting from the use of generated text, messaging rate limits imposed by third-party apps, or content sent using our tools.
@@ -96,10 +105,10 @@ export default function Disclaimer() {
 
           <div>
             <h2 className="text-lg sm:text-xl font-bold text-gray-900 dark:text-gray-100 mb-3 flex items-center gap-2">
-              <span className="text-brand">5.</span> Contact Us
+              <span className="text-brand">6.</span> Contact Us
             </h2>
             <p className="text-gray-600 dark:text-gray-400 text-sm">
-              If you have any questions regarding this Disclaimer, please <Link href="/contact" className="text-brand hover:underline font-bold">Contact Us</Link>.
+              If you have any questions regarding this Disclaimer, please <Link href="/contact" className="text-brand hover:underline font-bold">Contact Us</Link>, read more <Link href="/about" className="text-brand hover:underline font-bold">about TextBolt</Link>, or return to the <Link href="/" className="text-brand hover:underline font-bold">free text tools</Link>.
             </p>
           </div>
 

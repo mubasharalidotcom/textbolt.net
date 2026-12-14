@@ -6,8 +6,8 @@ export default function Terms() {
   return (
     <>
       <SEOHead 
-        title="Terms and Conditions - TextBolt | Website Usage Terms" 
-        description="TextBolt Terms and Conditions. Learn about the terms of service, acceptable use, intellectual property, and limitations of liability for TextBolt tools." 
+        title="Terms and Conditions | TextBolt Website Usage Terms" 
+        description="The terms for using TextBolt's free text tools: acceptable use, intellectual property, advertising, liability limits, and how these terms may change." 
         canonical="/terms-and-conditions" 
       />
 
@@ -50,7 +50,7 @@ export default function Terms() {
           
           <div className="flex items-center justify-between pb-6 border-b border-gray-200 dark:border-gray-800 text-xs text-gray-500">
             <span><strong>Effective Date:</strong> January 1, 2026</span>
-            <span><strong>Last Updated:</strong> August 8, 2026</span>
+            <span><strong>Last Updated:</strong> December 14, 2026</span>
           </div>
 
           <div>
@@ -67,7 +67,7 @@ export default function Terms() {
               <span className="text-brand">2.</span> Description of Service
             </h2>
             <p>
-              TextBolt provides web-based text utilities including Text Repeater, Fancy Text Generator, Blank Text Generator, Character Counter, Duplicate Line Remover, Line Cleanup, and related tools. All tools are offered free of charge for personal and commercial utility.
+              TextBolt provides web-based text utilities including Text Repeater, Fancy Text Generator, Blank Text Generator, Character Counter, Duplicate Line Remover, Line Cleanup, and related tools. All tools run entirely in your browser and are offered free of charge for personal and commercial use. The site is supported by advertising served by Google AdSense, as described in our <Link href="/privacy-policy" className="text-brand hover:underline font-bold">Privacy Policy</Link>. We may add, change, or remove tools and features at any time without notice.
             </p>
           </div>
 
@@ -87,7 +87,18 @@ export default function Terms() {
                 <FaBan className="text-red-500 text-sm mt-0.5 flex-shrink-0" />
                 <span className="text-xs text-red-900 dark:text-red-300 font-medium">Attempt to bypass rate limits or reverse-engineer client code for malicious bots.</span>
               </div>
+              <div className="p-3.5 rounded-xl bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900/60 flex items-start gap-2.5">
+                <FaBan className="text-red-500 text-sm mt-0.5 flex-shrink-0" />
+                <span className="text-xs text-red-900 dark:text-red-300 font-medium">Send repeated messages to people who have not consented, or use generated text to impersonate others or evade platform filters and bans.</span>
+              </div>
+              <div className="p-3.5 rounded-xl bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900/60 flex items-start gap-2.5">
+                <FaBan className="text-red-500 text-sm mt-0.5 flex-shrink-0" />
+                <span className="text-xs text-red-900 dark:text-red-300 font-medium">Use the tools for anything unlawful, deceptive, or harmful, including fraud, phishing, or distributing malware.</span>
+              </div>
             </div>
+            <p className="text-gray-600 dark:text-gray-400 text-sm">
+              You are solely responsible for the text you generate and how and where you send it, including complying with the terms of WhatsApp, Instagram, Discord, games, and any other platform where you paste it. A fun message between friends is the intended use; flooding, spamming, or harassing people is not, and it can get your accounts restricted by those platforms.
+            </p>
           </div>
 
           <div>
@@ -111,10 +122,28 @@ export default function Terms() {
 
           <div>
             <h2 className="text-lg sm:text-xl font-bold text-gray-900 dark:text-gray-100 mb-3 flex items-center gap-2">
-              <span className="text-brand">6.</span> Contact Us
+              <span className="text-brand">6.</span> Advertising
             </h2>
             <p className="text-gray-600 dark:text-gray-400 text-sm">
-              For any questions regarding these Terms, please reach out through our <Link href="/contact" className="text-brand hover:underline font-bold">Contact Page</Link>.
+              TextBolt displays advertisements served by Google AdSense. Ads are selected by Google, not by TextBolt, and their appearance on this site is not an endorsement of the advertised products or services. Your interactions with advertisers are solely between you and them. How advertising cookies work and how to opt out of personalized ads is explained in our <Link href="/cookie-policy" className="text-brand hover:underline font-bold">Cookie Policy</Link>.
+            </p>
+          </div>
+
+          <div>
+            <h2 className="text-lg sm:text-xl font-bold text-gray-900 dark:text-gray-100 mb-3 flex items-center gap-2">
+              <span className="text-brand">7.</span> Changes to These Terms
+            </h2>
+            <p className="text-gray-600 dark:text-gray-400 text-sm">
+              We may update these Terms and Conditions from time to time, for example when tools or advertising arrangements change. The "Last Updated" date at the top shows the latest revision. Continuing to use TextBolt after an update means you accept the revised terms, so please check this page occasionally.
+            </p>
+          </div>
+
+          <div>
+            <h2 className="text-lg sm:text-xl font-bold text-gray-900 dark:text-gray-100 mb-3 flex items-center gap-2">
+              <span className="text-brand">8.</span> Contact Us
+            </h2>
+            <p className="text-gray-600 dark:text-gray-400 text-sm">
+              For any questions regarding these Terms, please reach out through our <Link href="/contact" className="text-brand hover:underline font-bold">Contact Page</Link>, learn more <Link href="/about" className="text-brand hover:underline font-bold">about TextBolt</Link>, or return to the <Link href="/" className="text-brand hover:underline font-bold">homepage</Link>.
             </p>
           </div>
 
