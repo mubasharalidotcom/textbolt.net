@@ -8,17 +8,17 @@ import {
 } from 'react-icons/fa6';
 
 const POSTS = [
-  { slug: 'how-to-send-blank-message-on-whatsapp', title: 'How to Send a Blank Message on WhatsApp — 2026 Guide', excerpt: 'Step-by-step guide to sending invisible/blank messages on WhatsApp using Unicode characters.', date: 'August 27, 2026', readTime: '5 min', category: 'WhatsApp', FaIcon: FaGhost, featured: true },
-  { slug: 'i-love-you-1000-times-copy-paste', title: 'I Love You 1000 Times Copy and Paste — Generate Instantly', excerpt: 'Generate "I Love You" 100, 500, 1000, or 10000 times instantly. Copy and paste for WhatsApp.', date: 'August 27, 2026', readTime: '3 min', category: 'WhatsApp', FaIcon: FaHeart },
-  { slug: 'whatsapp-emoji-spam', title: 'WhatsApp Emoji Spam — Repeat Emojis 100, 500, 1000 Times', excerpt: 'Generate emoji bombs for WhatsApp. Repeat hearts, fire, laughing emojis 100-1000 times.', date: 'August 27, 2026', readTime: '3 min', category: 'WhatsApp', FaIcon: FaFire },
-  { slug: 'whatsapp-text-repeater-guide', title: 'WhatsApp Text Repeater — How to Repeat Messages & Emojis', excerpt: 'Learn how to repeat any text, emoji, or message for WhatsApp.', date: 'August 27, 2026', readTime: '4 min', category: 'WhatsApp', FaIcon: FaComment },
-  { slug: 'best-fancy-text-generator-for-instagram', title: 'Best Fancy Text Generator for Instagram Bios & Captions', excerpt: 'Generate 50+ stylish Unicode fonts for Instagram bios, captions, and display names.', date: 'August 27, 2026', readTime: '6 min', category: 'Instagram', FaIcon: FaWandMagicSparkles },
-  { slug: 'bold-text-generator', title: 'Bold Text Generator — Make Your Text Bold Anywhere', excerpt: 'Generate bold Unicode text for Instagram, WhatsApp, Discord, and more.', date: 'August 27, 2026', readTime: '4 min', category: 'Tools', FaIcon: FaFont },
-  { slug: 'free-fire-stylish-name-generator', title: 'Free Fire Stylish Name Generator — 1000+ Cool Gaming Names', excerpt: 'Generate stylish Free Fire names with symbols, fonts, and decorations.', date: 'August 27, 2026', readTime: '7 min', category: 'Gaming', FaIcon: FaGamepad },
-  { slug: 'bgmi-name-style-generator', title: 'BGMI Name Style Generator — Trending Symbols & Fonts', excerpt: 'Create stylish BGMI names with trending symbols, fonts, and decorations.', date: 'August 27, 2026', readTime: '6 min', category: 'Gaming', FaIcon: FaBullseye },
-  { slug: 'stylish-name-generator-for-gaming', title: 'Stylish Name Generator for Gaming — FF, BGMI, PUBG', excerpt: 'Generate stylish gaming names with symbols and fancy fonts for any game.', date: 'August 27, 2026', readTime: '5 min', category: 'Gaming', FaIcon: FaCrown },
-  { slug: 'invisible-text-generator-guide', title: 'Invisible Text Generator — Copy & Paste Blank Characters', excerpt: 'Everything about invisible Unicode characters. Zero Width Space, Hangul Filler, Braille Blank.', date: 'August 27, 2026', readTime: '5 min', category: 'Tools', FaIcon: FaHashtag },
-  { slug: 'blank-text-for-discord', title: 'Blank Text for Discord — Invisible Names & Messages', excerpt: 'Use invisible Unicode characters for Discord nicknames, server names, and blank messages.', date: 'August 27, 2026', readTime: '4 min', category: 'Tools', FaIcon: FaComment },
+  { slug: 'how-to-send-blank-message-on-whatsapp', title: 'Blank Message on WhatsApp: How to Send', excerpt: 'Step-by-step guide to sending invisible/blank messages on WhatsApp using Unicode characters.', date: 'August 27, 2026', readTime: '5 min', category: 'WhatsApp', FaIcon: FaGhost, featured: true },
+  { slug: 'i-love-you-1000-times-copy-paste', title: 'I Love You 1000 Times: Copy & Paste', excerpt: 'Generate "I Love You" 100, 500, 1000, or 3000 times instantly. Copy and paste for WhatsApp.', date: 'August 27, 2026', readTime: '3 min', category: 'WhatsApp', FaIcon: FaHeart },
+  { slug: 'whatsapp-emoji-spam', title: 'WhatsApp Emoji Spam: Repeat Emojis 1000x', excerpt: 'Generate emoji bombs for WhatsApp. Repeat hearts, fire, laughing emojis 100-1000 times.', date: 'August 27, 2026', readTime: '3 min', category: 'WhatsApp', FaIcon: FaFire },
+  { slug: 'whatsapp-text-repeater-guide', title: 'WhatsApp Text Repeater: Repeat Messages Fast', excerpt: 'Learn how to repeat any text, emoji, or message for WhatsApp.', date: 'August 27, 2026', readTime: '4 min', category: 'WhatsApp', FaIcon: FaComment },
+  { slug: 'best-fancy-text-generator-for-instagram', title: 'Fancy Text Generator for Instagram: 54 Styles', excerpt: 'Generate 54 stylish Unicode fonts for Instagram bios, captions, and display names.', date: 'August 27, 2026', readTime: '6 min', category: 'Instagram', FaIcon: FaWandMagicSparkles },
+  { slug: 'bold-text-generator', title: 'Bold Text Generator: Copy-Paste Bold', excerpt: 'Generate bold Unicode text for Instagram, WhatsApp, Discord, and more.', date: 'August 27, 2026', readTime: '4 min', category: 'Tools', FaIcon: FaFont },
+  { slug: 'free-fire-stylish-name-generator', title: 'Free Fire Stylish Name: 64 Copy-Paste Ideas', excerpt: 'Generate stylish Free Fire names with symbols, fonts, and decorations.', date: 'August 27, 2026', readTime: '7 min', category: 'Gaming', FaIcon: FaGamepad },
+  { slug: 'bgmi-name-style-generator', title: 'BGMI Name Style: Symbols, Fonts & Ideas', excerpt: 'Create stylish BGMI names with trending symbols, fonts, and decorations.', date: 'August 27, 2026', readTime: '6 min', category: 'Gaming', FaIcon: FaBullseye },
+  { slug: 'stylish-name-generator-for-gaming', title: 'Stylish Name Generator: Gaming Names', excerpt: 'Generate stylish gaming names with symbols and fancy fonts for any game.', date: 'August 27, 2026', readTime: '5 min', category: 'Gaming', FaIcon: FaCrown },
+  { slug: 'invisible-text-generator-guide', title: 'Invisible Text Generator: Blank Characters', excerpt: 'Everything about invisible Unicode characters. Zero Width Space, Hangul Filler, Braille Blank.', date: 'August 27, 2026', readTime: '5 min', category: 'Tools', FaIcon: FaHashtag },
+  { slug: 'blank-text-for-discord', title: 'Blank Text for Discord: Invisible Names', excerpt: 'Use invisible Unicode characters for Discord nicknames, server names, and blank messages.', date: 'August 27, 2026', readTime: '4 min', category: 'Tools', FaIcon: FaComment },
 ];
 
 const CATEGORIES = ['All', 'WhatsApp', 'Instagram', 'Gaming', 'Tools'];
@@ -38,7 +38,7 @@ export default function BlogIndex() {
   return (
     <>
       <SEOHead
-        title="TextBolt Blog — Tips, Guides & Tutorials for Text Tools"
+        title="TextBolt Blog: Text Tool Guides and Tutorials"
         description="Learn how to use text repeater, fancy text generator, blank text generator, and more. Tips for WhatsApp, Instagram, gaming names, and Unicode text."
         canonical="/blog"
         keywords="text repeater guide, fancy text tutorial, blank text whatsapp, gaming name generator, instagram fonts guide"
