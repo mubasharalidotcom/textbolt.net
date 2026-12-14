@@ -14,6 +14,7 @@ export default function BlogPost() {
       <p>
         Your gaming name is your identity. A <strong>stylish name</strong> with symbols and fancy fonts makes you stand out
         in the lobby, kill-feed, and leaderboard. Here's how to create cool gaming names for any game.
+        For repeated messages in game chat, try our <a href="/">word repeater</a> — repeat any word up to 100,000 times.
       </p>
 
       <div className="info-box">

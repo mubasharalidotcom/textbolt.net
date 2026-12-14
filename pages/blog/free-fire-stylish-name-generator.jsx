@@ -48,6 +48,7 @@ export default function BlogPost() {
         Looking for a <strong>Free Fire stylish name</strong>? Your in-game name is the first thing other players see.
         A cool, stylish name with symbols and special fonts makes you stand out in the lobby, kill-feed, and leaderboard.
         Below are <strong>100+ copyable Free Fire names</strong> categorized by playstyle — tap any name to copy instantly!
+        Want to repeat your name or a message 1,000 times in chat? Use our free <a href="/">text repeater</a> to generate it and copy-paste in seconds.
       </p>
 
       <GamingNameGrid names={proNames} title="🔥 Top Pro &amp; King Player Names" />

@@ -14,6 +14,7 @@ export default function BlogPost() {
       <p>
         In BGMI (Battlegrounds Mobile India), your name is your identity. A <strong>stylish BGMI name</strong> with symbols and fancy fonts
         makes you stand out in the lobby, kill-feed, and leaderboard.
+        You can also <a href="/">repeat text online</a> to create repeated-name messages for lobby chat.
       </p>
 
       <div className="info-box">

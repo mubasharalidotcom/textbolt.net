@@ -15,6 +15,7 @@ export default function BlogPost() {
       <p>
         An <strong>invisible text generator</strong> creates blank Unicode characters that look empty but count as valid text.
         Use them for blank WhatsApp messages, empty Instagram bios, invisible Discord usernames, and more.
+        Need many copies at once? Our <a href="/">free text repeater tool</a> can repeat any invisible character up to 100,000 times.
       </p>
 
       <BlankCharacterMatrix />

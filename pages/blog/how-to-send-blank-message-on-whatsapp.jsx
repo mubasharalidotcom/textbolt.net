@@ -15,6 +15,7 @@ export default function BlogPost() {
       <p>
         Want to send a blank message on WhatsApp but don't know how? You're not alone. Thousands of people search for
         "<strong>how to send blank message on WhatsApp</strong>" every day. The good news? It's super easy, and you don't need any app.
+        Our homepage also has a <a href="/">WhatsApp text repeater</a> if you want to send a message 100 or 1,000 times instead.
       </p>
 
       <BlankCharacterMatrix />

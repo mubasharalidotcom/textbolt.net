@@ -16,6 +16,7 @@ export default function BlogPost() {
     >
       <p>
         ¿Quieres enviar una <strong>bomba de emojis</strong> en WhatsApp a tus amigos o familiares? Repite cualquier emoticono 100, 500 o 1,000 veces con un solo toque y crea efectos visuales espectaculares. Es ideal para felicitaciones de cumpleaños, bromas amistosas, hype o demostraciones de amor.
+        Hazlo en segundos con nuestro <a href="/es">repetidor de texto y emojis</a> gratuito.
       </p>
 
       {/* Widget Interactivo de Bombas de Emojis */}

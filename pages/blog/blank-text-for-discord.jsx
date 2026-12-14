@@ -14,6 +14,7 @@ export default function BlogPost() {
       <p>
         Want a <strong>blank Discord name</strong> or send invisible messages? Use Unicode invisible characters
         to create empty-looking usernames, nicknames, and messages on Discord.
+        To send the same invisible character hundreds of times, run it through our <a href="/">online text repeater</a> first.
       </p>
 
       <div className="info-box">

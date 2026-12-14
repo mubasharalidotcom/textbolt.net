@@ -14,6 +14,7 @@ export default function BlogPost() {
       <p>
         Want to make your text <strong>bold</strong> on Instagram, WhatsApp, or Discord? Most apps don't have a bold button —
         but you can use <strong>Unicode bold characters</strong> to make your text stand out anywhere.
+        Once your bold text is ready, repeat it with our <a href="/">text repeater online</a> for captions and messages.
       </p>
 
       <div className="info-box">

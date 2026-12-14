@@ -17,6 +17,7 @@ export default function BlogPost() {
       <p>
         ¿Quieres demostrarle tu amor a tu pareja o a esa persona especial enviándole un <strong>"Te Quiero" o "Te Amo" 1000 veces</strong>?
         En lugar de escribirlo y copiarlo manualmente línea por línea durante horas, utiliza nuestro generador interactivo a continuación para copiarlo en 1 clic y enviarlo a WhatsApp, Instagram, Telegram o SMS.
+        También puedes usar nuestro <a href="/es">repetidor de texto</a> gratuito para repetir cualquier mensaje o emoji hasta 100,000 veces.
       </p>
 
       {/* Generador Interactivo en Vivo de Te Quiero 1000x */}

@@ -14,6 +14,7 @@ export default function BlogPost() {
       <p>
         Want your Instagram bio to stand out? A <strong>fancy text generator</strong> converts your normal text into stylish Unicode fonts
         that look amazing on Instagram bios, captions, and display names. No app needed — just type, copy, and paste.
+        Pair your new bio with a repeated caption using the <a href="/">text repeater</a> on our homepage.
       </p>
 
       <div className="info-box">

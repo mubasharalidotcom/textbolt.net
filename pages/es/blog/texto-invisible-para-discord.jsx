@@ -16,6 +16,7 @@ export default function BlogPost() {
     >
       <p>
         ¿Quieres tener un <strong>nombre invisible en Discord</strong> o enviar mensajes misteriosos en blanco en servidores y canales de voz? Los caracteres Unicode invisibles te permiten configurar nombres de visualización (Display Names), canales y roles que aparentan no tener ningún texto.
+        Para enviar el mismo carácter invisible cientos de veces, pásalo primero por nuestro <a href="/es">repetidor de texto</a>.
       </p>
 
       {/* Matriz interactiva de copia de caracteres en blanco */}

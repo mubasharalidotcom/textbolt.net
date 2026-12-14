@@ -47,7 +47,8 @@ export default function BlogPost() {
     >
       <p>
         ¿Estás buscando un <strong>nombre estiloso para Free Fire</strong> que imponga respeto en cada partida? Tu nick o apodo de Free Fire es tu identidad dentro del campo de batalla. Un nombre personalizado con símbolos épicos y letras especiales te hace resaltar de inmediato en el lobby, en el feed de bajas y en la tabla de clasificación.
-        A continuación tienes más de <strong>100 nombres listos para copiar con 1 solo clic</strong> organizados por estilos:
+        A continuación tienes más de <strong>100 nombres listos para copiar con 1 solo clic</strong> organizados por estilos.
+        ¿Quieres repetir tu nombre o un mensaje 1,000 veces en el chat? Usa nuestro <a href="/es">repetidor de texto gratuito</a> y cópialo en segundos:
       </p>
 
       <GamingNameGrid names={proNames} title="🔥 Nombres Pro y Reyes del Free Fire" isSpanish={true} />

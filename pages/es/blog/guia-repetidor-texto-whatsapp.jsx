@@ -15,6 +15,7 @@ export default function BlogPost() {
     >
       <p>
         ¿Quieres enviar el mismo mensaje o emoji 100, 500 o 1,000 veces en WhatsApp con un solo clic? Un <strong>repetidor de texto para WhatsApp</strong> te ahorra tiempo al duplicar cualquier palabra, mensaje romántico o felicitación de forma automática y compartirlo directamente a tus chats y grupos.
+        Abre nuestro <a href="/es">repetidor de texto online</a> gratuito y pruébalo ahora mismo, sin registro.
       </p>
 
       <div className="p-4 my-6 bg-emerald-50 dark:bg-emerald-950/40 rounded-xl border border-emerald-200 dark:border-emerald-800">
