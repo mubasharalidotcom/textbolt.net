@@ -227,7 +227,7 @@ export default function TextArtGenerator() {
             shown, line breaks included. The WhatsApp button opens WhatsApp with the art pre-filled, so you only
             pick the chat and press send.
           </p>
-          <img src="/images/text-art-generator.webp" alt="Text art generator hearts stars and kaomoji patterns for chats" width={1200} height={400} loading="lazy" className="w-full h-auto rounded-2xl border border-gray-200 dark:border-gray-800 my-6" />
+          <img src="/images/text-art-generator.webp" alt="Text art generator hearts stars and kaomoji patterns for chats" width={1200} height={675} loading="lazy" className="block w-full max-w-3xl h-auto mx-auto rounded-2xl border border-gray-200 dark:border-gray-800 my-6" />
 
           <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mt-8 mb-4">How to Copy and Paste Text Art</h2>
           <p className="text-gray-600 dark:text-gray-400 leading-relaxed">

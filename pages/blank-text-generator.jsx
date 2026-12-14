@@ -272,7 +272,7 @@ export default function BlankTextGenerator() {
             the tool lets you switch types and test the result before you rely on it.
           </p>
 
-          <img src="/images/blank-text-generator.webp" alt="Blank text generator copying invisible Unicode characters for WhatsApp and Instagram" width="1200" height="630" loading="lazy" className="rounded-2xl border border-gray-200 dark:border-gray-800 my-6 w-full h-auto" />
+          <img src="/images/blank-text-generator.webp" alt="Blank text generator copying invisible Unicode characters for WhatsApp and Instagram" width="1200" height="630" loading="lazy" className="block w-full max-w-3xl h-auto mx-auto rounded-2xl border border-gray-200 dark:border-gray-800 my-6" />
 
           <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mt-8 mb-4">How to Copy Blank Text</h2>
           <p className="text-gray-600 dark:text-gray-400 leading-relaxed">

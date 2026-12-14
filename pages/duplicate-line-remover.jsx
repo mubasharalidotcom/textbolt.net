@@ -183,7 +183,7 @@ banana`}</pre>
           <p className="text-gray-600 dark:text-gray-400 leading-relaxed mt-3">
             The output is three lines: apple, banana, Orange. The second "apple" and second "banana" are removed, the stats bar reports 5 input, 3 unique, 2 removed, and "Orange" keeps its capital O because the first occurrence is always the one that survives.
           </p>
-          <img src="/images/duplicate-line-remover.webp" alt="Duplicate line remover turning a repeated list into unique lines" width={1200} height={400} loading="lazy" className="w-full h-auto rounded-2xl border border-gray-200 dark:border-gray-800 my-6" />
+          <img src="/images/duplicate-line-remover.webp" alt="Duplicate line remover turning a repeated list into unique lines" width={1200} height={675} loading="lazy" className="block w-full max-w-3xl h-auto mx-auto rounded-2xl border border-gray-200 dark:border-gray-800 my-6" />
 
           <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mt-8 mb-4">How to Remove Duplicate Lines</h2>
           <ol className="text-gray-600 dark:text-gray-400 space-y-2 list-decimal list-inside">

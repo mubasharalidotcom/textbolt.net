@@ -258,7 +258,7 @@ export default function FancyTextGenerator() {
             our homepage does that job.
           </p>
 
-          <img src="/images/fancy-text-generator.webp" alt="Fancy text generator showing bold cursive gothic and bubble Unicode font styles" width="1200" height="630" loading="lazy" className="rounded-2xl border border-gray-200 dark:border-gray-800 my-6 w-full h-auto" />
+          <img src="/images/fancy-text-generator.webp" alt="Fancy text generator showing bold cursive gothic and bubble Unicode font styles" width="1200" height="630" loading="lazy" className="block w-full max-w-3xl h-auto mx-auto rounded-2xl border border-gray-200 dark:border-gray-800 my-6" />
 
           <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mt-8 mb-4">How to Use This Fancy Text Generator</h2>
           <p className="text-gray-600 dark:text-gray-400 leading-relaxed">

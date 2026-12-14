@@ -169,7 +169,7 @@ export default function LineCleanup() {
             how many lines went in, how many came out, and how many were removed, so you can sanity-check the
             result before using it.
           </p>
-          <img src="/images/line-cleanup.webp" alt="Line cleanup tool sweeping blank lines out of messy text" width={1200} height={400} loading="lazy" className="w-full h-auto rounded-2xl border border-gray-200 dark:border-gray-800 my-6" />
+          <img src="/images/line-cleanup.webp" alt="Line cleanup tool sweeping blank lines out of messy text" width={1200} height={675} loading="lazy" className="block w-full max-w-3xl h-auto mx-auto rounded-2xl border border-gray-200 dark:border-gray-800 my-6" />
 
           <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mt-8 mb-4">How to Clean Up Text With This Tool</h2>
           <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
