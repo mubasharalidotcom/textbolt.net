@@ -6,17 +6,17 @@ export function BlankCharacterMatrix({ isSpanish = false }) {
   const [copiedIndex, setCopiedIndex] = useState(null);
 
   const characters = [
-    { 
-      name: 'Braille Blank (U+2800)', 
-      char: '\u2800', 
-      badge: isSpanish ? 'Mejor para WhatsApp' : 'Best for WhatsApp', 
-      desc: isSpanish ? 'Recomendado para Android, iPhone y WhatsApp Web' : 'Recommended for Android, iPhone & Web' 
+    {
+      name: 'Hangul Filler (U+3164)',
+      char: '\u3164',
+      badge: isSpanish ? 'Mejor para WhatsApp' : 'Best for WhatsApp',
+      desc: isSpanish ? 'Primera opción para WhatsApp, Free Fire y BGMI' : 'First choice for WhatsApp, Free Fire & BGMI'
     },
-    { 
-      name: 'Hangul Filler (U+3164)', 
-      char: '\u3164', 
-      badge: isSpanish ? 'Alta Compatibilidad' : 'High Compatibility', 
-      desc: isSpanish ? 'Supera la mayoría de filtros de texto vacío' : 'Passes most empty string filters' 
+    {
+      name: 'Braille Blank (U+2800)',
+      char: '\u2800',
+      badge: isSpanish ? 'Alta Compatibilidad' : 'High Compatibility',
+      desc: isSpanish ? 'Bueno para bios de Instagram y nombres en juegos' : 'Good for Instagram bios and gaming names'
     },
     { 
       name: 'Zero Width Space (U+200B)', 

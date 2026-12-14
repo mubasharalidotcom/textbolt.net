@@ -59,11 +59,25 @@ function ShareButtons({ title, url }) {
   );
 }
 
-export default function BlogLayout({ children, title, description, date, readTime, tags = [], canonical, currentSlug }) {
+export default function BlogLayout({ children, title, description, date, readTime, tags = [], canonical, currentSlug, image, imageAlt, faqs, updated, dateISO, updatedISO }) {
   const headings = useTableOfContents();
   const relatedPosts = ALL_BLOG_POSTS.filter(p => p.slug !== currentSlug && p.tags.some(t => tags.includes(t))).slice(0, 3);
 
-  // BreadcrumbList JSON-LD schema
+  // Article + BreadcrumbList + FAQPage JSON-LD schema
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": title,
+    "description": description,
+    "inLanguage": "en",
+    "author": { "@type": "Organization", "name": "TextBolt Team", "url": "https://textbolt.net/about" },
+    "publisher": { "@type": "Organization", "name": "TextBolt", "url": "https://textbolt.net/" },
+    ...(dateISO ? { "datePublished": dateISO } : {}),
+    ...(updatedISO ? { "dateModified": updatedISO } : {}),
+    ...(image ? { "image": `https://textbolt.net${image}` } : {}),
+    "mainEntityOfPage": `https://textbolt.net${canonical}`,
+    "url": `https://textbolt.net${canonical}`
+  };
   const breadcrumbSchema = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -73,10 +87,15 @@ export default function BlogLayout({ children, title, description, date, readTim
       { "@type": "ListItem", "position": 3, "name": title, "item": `https://textbolt.net${canonical}` }
     ]
   };
+  const faqSchema = faqs && faqs.length ? {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": faqs.map(f => ({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a } }))
+  } : null;
 
   return (
     <>
-      <SEOHead title={`${title} | TextBolt Blog`} description={description} canonical={canonical} keywords={tags.join(', ')} type="article" schema={[breadcrumbSchema]} />
+      <SEOHead title={`${title} | TextBolt Blog`} description={description} canonical={canonical} keywords={tags.join(', ')} type="article" schema={[articleSchema, breadcrumbSchema, ...(faqSchema ? [faqSchema] : [])]} />
 
       {/* Blog Header */}
       <section className="bg-gradient-to-br from-emerald-50 via-white to-green-50 dark:from-gray-900 dark:via-gray-950 dark:to-emerald-950/20 py-6 sm:py-10 border-b border-gray-200 dark:border-gray-800">
@@ -91,6 +110,7 @@ export default function BlogLayout({ children, title, description, date, readTim
           <h1 className="text-xl sm:text-3xl lg:text-4xl font-extrabold text-gray-900 dark:text-gray-100 leading-snug mb-3 break-words">{title}</h1>
           <div className="flex flex-wrap items-center gap-3 text-xs text-gray-500 mb-3">
             {date && <span className="flex items-center gap-1"><FaCalendar /> {date}</span>}
+            {updated && <span className="flex items-center gap-1">Updated: {updated}</span>}
             {readTime && <span className="flex items-center gap-1"><FaClock /> {readTime}</span>}
           </div>
           {tags.length > 0 && (
@@ -105,6 +125,10 @@ export default function BlogLayout({ children, title, description, date, readTim
       </section>
 
       <div className="max-w-3xl mx-auto px-4 py-8 sm:py-12">
+        {image && (
+          <img src={image} alt={imageAlt || title} width={1200} height={675} loading="lazy"
+            className="block w-full max-w-3xl h-auto mx-auto rounded-2xl border border-gray-200 dark:border-gray-800 mb-8" />
+        )}
         {/* Table of Contents */}
         {headings.length > 3 && (
           <div className="mb-8 p-4 bg-gray-50 dark:bg-gray-800/60 rounded-xl border border-gray-200 dark:border-gray-700">
@@ -162,7 +186,7 @@ export default function BlogLayout({ children, title, description, date, readTim
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
             {[
               { href: '/', FaIcon: FaBolt, label: 'Text Repeater', desc: 'Repeat up to 100K' },
-              { href: '/fancy-text-generator', FaIcon: FaWandMagicSparkles, label: 'Fancy Text', desc: '50+ Unicode styles' },
+              { href: '/fancy-text-generator', FaIcon: FaWandMagicSparkles, label: 'Fancy Text', desc: '54 Unicode styles' },
               { href: '/blank-text-generator', FaIcon: FaGhost, label: 'Blank Text', desc: 'Invisible characters' },
               { href: '/character-counter', FaIcon: FaHashtag, label: 'Char Counter', desc: 'Count & analyze' },
               { href: '/duplicate-line-remover', FaIcon: FaFilter, label: 'Duplicate Remover', desc: 'Remove duplicate lines' },
