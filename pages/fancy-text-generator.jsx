@@ -103,6 +103,17 @@ export default function FancyTextGenerator() {
     window.open(url, '_blank');
   };
 
+  const faqs = [
+    { q: 'What is a fancy text generator?', a: 'It converts normal text into stylish Unicode characters that look like a different font. You type your text, pick one of the 54 styles, copy it, and paste it into a bio, name, caption or chat. The output is real text, not an image, so it keeps its style after pasting.' },
+    { q: 'Is this fancy text generator free?', a: 'Yes. All 54 styles are free with no signup and no limit on how much text you convert. Everything runs in your browser, so your text is not sent to a server.' },
+    { q: 'Does fancy text work on Instagram and WhatsApp?', a: 'Yes, in display names, bios, captions, statuses and messages. It does not work in the @username itself, because usernames only accept plain letters, numbers and underscores. If a decorative style looks broken on an older phone, switch to Bold or Italic.' },
+    { q: 'Can I use fancy text for a gaming name?', a: 'Yes. Gothic, Bubble and the bracket or border styles are popular for Free Fire, BGMI and PUBG names. Keep the name short and avoid too many symbols, because teammates still need to search for and type your name.' },
+    { q: 'Why do numbers stay plain in some styles?', a: 'Unicode only includes styled digits for some alphabets. Bold, Monospace and Fullwidth have them, so 101 becomes 𝟭𝟬𝟭. Italic, Script and Gothic have no styled digits, so numbers remain in the normal font.' },
+    { q: 'Will people find my profile if my bio is fancy text?', a: 'Search engines and in-app search match plain letters, so a bio written only in fancy characters will not match normal searches. Keep your name or main keyword in plain text somewhere in the bio, and use fancy text for decoration around it.' },
+    { q: 'What is Zalgo or glitch text?', a: 'Zalgo stacks small combining marks above and below each letter, creating a corrupted, glitchy look. This page has Mild and Heavy versions. Some apps trim combining marks, so heavy Zalgo can break or look different after pasting. Test it in the target app first.' },
+    { q: 'Does fancy text work on all devices?', a: 'It works on modern Android, iPhone, Windows and Mac devices because the characters are part of the Unicode standard. Very old devices or unusual apps may show blank boxes for rare styles. Basic styles like Bold and Italic are supported almost everywhere.' },
+  ];
+
   const fancySchemas = [
     {
       "@context": "https://schema.org",
@@ -110,25 +121,27 @@ export default function FancyTextGenerator() {
       "name": "Fancy Text Generator",
       "url": "https://textbolt.net/fancy-text-generator",
       "applicationCategory": "UtilitiesApplication",
-      "operatingSystem": "All",
+      "operatingSystem": "Any",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-      "description": "Convert text into 50+ stylish Unicode fonts: Bold, Cursive, Gothic, Bubble, Zalgo & Small Caps."
+      "dateModified": "2026-12-14",
+      "description": "Convert text into 54 stylish Unicode fonts: Bold, Cursive, Gothic, Bubble, Zalgo and Small Caps."
     },
     {
       "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://textbolt.net/" },
-        { "@type": "ListItem", "position": 2, "name": "Fancy Text Generator", "item": "https://textbolt.net/fancy-text-generator" }
-      ]
+      "@type": "FAQPage",
+      "mainEntity": faqs.map(f => ({
+        "@type": "Question",
+        "name": f.q,
+        "acceptedAnswer": { "@type": "Answer", "text": f.a }
+      }))
     }
   ];
 
   return (
     <>
       <SEOHead
-        title="✨ Fancy Text Generator — 50+ Cool & Stylish Fonts"
-        description="Convert text into 50+ stylish Unicode fonts: Bold, Cursive, Gothic, Bubble, Zalgo & Small Caps. Copy instantly for Instagram bios, WhatsApp & PUBG names."
+        title="Fancy Text Generator - 54 Stylish Fonts to Copy & Paste"
+        description="Use this free fancy text generator to turn normal text into 54 stylish Unicode fonts. Copy and paste bold, cursive, gothic and bubble text anywhere."
         canonical="/fancy-text-generator"
         keywords="Fancy Text Generator, Stylish Text Generator, Unicode Font Generator, Glitch Text Generator, Cool Fonts Generator, Instagram Font Generator, WhatsApp Stylish Text, Gaming Name Font"
         schema={fancySchemas}
@@ -139,9 +152,9 @@ export default function FancyTextGenerator() {
         <div className="max-w-4xl mx-auto px-4 text-center">
           <h1 className="text-2xl sm:text-4xl font-extrabold leading-tight">
             <span className="bg-gradient-to-r from-amber-500 to-orange-500 bg-clip-text text-transparent">Fancy Text Generator</span>
-            <span className="block text-gray-800 dark:text-gray-200 mt-1 text-lg sm:text-2xl">50+ Stylish Unicode Font Styles ✨</span>
+            <span className="block text-gray-800 dark:text-gray-200 mt-1 text-lg sm:text-2xl">54 Stylish Unicode Font Styles</span>
           </h1>
-          <p className="mt-3 text-sm sm:text-base text-gray-600 dark:text-gray-400">Type text, pick a style, copy instantly. Free, no signup.</p>
+          <p className="mt-3 text-sm sm:text-base text-gray-600 dark:text-gray-400">This free <strong>fancy text generator</strong> turns your text into 54 stylish Unicode fonts. Type, pick a style, copy and paste it anywhere. No signup.</p>
         </div>
       </section>
 
@@ -228,37 +241,52 @@ export default function FancyTextGenerator() {
 
         {/* ===== SEO CONTENT SECTION ===== */}
         <div className="mt-12 prose prose-gray dark:prose-invert max-w-none">
-          <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mb-4">What is a Fancy Text Generator?</h2>
+          <p className="text-xs text-gray-400 dark:text-gray-500 mb-6">Last updated: December 14, 2026</p>
+
+          <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mb-4">What Is a Fancy Text Generator?</h2>
           <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
-            A <strong>fancy text generator</strong> is a free online tool that converts normal text into stylish Unicode fonts. 
-            Instead of installing custom fonts, a fancy text generator uses special Unicode characters that look like different 
-            font styles — Bold, Italic, Gothic, Cursive, Bubble, Small Caps, and more. Because these are real text characters 
-            (not images), they work everywhere: Instagram bios, WhatsApp messages, Facebook posts, Twitter/X profiles, 
-            TikTok captions, Discord usernames, and gaming profiles.
+            A <strong>fancy text generator</strong> turns ordinary letters into stylish Unicode characters that look like a
+            different font, ready to copy and paste. Nothing gets installed and no image is created. The output is real
+            text, so it pastes into Instagram bios, WhatsApp messages, Discord nicknames, TikTok captions and game
+            profiles just like normal typing. TextBolt includes 54 styles in five groups: Basic, Decorative, Fun &amp;
+            Wacky, Typographic and Special.
+          </p>
+          <p className="text-gray-600 dark:text-gray-400 leading-relaxed mt-3">
+            People mostly use it for three things: making a profile name or bio stand out, styling a short message
+            before sending it, and creating a gaming name with symbols. If you want the same word sent many times
+            instead of styled once, the <a href="/" className="text-brand font-semibold hover:underline">text repeater</a> on
+            our homepage does that job.
           </p>
 
-          <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mt-8 mb-4">How to Use the Fancy Text Generator</h2>
+          <img src="/images/fancy-text-generator.webp" alt="Fancy text generator showing bold cursive gothic and bubble Unicode font styles" width="1200" height="630" loading="lazy" className="rounded-2xl border border-gray-200 dark:border-gray-800 my-6 w-full h-auto" />
+
+          <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mt-8 mb-4">How to Use This Fancy Text Generator</h2>
           <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
-            Using TextBolt's fancy text generator is simple and requires no signup:
+            Type your text once and every style updates instantly. There is no generate button and no signup.
           </p>
-          <ol className="text-gray-600 dark:text-gray-400 space-y-2 list-decimal list-inside">
-            <li><strong>Type your text</strong> in the input field above — your name, bio, caption, or any word.</li>
-            <li><strong>Browse 50+ styles</strong> — scroll through Bold, Italic, Gothic, Bubble, and more.</li>
-            <li><strong>Click "Copy"</strong> on any style you like.</li>
-            <li><strong>Paste anywhere</strong> — Instagram bio, WhatsApp, Discord, games, or any app.</li>
+          <ol className="text-gray-600 dark:text-gray-400 space-y-2 list-decimal list-inside mt-3">
+            <li><strong>Type or paste your text</strong> in the box at the top. Short text works best: a name, a bio line or a caption. The quick phrase buttons fill in common messages like "Happy Birthday" if you want to test styles fast.</li>
+            <li><strong>Narrow the list down.</strong> Use the category tabs (Basic, Decorative, Fun &amp; Wacky, Typographic, Special) or search by style name, for example "gothic" or "bubble". Each tab shows how many styles it contains.</li>
+            <li><strong>Click any style card</strong> to load it into the preview box at the top, where you can read it at a larger size before copying.</li>
+            <li><strong>Copy it.</strong> Use the copy icon on the card, or the "Copy Style" button under the preview. The WhatsApp button opens WhatsApp with the styled text already filled in.</li>
+            <li><strong>Paste it</strong> into your bio, name field, caption or chat. If a style looks broken in one app, try a Basic style like Bold, which renders almost everywhere.</li>
           </ol>
 
-          <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mt-8 mb-4">Popular Font Styles Available</h2>
+          <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mt-8 mb-4">Fancy Text Examples You Can Copy</h2>
+          <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
+            Here is the same input, "Happy Birthday", in eight of the styles above. These are the exact outputs the
+            tool produces, so what you see here is what you will paste.
+          </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 not-prose mt-4">
             {[
-              { name: 'Bold', example: '𝗧𝗲𝘅𝘁𝗕𝗼𝗹𝗱', use: 'Instagram bios, emphasis' },
-              { name: 'Italic', example: '𝘛𝘦𝘹𝘵𝘉𝘰𝘭𝘥', use: 'Elegant profiles, captions' },
-              { name: 'Script / Cursive', example: '𝒯𝑒𝓍𝓉𝐵𝑜𝓁𝒹', use: 'Decorative bios, names' },
-              { name: 'Gothic', example: '𝔗𝔢𝔰𝔱𝔅𝔬𝔩𝔡', use: 'Gaming names, dramatic text' },
-              { name: 'Bubble', example: 'Ⓣⓔⓢ𝑡', use: 'Fun, playful profiles' },
-              { name: 'Small Caps', example: 'ᴛᴇxᴛʙᴏʟᴅ', use: 'Clean, professional look' },
-              { name: 'Monospace', example: '𝚝𝚎𝚡𝚝𝚋𝚘𝚕𝚍', use: 'Code-style, tech profiles' },
-              { name: 'Zalgo (Glitch)', example: 'T̛e̋x̋t̋', use: 'Creepy, aesthetic, memes' },
+              { name: 'Bold', example: '𝗛𝗮𝗽𝗽𝘆 𝗕𝗶𝗿𝘁𝗵𝗱𝗮𝘆', use: 'Bios, headings, emphasis' },
+              { name: 'Script / Cursive', example: '𝐻𝒶𝓅𝓅𝓎 𝐵𝒾𝓇𝓉𝒽𝒹𝒶𝓎', use: 'Names, decorative bios' },
+              { name: 'Gothic / Fraktur', example: 'ℌ𝔞𝔭𝔭𝔶 𝔅𝔦𝔯𝔱𝔥𝔡𝔞𝔶', use: 'Gaming names, dramatic text' },
+              { name: 'Bubble', example: 'Ⓗⓐⓟⓟⓨ Ⓑⓘⓡⓣⓗⓓⓐⓨ', use: 'Fun profiles and captions' },
+              { name: 'Small Caps', example: 'Hᴀᴘᴘʏ Bɪʀᴛʜᴅᴀʏ', use: 'Clean, tidy profile look' },
+              { name: 'Fullwidth', example: 'Ｈａｐｐｙ Ｂｉｒｔｈｄａｙ', use: 'Wide, spaced-out text' },
+              { name: 'Monospace', example: '𝙷𝚊𝚙𝚙𝚢 𝙱𝚒𝚛𝚝𝚑𝚍𝚊𝚢', use: 'Tech and code-style profiles' },
+              { name: 'Double-Struck', example: 'ℍ𝕒𝕡𝕡𝕪 𝔹𝕚𝕣𝕥𝕙𝕕𝕒𝕪', use: 'Outlines, math-style names' },
             ].map(s => (
               <div key={s.name} className="bg-amber-50 dark:bg-amber-900/20 rounded-xl p-3 border border-amber-100 dark:border-amber-800">
                 <p className="font-bold text-amber-800 dark:text-amber-300 text-sm">{s.name}</p>
@@ -267,59 +295,54 @@ export default function FancyTextGenerator() {
               </div>
             ))}
           </div>
+          <p className="text-gray-600 dark:text-gray-400 leading-relaxed mt-4">
+            Beyond the letter styles, the Decorative and Special groups add frames and symbols around your text, such
+            as stars, hearts, brackets and borders. Those suit gaming names well because the symbols make a common
+            name look different from everyone else using it.
+          </p>
+
+          <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mt-8 mb-4">Which Style Works Best Where?</h2>
+          <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
+            Readability decides it. The plainer the style, the more places it survives and the easier it is to read at
+            small sizes.
+          </p>
+          <ul className="text-gray-600 dark:text-gray-400 space-y-2 mt-3">
+            <li><strong>Instagram bio and display name:</strong> Script, Small Caps and Bold are the usual picks. Our guide to the <a href="/blog/best-fancy-text-generator-for-instagram" className="text-brand font-semibold hover:underline">best fancy text styles for Instagram</a> walks through bio examples line by line.</li>
+            <li><strong>WhatsApp status and about:</strong> Bold and Italic read clearly on small screens. Heavy decorative styles can look messy in the status list.</li>
+            <li><strong>Gaming names (Free Fire, BGMI, PUBG):</strong> Gothic, Bubble and the bracket or border styles from the Special group. Keep the name short, because symbol-heavy names are hard for teammates to search and add.</li>
+            <li><strong>Discord nickname and server names:</strong> almost any style works, including Zalgo. Server owners should keep channel names plain so members can find them.</li>
+            <li><strong>Blank or invisible names:</strong> fancy letters are still visible. For a name that looks empty, use the <a href="/blank-text-generator" className="text-brand font-semibold hover:underline">blank text generator</a> instead.</li>
+          </ul>
 
           <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mt-8 mb-4">How Unicode Fonts Actually Work</h2>
           <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
-            When you use this generator, you are not installing traditional font files (.ttf or .woff) or modifying CSS stylesheets. Instead, TextBolt mathematically maps each standard alphanumeric letter to its corresponding glyph inside the universal <strong>Unicode Mathematical Alphanumeric Symbols</strong> block (ranging from U+1D400 to U+1D7FF).
+            These are not font files. Unicode, the character standard every phone and computer uses, already contains
+            styled versions of the alphabet, mostly in the Mathematical Alphanumeric Symbols block. This tool swaps
+            each letter you type for its styled twin: a normal "A" becomes 𝗔 in Bold or 𝒜 in Script. Because the
+            characters are part of the standard, the receiving device draws them with its own built-in fonts. That is
+            why the text keeps its style after pasting, with nothing to download.
           </p>
           <p className="text-gray-600 dark:text-gray-400 leading-relaxed mt-3">
-            Because these symbols are built into the international character set natively supported by iOS, Android, macOS, and Windows, they render identically everywhere without requiring your viewers to download custom fonts or plugins.
+            A few styles are built differently. Strikethrough, Underline and Zalgo add small combining marks on top of
+            each letter. The frame styles wrap your text in symbols. Both still paste as plain text.
           </p>
 
-          <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mt-8 mb-4">Accessibility &amp; Design Best Practices</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 not-prose mb-6">
-            <div className="bg-amber-50/60 dark:bg-amber-950/20 p-4 rounded-xl border border-amber-200 dark:border-amber-800">
-              <h3 className="font-bold text-amber-900 dark:text-amber-300 text-sm mb-1.5">Strategic Heading Emphasis</h3>
-              <p className="text-xs text-gray-600 dark:text-gray-400 leading-relaxed">
-                Use stylized fonts primarily for display names, key headlines, calls to action, and short bio tags. Avoid formatting large paragraphs of body text in heavy decorative fonts to maintain high visual comfort for readers.
-              </p>
-            </div>
-            <div className="bg-amber-50/60 dark:bg-amber-950/20 p-4 rounded-xl border border-amber-200 dark:border-amber-800">
-              <h3 className="font-bold text-amber-900 dark:text-amber-300 text-sm mb-1.5">Screen Reader Considerations</h3>
-              <p className="text-xs text-gray-600 dark:text-gray-400 leading-relaxed">
-                Assistive screen readers for visually impaired users read these glyphs by their technical names (e.g. "Mathematical Bold Capital A"). Always keep essential contact details and hyperlinks in standard plain text.
-              </p>
-            </div>
-          </div>
-
-          <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mt-8 mb-4">Where to Use Fancy Text</h2>
+          <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mt-8 mb-4">Limits and Common Mistakes</h2>
           <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
-            Fancy Unicode text works on all modern platforms. Here are the most popular uses:
+            Fancy text has real limits, and knowing them saves a lot of trial and error.
           </p>
-          <ul className="text-gray-600 dark:text-gray-400 space-y-1">
-            <li><strong>Instagram</strong> — Bios, captions, display names, reel titles</li>
-            <li><strong>WhatsApp</strong> — Status, about section, group names</li>
-            <li><strong>TikTok</strong> — Display names, bios, captions</li>
-            <li><strong>Discord</strong> — Usernames, server names, nicknames</li>
-            <li><strong>Gaming</strong> — Free Fire, BGMI, PUBG, Valorant, Roblox names</li>
-            <li><strong>Twitter/X</strong> — Display names, bios, tweets</li>
-            <li><strong>Facebook</strong> — Profile names, posts, comments</li>
+          <ul className="text-gray-600 dark:text-gray-400 space-y-2 mt-3">
+            <li><strong>Usernames usually reject it.</strong> The @username on Instagram, TikTok and most games only accepts plain letters, numbers and underscores. Put fancy text in the display name and bio instead.</li>
+            <li><strong>Numbers do not exist in every style.</strong> Bold, Monospace, Fullwidth and a few others include styled digits. Italic, Script and Gothic do not, so "Room 101" becomes 𝘙𝘰𝘰𝘮 101 with plain numbers. If the number matters, pick a style with digits.</li>
+            <li><strong>Search will not find it.</strong> A bio written fully in fancy letters does not match normal keyword searches, on Instagram or Google. Keep your main keyword or name in plain text somewhere in the bio.</li>
+            <li><strong>Screen readers struggle.</strong> Assistive software often reads these characters by their technical names, such as "mathematical bold capital A". Never put contact details, prices or instructions only in fancy text.</li>
+            <li><strong>Long text gets hard to read.</strong> One styled line looks good. A full paragraph in Gothic or Zalgo is work to read, and some apps trim or flatten combining marks, which can break Zalgo completely.</li>
+            <li><strong>Old devices may show boxes.</strong> Very old phones or unusual apps sometimes lack a glyph and show a blank box instead. Basic styles are the safest fallback.</li>
           </ul>
 
           <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mt-8 mb-4">Frequently Asked Questions</h2>
           <div className="space-y-3 not-prose">
-            {[
-              { q: 'What is a fancy text generator?', a: 'A fancy text generator converts normal text into stylish Unicode characters that look like different fonts. You type your text, pick a style, and copy-paste it anywhere.' },
-              { q: 'Do fancy fonts work on all devices?', a: 'Yes! Unicode fancy text works on Android, iPhone, Windows, Mac, and Linux. It displays correctly on Instagram, WhatsApp, Discord, TikTok, and most modern apps.' },
-              { q: 'Will Instagram ban me for using fancy text?', a: 'No. Fancy Unicode text is standard text and is fully supported by Instagram. Millions of users use fancy fonts in their bios every day.' },
-              { q: 'Can I use fancy text in my @username?', a: 'No. @usernames on most platforms only accept standard letters, numbers, and underscores. Use fancy text in your Display Name and Bio instead.' },
-              { q: 'How many font styles does TextBolt offer?', a: 'TextBolt offers 50+ Unicode font styles organized by category: Basic, Decorative, Fun, Typographic, and Special.' },
-              { q: 'Is this fancy text generator free?', a: 'Yes, 100% free with no signup, no limits, and no watermarks.' },
-              { q: 'Can I use fancy text for gaming names?', a: 'Yes! Many gamers use fancy text for Free Fire, BGMI, PUBG, Valorant, and Roblox names. Gothic, Bubble, and Script styles are the most popular.' },
-              { q: 'What is Zalgo / glitch text?', a: 'Zalgo text adds combining diacritical marks above and below characters, creating a creepy, glitchy effect. It\'s popular for memes, horror aesthetics, and edgy Discord names.' },
-              { q: 'Does fancy text work in WhatsApp messages?', a: 'Yes! Copy any fancy text style and paste it into WhatsApp chat, status, or about section.' },
-              { q: 'Can I use fancy text in email?', a: 'Yes, but some email clients may not render all Unicode styles correctly. Test before sending.' },
-            ].map((faq, i) => (
+            {faqs.map((faq, i) => (
               <details key={i} className="group bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800">
                 <summary className="flex items-center justify-between px-4 py-3 cursor-pointer text-sm font-semibold text-gray-800 dark:text-gray-200 hover:text-brand">
                   {faq.q}

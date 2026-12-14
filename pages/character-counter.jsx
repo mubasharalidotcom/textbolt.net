@@ -69,13 +69,47 @@ TextBolt.net`;
     { name: 'LinkedIn Post', limit: 3000, color: 'blue' },
   ];
 
+  const faqs = [
+    { q: 'What does a character counter measure?', a: 'It counts every character in your text, including letters, numbers, spaces, and punctuation, and updates live as you type. This page also shows characters without spaces, words, lines, paragraphs, and estimated reading time. The sentence count is included when you copy or export the analysis report.' },
+    { q: 'Do spaces count as characters?', a: 'Yes. A space is a character, and platforms like X (Twitter) and SMS count it against your limit. If you need the count without spaces, read the "No Spaces" number next to the main character count. For example, "Hello world" is 11 characters with the space and 10 without it.' },
+    { q: 'How are emojis counted?', a: 'Most emojis count as 2 characters here, because the counter measures text the same way browsers and many platforms store it (UTF-16). A single heart or smiley therefore adds 2 to the count, and combined emojis such as flags or family icons can add more. If a platform shows a different number, it is using its own counting rule, so leave a small margin when you are close to a limit.' },
+    { q: 'What is the character limit for a tweet or X post?', a: 'A standard X (Twitter) post allows 280 characters, including spaces. The limit bars under the tool track your text against 280 for X, 160 for SMS, 150 for an Instagram bio, 60 for a meta title, 160 for a meta description, and 3,000 for a LinkedIn post. A bar turns red as soon as you go over.' },
+    { q: 'Can I count characters without spaces or line breaks?', a: 'Yes. The "No Spaces" stat always shows the count with all whitespace removed. The toggles above the text box go further: "Trim Spaces" removes leading and trailing spaces on each line, "Ignore Line Breaks" joins lines with a space, and "Normalize Spacing" collapses repeated spaces and blank lines into single spaces before counting.' },
+    { q: 'Is a character counter useful for SEO meta tags?', a: 'Yes. Google usually displays about 50 to 60 characters of a title tag and 120 to 160 characters of a meta description before cutting them off. Paste your title or description here, check it against the Meta Title and Meta Desc bars, and shorten it if a bar turns red. Keep the important words at the start, because Google measures pixel width, not just character count.' },
+    { q: 'How is reading time calculated?', a: 'Reading time is estimated at about 210 words per minute, a typical adult reading speed on screen. A 420-word text therefore shows roughly 2 minutes. It is an estimate for planning, not a promise: technical text, tables, and lists usually take longer to read than the number suggests.' },
+    { q: 'Is my text private?', a: 'Yes. Counting happens entirely in your browser with JavaScript. Your text is not uploaded, stored, or sent to any server, so you can safely paste drafts, messages, and work documents.' },
+  ];
+
+  const schema = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'WebApplication',
+      name: 'Character Counter',
+      url: 'https://textbolt.net/character-counter',
+      applicationCategory: 'UtilitiesApplication',
+      operatingSystem: 'Any',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      dateModified: '2026-12-14',
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: faqs.map(f => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    },
+  ];
+
   return (
     <>
       <SEOHead
-        title="🔢 Character Counter — Count Words, Letters & Sentences"
-        description="Free online character and word counter. Real-time statistics for Twitter X, Instagram bios, SEO meta tags & reading time. Instant 1-click analysis."
+        title="Character Counter: Count Words & Letters Free | TextBolt"
+        description="Free character counter that counts characters, words, lines and reading time as you type. Check X, SMS, Instagram bio and meta tag limits instantly."
         canonical="/character-counter"
         keywords="Character Counter, Word Counter, Letter Counter, Online Character Count, Count Words Online, Text Length Counter, Twitter Character Counter"
+        schema={schema}
       />
 
       {/* Hero */}
@@ -85,7 +119,7 @@ TextBolt.net`;
             <span className="bg-gradient-to-r from-sky-600 to-blue-500 bg-clip-text text-transparent">Character Counter</span>
             <span className="block text-gray-800 dark:text-gray-200 mt-1 text-lg sm:text-2xl">Count Characters, Words & More 🔢</span>
           </h1>
-          <p className="mt-3 text-sm sm:text-base text-gray-600 dark:text-gray-400">Real-time analysis. Copy or export the results.</p>
+          <p className="mt-3 text-sm sm:text-base text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">This free <strong>character counter</strong> counts characters, words, lines, and reading time as you type, and checks your text against X, SMS, Instagram, and meta tag limits.</p>
         </div>
       </section>
 
@@ -169,55 +203,81 @@ TextBolt.net`;
 
         {/* ===== SEO CONTENT ===== */}
         <div className="mt-12 prose prose-gray dark:prose-invert max-w-none">
-          <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mb-4">What is a Character Counter?</h2>
+          <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mb-4">What Is a Character Counter?</h2>
           <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
-            A <strong>character counter</strong> is a free online tool that counts the number of characters, words, sentences, 
-            and paragraphs in your text. It's essential for writers, SEO specialists, social media managers, and students 
-            who need to stay within character limits for tweets, Instagram bios, meta descriptions, SMS messages, and more.
+            A <strong>character counter</strong> counts every character in your text, including letters, numbers, spaces, and punctuation, and shows the total live as you type. Writers, students, SEO specialists, and social media managers use one whenever a platform sets a length limit, from a 280-character post on X to a 150-character Instagram bio.
+          </p>
+          <p className="text-gray-600 dark:text-gray-400 leading-relaxed mt-3">
+            A quick example: the sentence "Hello world!" is 12 characters including the space and exclamation mark, 11 characters without spaces, 2 words, and 1 sentence. Paste it into the box above and you will see exactly those numbers, plus lines, paragraphs, and estimated reading time.
+          </p>
+          <p className="text-gray-600 dark:text-gray-400 leading-relaxed mt-3">
+            Counting by hand is where mistakes creep in, especially with spaces and line breaks. If your text also needs repeating, the <a href="/" className="text-brand font-semibold hover:underline">text repeater</a> on our homepage generates repeated text up to 100,000 times, and you can paste the result back here to check its length before sending.
+          </p>
+          <img src="/images/character-counter.webp" alt="Character counter tool counting characters and words in a chat message" width={1200} height={800} loading="lazy" className="w-full h-auto rounded-2xl border border-gray-200 dark:border-gray-800 my-6" />
+
+          <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mt-8 mb-4">What Does This Counter Measure?</h2>
+          <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
+            The six numbers under the text box update with every keystroke: <strong>Characters</strong> (everything, spaces included), <strong>No Spaces</strong> (all whitespace removed), <strong>Words</strong>, <strong>Lines</strong>, <strong>Paragraphs</strong> (blocks separated by a blank line), and <strong>Read Time</strong>. The sentence count is calculated too and appears in the report when you click "Copy Analysis" or "Export Data".
+          </p>
+          <p className="text-gray-600 dark:text-gray-400 leading-relaxed mt-3">
+            Three toggles change what gets counted. <strong>Trim Spaces</strong> strips leading and trailing spaces from each line, which matters when text is copied from a spreadsheet. <strong>Ignore Line Breaks</strong> joins lines together with a space, useful for checking a caption that will be pasted as one paragraph. <strong>Normalize Spacing</strong> collapses double spaces and blank lines into single spaces. The "Copy Clean Text" button copies the text after these cleanups, so the count and the copied text always match.
           </p>
 
           <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mt-8 mb-4">Popular Character Limits You Should Know</h2>
-          <ul className="text-gray-600 dark:text-gray-400 space-y-1">
-            <li><strong>Twitter/X:</strong> 280 characters per tweet</li>
-            <li><strong>Instagram Bio:</strong> 150 characters</li>
-            <li><strong>Instagram Caption:</strong> 2,200 characters</li>
-            <li><strong>SMS:</strong> 160 characters per segment</li>
-            <li><strong>Google Meta Title:</strong> 50–60 characters</li>
-            <li><strong>Google Meta Description:</strong> 120–160 characters</li>
-            <li><strong>LinkedIn Headline:</strong> 220 characters</li>
-            <li><strong>YouTube Description:</strong> 5,000 characters</li>
+          <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
+            Most platforms count spaces toward the limit, so always check the main Characters number, not the No Spaces one. These are the limits people hit most often:
+          </p>
+          <ul className="text-gray-600 dark:text-gray-400 space-y-1 mt-3">
+            <li><strong>Twitter/X post:</strong> 280 characters</li>
+            <li><strong>Instagram bio:</strong> 150 characters</li>
+            <li><strong>Instagram caption:</strong> 2,200 characters</li>
+            <li><strong>SMS:</strong> 160 characters per segment (70 if the message contains an emoji)</li>
+            <li><strong>Google meta title:</strong> about 50 to 60 characters before it is cut off</li>
+            <li><strong>Google meta description:</strong> about 120 to 160 characters</li>
+            <li><strong>LinkedIn headline:</strong> 220 characters</li>
+            <li><strong>LinkedIn post:</strong> 3,000 characters</li>
+            <li><strong>YouTube description:</strong> 5,000 characters</li>
           </ul>
-
-          <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mt-8 mb-4">Why Reading Time and Word Density Matter</h2>
-          <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
-            In modern copywriting and digital publishing, the length and pacing of your sentences directly impact audience retention and click-through rates. TextBolt's <strong>Estimated Reading Time</strong> metric uses the global benchmark of <strong>200 to 250 words per minute</strong> (wpm), representing standard adult comprehension speed on screens.
-          </p>
           <p className="text-gray-600 dark:text-gray-400 leading-relaxed mt-3">
-            Keeping paragraphs between 2 to 4 sentences and sentence lengths under 20 words dramatically improves readability, reduces website bounce rates, and ensures that your social media hook captures attention within the first 3 seconds of scrolling.
-          </p>
-
-          <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mt-8 mb-4">The SMS Emoji Length Trap (GSM-7 vs UCS-2)</h2>
-          <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
-            A standard SMS using standard Latin characters uses the <em>GSM-7 encoding standard</em>, granting you <strong>160 characters</strong> in a single text. However, inserting even one emoji or uncommon special symbol forces telecom carriers to switch to <em>UCS-2 16-bit encoding</em>, reducing the single message cap down to just <strong>70 characters</strong>. Our live counter helps you avoid accidental multi-part billing during marketing campaigns.
+            The limit bars under the tool track six of these for you and turn red the moment you go over, so you can trim while you write instead of after. Writing an Instagram bio is the classic case: 150 characters disappears fast once you add a job title, a city, and a call to action. Our guide to the <a href="/blog/best-fancy-text-generator-for-instagram" className="text-brand font-semibold hover:underline">best fancy text generator for Instagram</a> covers making those characters stand out, and the <a href="/fancy-text-generator" className="text-brand font-semibold hover:underline">fancy text generator</a> creates the styled text itself. Check the final version here before pasting it into your profile.
           </p>
 
           <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mt-8 mb-4">How to Use the Character Counter</h2>
           <ol className="text-gray-600 dark:text-gray-400 space-y-2 list-decimal list-inside">
-            <li>Type or paste your text into the input field above.</li>
-            <li>See instant counts for characters, words, sentences, and reading time.</li>
-            <li>Use the toggles to trim spaces, ignore line breaks, or normalize spacing.</li>
-            <li>Copy the analysis or export it as a text report.</li>
+            <li>Type or paste your text into the box above. Counts update instantly, there is no button to press.</li>
+            <li>Watch the limit bars if you are writing for X, SMS, an Instagram bio, or a meta tag.</li>
+            <li>Turn on Trim Spaces, Ignore Line Breaks, or Normalize Spacing if copied text has messy whitespace.</li>
+            <li>Click "Copy Analysis" for a plain-text report of all seven stats, "Copy Clean Text" for the cleaned text, or "Export Data" to download the report and text as a .txt file.</li>
           </ol>
+
+          <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mt-8 mb-4">Reading Time, Explained Honestly</h2>
+          <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
+            The reading time estimate assumes about <strong>210 words per minute</strong>, a typical adult reading speed on screen. A 420-word blog intro therefore shows roughly 2 minutes, and a 1,050-word article about 5 minutes.
+          </p>
+          <p className="text-gray-600 dark:text-gray-400 leading-relaxed mt-3">
+            Treat it as a planning number. Short paragraphs and short sentences are read faster than dense technical writing, and anything with tables, code, or instructions takes longer than the estimate. If the number surprises you, the word count next to it tells you why.
+          </p>
+
+          <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mt-8 mb-4">The SMS Emoji Trap: 160 Characters Becomes 70</h2>
+          <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
+            A plain SMS in Latin characters uses GSM-7 encoding and fits <strong>160 characters</strong> in one segment. Add a single emoji or an uncommon symbol and carriers switch the whole message to UCS-2 encoding, which fits only <strong>70 characters</strong> per segment. Longer messages are split and billed per segment, and the per-segment capacity drops further (153 or 67 characters) once a message is split.
+          </p>
+          <p className="text-gray-600 dark:text-gray-400 leading-relaxed mt-3">
+            Practical example: a 155-character offer message is one SMS. Add a fire emoji at the end and it becomes three UCS-2 segments, tripling the cost of a bulk send. This counter shows the character total, so if your message contains any emoji, compare it against 70, not 160.
+          </p>
+
+          <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mt-8 mb-4">Common Counting Mistakes</h2>
+          <ul className="text-gray-600 dark:text-gray-400 space-y-2 list-disc list-inside">
+            <li><strong>Forgetting spaces count.</strong> "Hello world" is 11 characters, not 10. Every platform limit includes spaces.</li>
+            <li><strong>Expecting emojis to count as one.</strong> Most emojis count as 2 characters here and on many platforms. Ten hearts add 20 to your total, not 10.</li>
+            <li><strong>Trusting the sentence count blindly.</strong> Sentences are counted by full stops, question marks, and exclamation marks, so abbreviations like "e.g." and decimals like "3.5" add extra counts.</li>
+            <li><strong>Writing meta tags to the character.</strong> Google truncates titles by pixel width. A title of 60 narrow characters fits; 60 wide characters (lots of W and M) may not. Stay a few characters under the limit.</li>
+            <li><strong>Pasting formatted text.</strong> Text copied from Word or a PDF often carries trailing spaces and double line breaks. Turn on Trim Spaces and Normalize Spacing, then use Copy Clean Text.</li>
+          </ul>
 
           <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mt-8 mb-4">Frequently Asked Questions</h2>
           <div className="space-y-3 not-prose">
-            {[
-              { q: 'What does a character counter measure?', a: 'It counts every character in your text — including letters, numbers, spaces, and punctuation — in real time as you type.' },
-              { q: 'Can I ignore spaces or line breaks?', a: 'Yes! Use the "Trim Spaces" and "Ignore Line Breaks" toggles for rule-specific counts.' },
-              { q: 'Is it useful for SEO meta tags?', a: 'Absolutely. Google meta titles should be 50–60 characters and meta descriptions 120–160 characters. The counter helps you stay within limits.' },
-              { q: 'Can I export the analysis?', a: 'Yes! Click "Copy Analysis" to copy the stats or "Export Data" to download a text report.' },
-              { q: 'Does it work with emojis?', a: 'Yes! Emojis and Unicode characters are counted correctly.' },
-            ].map((faq, i) => (
+            {faqs.map((faq, i) => (
               <details key={i} className="group bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800">
                 <summary className="flex items-center justify-between px-4 py-3 cursor-pointer text-sm font-semibold text-gray-800 dark:text-gray-200 hover:text-brand">
                   {faq.q}
@@ -227,6 +287,7 @@ TextBolt.net`;
               </details>
             ))}
           </div>
+          <p className="text-xs text-gray-400 dark:text-gray-500 mt-6">Last updated: December 14, 2026</p>
         </div>
 
         {/* Related Tools */}

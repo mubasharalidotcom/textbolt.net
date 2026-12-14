@@ -42,13 +42,47 @@ export default function DuplicateLineRemover() {
     if (ok) { setCopied(true); setTimeout(() => setCopied(false), 1500); }
   };
 
+  const faqs = [
+    { q: 'How do I remove duplicate lines from a list?', a: 'Paste the list into the input box and the unique lines appear instantly in the output panel, with counts for input, unique, and removed lines. Then click "Copy Unique Lines" or "Download .TXT". There is no submit button and no file upload: everything updates as you paste.' },
+    { q: 'Does it keep the original order of my lines?', a: 'Yes. The first occurrence of each line is kept in its original position, and only later repeats are removed. The tool never sorts your list, so a list ordered by date, priority, or alphabet stays in that order.' },
+    { q: 'Is matching case sensitive?', a: 'Not by default. With "Case Sensitive" off, "Apple", "apple", and "APPLE" are treated as the same line and only the first is kept. Turn the toggle on if capitalization makes lines genuinely different, for example in code or product SKUs.' },
+    { q: 'What happens to blank lines?', a: 'With "Remove Empty Lines" on (the default), blank lines are dropped from the output completely. They are not counted in the "removed" total, which only counts duplicate lines. Turn the toggle off if you want to keep one blank line where spacing matters, for example between paragraphs.' },
+    { q: 'Why are two identical-looking lines both kept?', a: 'Usually because they are not identical: one has a trailing space, a tab, or different capitalization. "Trim Whitespace" (on by default) ignores leading and trailing spaces when comparing, and matching ignores case unless you turn on "Case Sensitive". If both lines still survive, check for invisible characters copied from a spreadsheet or PDF.' },
+    { q: 'Can I see which lines were removed?', a: 'Yes. Turn on "Show Removed" and the output panel switches from the unique lines to the duplicate lines that were taken out, so you can check nothing important was lost before copying the result.' },
+    { q: 'Does it remove duplicate words or only whole lines?', a: 'Only whole lines. Two lines must match completely (after the trim and case options) for one to be removed. It will not remove a repeated word inside a sentence, and it will not merge lines that are similar but not identical, such as "New York" and "New York City".' },
+    { q: 'Is my text private?', a: 'Yes. Deduplication runs entirely in your browser. Your list is not uploaded or stored anywhere, which makes the tool safe for email lists, customer data, and internal URLs. The one exception is the WhatsApp button, which sends the result to WhatsApp only if you click it, and only the first 1,800 characters.' },
+  ];
+
+  const schema = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'WebApplication',
+      name: 'Duplicate Line Remover',
+      url: 'https://textbolt.net/duplicate-line-remover',
+      applicationCategory: 'UtilitiesApplication',
+      operatingSystem: 'Any',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      dateModified: '2026-12-14',
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: faqs.map(f => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    },
+  ];
+
   return (
     <>
       <SEOHead
-        title="✂️ Duplicate Line Remover — Clean & Deduplicate Text Files"
-        description="Remove duplicate lines from text files instantly. Features case-sensitive match, whitespace trimming, live line count & 1-click copy."
+        title="Duplicate Line Remover: Remove Repeated Lines | TextBolt"
+        description="Free duplicate line remover. Paste any list to remove duplicate lines instantly, keep the original order, and copy or download the unique lines."
         canonical="/duplicate-line-remover"
         keywords="Duplicate Line Remover, Remove Duplicate Lines, Deduplicate Text, Remove Repeated Lines Online, Text Cleaner"
+        schema={schema}
       />
 
       <section className="bg-gradient-to-br from-teal-50 via-white to-cyan-50 dark:from-gray-900 dark:via-gray-950 dark:to-teal-950/20 py-6 sm:py-10">
@@ -59,7 +93,7 @@ export default function DuplicateLineRemover() {
               Remove Repeated Lines Instantly <FaBroom className="text-teal-500 text-xl" />
             </span>
           </h1>
-          <p className="mt-3 text-sm sm:text-base text-gray-600 dark:text-gray-400">Paste text, remove duplicates. Case-sensitive option, trim whitespace, show removed lines.</p>
+          <p className="mt-3 text-sm sm:text-base text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">This free <strong>duplicate line remover</strong> deletes repeated lines from any list and keeps the first copy of each line, in the original order.</p>
         </div>
       </section>
 
@@ -134,46 +168,70 @@ export default function DuplicateLineRemover() {
 
         {/* ===== SEO CONTENT ===== */}
         <div className="mt-12 prose prose-gray dark:prose-invert max-w-none">
-          <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mb-4">What is a Duplicate Line Remover?</h2>
+          <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mb-4">What Is a Duplicate Line Remover?</h2>
           <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
-            A <strong>duplicate line remover</strong> is a free online tool that scans your text and removes all repeated lines, 
-            keeping only the first occurrence of each unique line. It's essential for cleaning up lists, email lists, 
-            data exports, code, and any text where duplicates are unwanted.
+            A <strong>duplicate line remover</strong> scans a list line by line, keeps the first occurrence of each line, and deletes every later repeat. The order of your list does not change, and the result is ready to copy or download as a .txt file.
           </p>
+          <p className="text-gray-600 dark:text-gray-400 leading-relaxed mt-3">
+            Here is a small example. Paste these five lines:
+          </p>
+          <pre className="bg-gray-50 dark:bg-gray-800 rounded-xl p-4 text-sm font-mono text-gray-700 dark:text-gray-300 overflow-x-auto">{`apple
+banana
+apple
+Orange
+banana`}</pre>
+          <p className="text-gray-600 dark:text-gray-400 leading-relaxed mt-3">
+            The output is three lines: apple, banana, Orange. The second "apple" and second "banana" are removed, the stats bar reports 5 input, 3 unique, 2 removed, and "Orange" keeps its capital O because the first occurrence is always the one that survives.
+          </p>
+          <img src="/images/duplicate-line-remover.webp" alt="Duplicate line remover turning a repeated list into unique lines" width={1200} height={400} loading="lazy" className="w-full h-auto rounded-2xl border border-gray-200 dark:border-gray-800 my-6" />
 
           <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mt-8 mb-4">How to Remove Duplicate Lines</h2>
           <ol className="text-gray-600 dark:text-gray-400 space-y-2 list-decimal list-inside">
-            <li>Paste your text into the input field above.</li>
-            <li>Toggle options: Trim Whitespace, Remove Empty Lines, Case Sensitive.</li>
-            <li>See instant results — unique lines on the left, removed duplicates counted.</li>
-            <li>Click "Copy Unique Lines" or "Download .TXT".</li>
+            <li>Paste your text into the input box. Results appear instantly in the output panel on the right, there is no button to press.</li>
+            <li>Check the stats bar: input lines, unique lines, and how many duplicates were removed.</li>
+            <li>Adjust the toggles if needed (explained below), and turn on "Show Removed" to inspect exactly what was taken out.</li>
+            <li>Click "Copy Unique Lines", download the result as a .txt file, or send it to WhatsApp. Note the WhatsApp button sends only the first 1,800 characters, so use copy or download for long lists.</li>
           </ol>
+          <p className="text-gray-600 dark:text-gray-400 leading-relaxed mt-3">
+            The reverse job, creating repeated lines on purpose, is what the <a href="/" className="text-brand font-semibold hover:underline">text repeater</a> on our homepage does. If your list needs more than deduplication, such as sorting, trimming every line, or removing blank lines only, the <a href="/line-cleanup" className="text-brand font-semibold hover:underline">line cleanup tool</a> handles those jobs.
+          </p>
 
-          <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mt-8 mb-4">Why Hidden Duplicates Happen</h2>
+          <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mt-8 mb-4">The Four Options, Explained</h2>
+          <ul className="text-gray-600 dark:text-gray-400 space-y-2 list-disc list-inside">
+            <li><strong>Trim Whitespace (on by default):</strong> ignores spaces at the start and end of each line when comparing, so "apple " and "apple" count as duplicates. The line kept in the output is the original first version, spaces included.</li>
+            <li><strong>Remove Empty Lines (on by default):</strong> blank lines are dropped from the output. They are not counted as removed duplicates in the stats.</li>
+            <li><strong>Case Sensitive (off by default):</strong> while off, "Apple" and "apple" are the same line. Turn it on for code, file paths, or SKUs where capitalization matters.</li>
+            <li><strong>Show Removed (off by default):</strong> switches the output panel to list the duplicate lines that were removed, so you can audit the cleanup before copying.</li>
+          </ul>
+
+          <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mt-8 mb-4">A Real Example: Cleaning an Email List</h2>
           <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
-            One of the most frequent hurdles when deduplicating large datasets is the presence of <strong>invisible trailing spaces</strong> or subtle capitalization differences. Two lines that appear identical to human eyes might fail strict matching if one line has an extra trailing space or mixed case.
+            Say you merged signups from two forms and got this list: sara@example.com, ali@example.com, Sara@example.com, sara@example.com with a trailing space, and one blank line. With the default options, the output is two lines, sara@example.com and ali@example.com. The capitalized version matches because case is ignored, the trailing-space version matches because trimming is on, and the blank line is dropped.
           </p>
           <p className="text-gray-600 dark:text-gray-400 leading-relaxed mt-3">
-            With TextBolt's <strong>"Trim Whitespace"</strong> option enabled, the engine standardizes each line's boundaries before running comparison checks. Crucially, our algorithm preserves the exact original chronological order of your data, stripping out only redundant subsequent entries.
+            That matters before a campaign: sending to the same address twice looks careless and can hurt deliverability. The same cleanup works for URL lists before a site migration, keyword lists merged from several tools, and rows exported from a spreadsheet, as long as each entry sits on its own line.
           </p>
 
-          <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mt-8 mb-4">Common Use Cases &amp; Practical Benefits</h2>
+          <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mt-8 mb-4">Why Hidden Duplicates Survive</h2>
+          <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
+            Two lines can look identical on screen and still be different text. The usual culprits are a trailing space, a tab instead of spaces, a non-breaking space copied from a web page, or different capitalization. The default settings already handle trailing spaces and capitalization. If a pair still survives, click into the line and check its end, or paste the list through the line cleanup tool first.
+          </p>
+          <p className="text-gray-600 dark:text-gray-400 leading-relaxed mt-3">
+            Also remember what this tool does not do: it compares whole lines only. "New York" and "New York City" are different lines and both stay. Repeated words inside one line are untouched. For repeated chat messages, the problem is usually the opposite, and our <a href="/blog/whatsapp-text-repeater-guide" className="text-brand font-semibold hover:underline">WhatsApp text repeater guide</a> explains how repeated messages behave there.
+          </p>
+
+          <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mt-8 mb-4">Common Use Cases</h2>
           <ul className="text-gray-600 dark:text-gray-400 space-y-1">
-            <li><strong>Email marketing lists</strong> — Purge duplicate subscribers before campaigns to protect sender reputation and deliverability.</li>
-            <li><strong>URL lists &amp; sitemaps</strong> — Deduplicate links for SEO technical crawls, site migrations, and redirect maps.</li>
-            <li><strong>Keyword research</strong> — Merge and clean keyword suggestions gathered across multiple analytics tools.</li>
-            <li><strong>Spreadsheet exports</strong> — Remove duplicate rows exported from CSV, TSV, or Excel databases.</li>
-            <li><strong>Software development</strong> — Clean up redundant import statements and debug log streams.</li>
+            <li><strong>Email lists:</strong> remove duplicate subscribers before importing into your mailing tool.</li>
+            <li><strong>URL lists and sitemaps:</strong> deduplicate links for technical SEO crawls, migrations, and redirect maps.</li>
+            <li><strong>Keyword research:</strong> merge suggestions from several tools into one clean list.</li>
+            <li><strong>Spreadsheet exports:</strong> clean duplicate rows from CSV or Excel exports, one row per line.</li>
+            <li><strong>Logs and code:</strong> collapse repeated log lines or import statements to see the unique entries.</li>
           </ul>
 
           <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mt-8 mb-4">Frequently Asked Questions</h2>
           <div className="space-y-3 not-prose">
-            {[
-              { q: 'Does it remove blank lines?', a: 'Yes, if "Remove Empty Lines" is toggled on (default). Blank lines are treated as duplicates.' },
-              { q: 'Is the line order preserved?', a: 'Yes! The original order is preserved. Only subsequent duplicates are removed.' },
-              { q: 'Can I do case-sensitive matching?', a: 'Yes! Toggle "Case Sensitive" to distinguish between "Hello" and "hello".' },
-              { q: 'Is my text data private?', a: 'Yes! All processing happens in your browser. Nothing is sent to any server.' },
-            ].map((faq, i) => (
+            {faqs.map((faq, i) => (
               <details key={i} className="group bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800">
                 <summary className="flex items-center justify-between px-4 py-3 cursor-pointer text-sm font-semibold text-gray-800 dark:text-gray-200 hover:text-brand">
                   {faq.q}
@@ -183,6 +241,7 @@ export default function DuplicateLineRemover() {
               </details>
             ))}
           </div>
+          <p className="text-xs text-gray-400 dark:text-gray-500 mt-6">Last updated: December 14, 2026</p>
         </div>
 
         {/* Related Tools */}
